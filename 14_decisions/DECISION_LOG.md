@@ -261,3 +261,11 @@ note.
 Literature-note proposals (test-time ablation, extra seeds, leave-one-match-
 out) and protocol v3 for the scheduled sync task have no recorded approval.
 See [[31_defensibility_and_positioning/OPEN_ITEMS]].
+
+------------------------------------------------------------------------
+
+# Decision Log — Vault Reconciliation Addition (2026-10-27)
+
+| Date | Decision | Full record |
+|---|---|---|
+| 2026-10-27 | Recover the orphaned `.claude/` ECC capability layer and `AUDIT_FIX_LOG.md` from the local `master` branch onto `main` | [[14_decisions/2026-10-27 - Recover ECC Capability Layer From Orphaned Master Branch]] |

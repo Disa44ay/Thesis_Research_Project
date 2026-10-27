@@ -209,3 +209,64 @@ links remain as before.
 As current references (kept as history): v1.0 counts (8,917 / 8,897), the
 8-match census, Release 06 `CURRENT_STATE.md` content, the "5.4M parameters"
 figure.
+
+------------------------------------------------------------------------
+
+# Migration Manifest — ECC Capability Layer Recovery (2026-10-27)
+
+## Background
+
+A local-only git branch `master` (never pushed to `origin`, rooted at its own
+"checkpoint: pre-ECC-integration" commit with no shared ancestor with `main`) held a
+`.claude/` tooling layer — added 2026-09-13 per commit `69ee986` "feat: add ECC capability
+layer (skills, agents, hooks, memory vault)" — plus `AUDIT_FIX_LOG.md`. None of the three
+prior migration entries above (Release 05/06/07) mention this layer; it was effectively
+orphaned when the vault was flattened out of the old per-release-folder layout. Full
+investigation: `_meta/conflicts.md` (chat source: `chat:E--Thesis-Thesis-Project/5fa19c0c-...#L1148-1255`).
+
+## What was recovered
+
+- `.claude/agents/` — `architect.md`, `doc-updater.md`, `docs-lookup.md`, `planner.md`
+- `.claude/hooks/quarantine_guard.py` — blocks Edit/Write/MultiEdit from reintroducing
+  quarantined match 132831 into active code/data/config without exclusion context.
+- `.claude/hooks/linkedin_guard.py`
+- `.claude/memory/project-vault.md` — a frozen Release-05-era convenience summary.
+- `.claude/rules/INDEX.md`, `PROPOSED_CURRENT_STATE_ADDITIONS.md`, `PROPOSED_IMPROVEMENTS.md`
+- `.claude/settings.json` — wires the two hooks above plus a `continuous-learning-v2` skill's
+  observe hooks into `PreToolUse`/`PostToolUse`.
+- `.claude/skills/` — `search-first`, `iterative-retrieval`, `unified-memory`,
+  `continuous-learning-v2`, `verification-loop`, `eval-harness`, `autonomous-loops`.
+- `AUDIT_FIX_LOG.md` (root) — historical fix log from the Release 01/05 repair work.
+
+Not recovered: the one stash entry on top of `master` (`stash@{0}`, pre-release-06-branch-switch
+edits) — it diffs against the old per-release-folder paths and duplicates/renames diagram files
+already superseded by the current layout; left untouched as historical record only, per
+`_meta/conflicts.md`.
+
+## Changes made during recovery (not a verbatim copy)
+
+- `.claude/rules/INDEX.md` — the 5 links under "Native project rules" pointed at
+  `../../Thesis_Research_Project_Release_05_Executed_Feasibility_Study/Thesis_Research_Project/...`,
+  which no longer exists at this vault's root; repointed to the same files' current flat-layout
+  locations (e.g. `../../00_project_governance/PROJECT_RULES.md`). Verified each target exists.
+- `.claude/memory/project-vault.md` — same link-path fix (5 links), plus a prepended notice: this
+  file was already self-described as "spot-check, Release-05-vintage" when written, and is now
+  further out of date (B0–B5 have since run with real results; match 132877 was also quarantined,
+  so "9 of 10 matches usable" is wrong — see `00_project_governance/CURRENT_STATE.md`). Original
+  Release-05 content below the notice is unchanged.
+- `AUDIT_FIX_LOG.md` — prepended a recovery notice; the log entries themselves (describing the
+  old per-release-folder layout) are left exactly as written, since they're a historical record,
+  not a live index. Noted that the log's one `NEEDS-HUMAN-REVIEW` item (the two proposal PDFs)
+  was in fact resolved later: the current vault has them disambiguated at
+  `Thesis_Project_Release_05_.../21_proposal/current/Thesis_Proposal_Concise_Verified.pdf` and
+  `.../21_proposal/archive/` (two clearly-named archived variants) — the log just never got that
+  update, because it was stuck on the orphaned branch.
+
+## Compatibility
+
+No existing `main`/`vault-reconciliation` file was renamed, moved, or removed. The four
+`.claude/agents/*.md` files added in this session's own Phase 0 (`vault-decider.md`,
+`vault-fetcher.md`, `vault-qa.md`, `vault-drive.md`) do not collide with any recovered agent
+name. `.claude/settings.json`'s hooks are new to `main` — they will run on future Edit/Write/
+MultiEdit calls in this project from here on (quarantine guard + linkedin guard + the
+continuous-learning-v2 observe hooks); flagged here so that's not a surprise later.
