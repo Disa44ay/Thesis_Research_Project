@@ -24,3 +24,6 @@ tmp/
 
 # Generated exports can be attached to GitHub Releases instead
 exports/
+
+# Nested archival repo copy (has its own .git); keep out of this repo
+Release_01_Foundation_and_Scope_Formation/Thesis_Research_Project/
