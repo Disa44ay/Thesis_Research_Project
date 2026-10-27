@@ -1,8 +1,11 @@
 {
-  "phase": "0",
+  "phase": "1",
   "last_completed_batch": 0,
   "current_batch": null,
-  "queue": [],
+  "queue": [
+    {"batch": 1, "source": "claude-code-log:E--Thesis", "title": "pending triage"},
+    {"batch": 2, "source": "claude-code-log:E--Thesis-Thesis-Project", "title": "pending triage"}
+  ],
   "done_sources": [],
   "graphify_last_run_batch": 0,
   "branch": "vault-reconciliation",
