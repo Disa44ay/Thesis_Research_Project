@@ -1,9 +1,8 @@
 {
   "phase": "2",
-  "last_completed_batch": 3,
+  "last_completed_batch": 4,
   "current_batch": null,
   "queue": [
-    {"batch": 4, "source": "chat:E--Thesis/69b057d6-300d-4bba-9d61-5f9bd3c682d2.jsonl", "date_range": "2026-09-28"},
     {"batch": 5, "source": "chat:E--Thesis/5f946c25-809a-4dce-a18a-116674f2477d.jsonl", "date_range": "2026-09-30"}
   ],
   "excluded_sources": [
@@ -12,7 +11,8 @@
   "done_sources": [
     {"source": "chat:E--Thesis-Thesis-Project/5fa19c0c-b2e7-4d5f-9795-2492cce0d9f4.jsonl", "date_range": "2026-09-11/14", "result": "no new vault content; surfaced and resolved the master-branch ECC-layer conflict (see _meta/conflicts.md, 14_decisions/2026-10-27 - Recover ECC Capability Layer From Orphaned Master Branch.md)"},
     {"source": "chat:E--Thesis-Thesis-Project/93b0576e-9481-4d83-98a6-4c370d32a2f9.jsonl", "date_range": "2026-09-12/13", "result": "recovered PUBLICATION_FEASIBILITY_CRITIQUE_2026-09-13.md (root) + hard-stop rule into 00_project_governance/PROJECT_RULES.md; proposal-PDF ambiguity already resolved on disk, consistent with vault, no action needed"},
-    {"source": "chat:E--Thesis/f8b1bea9-cce9-4292-9034-304a65659923.jsonl", "date_range": "2026-09-23", "result": "confirmed main's Release 06 commit is clean (this session's QA caught and fixed real pre-commit content loss from an automated rebuild); appended detail to 16_session_history/SESSION_LOG.md's existing 2026-09-22 entry; confirmed master-branch divergence independently, consistent with batch 1 finding"}
+    {"source": "chat:E--Thesis/f8b1bea9-cce9-4292-9034-304a65659923.jsonl", "date_range": "2026-09-23", "result": "confirmed main's Release 06 commit is clean (this session's QA caught and fixed real pre-commit content loss from an automated rebuild); appended detail to 16_session_history/SESSION_LOG.md's existing 2026-09-22 entry; confirmed master-branch divergence independently, consistent with batch 1 finding"},
+    {"source": "chat:E--Thesis/69b057d6-300d-4bba-9d61-5f9bd3c682d2.jsonl", "date_range": "2026-09-28", "result": "no vault write needed; this session produced E:\\Thesis\\LOW_PRIORITY_VERIFICATION_2026-09-28.md (sibling file, outside Thesis_Project) and archived 3 verified-duplicate release folders into archive/pre_release06_verified_duplicate_release_folders/ (confirmed present on disk, matches current state exactly); the two folders with nested .git (Release_01, Release_05) it could not move for NTFS permission reasons are the same two still sitting at Thesis_Project root"}
   ],
   "graphify_last_run_batch": 0,
   "branch": "vault-reconciliation",
