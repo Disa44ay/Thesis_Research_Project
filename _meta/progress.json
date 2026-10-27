@@ -1,9 +1,8 @@
 {
   "phase": "2",
-  "last_completed_batch": 1,
+  "last_completed_batch": 2,
   "current_batch": null,
   "queue": [
-    {"batch": 2, "source": "chat:E--Thesis-Thesis-Project/93b0576e-9481-4d83-98a6-4c370d32a2f9.jsonl", "date_range": "2026-09-12/13"},
     {"batch": 3, "source": "chat:E--Thesis/f8b1bea9-cce9-4292-9034-304a65659923.jsonl", "date_range": "2026-09-23"},
     {"batch": 4, "source": "chat:E--Thesis/69b057d6-300d-4bba-9d61-5f9bd3c682d2.jsonl", "date_range": "2026-09-28"},
     {"batch": 5, "source": "chat:E--Thesis/5f946c25-809a-4dce-a18a-116674f2477d.jsonl", "date_range": "2026-09-30"}
@@ -12,7 +11,8 @@
     {"source": "chat:E--Thesis/12247207-a855-44bb-a238-240a90777103.jsonl", "reason": "this live session; process in a future batch once complete"}
   ],
   "done_sources": [
-    {"source": "chat:E--Thesis-Thesis-Project/5fa19c0c-b2e7-4d5f-9795-2492cce0d9f4.jsonl", "date_range": "2026-09-11/14", "result": "no new vault content; surfaced and resolved the master-branch ECC-layer conflict (see _meta/conflicts.md, 14_decisions/2026-10-27 - Recover ECC Capability Layer From Orphaned Master Branch.md)"}
+    {"source": "chat:E--Thesis-Thesis-Project/5fa19c0c-b2e7-4d5f-9795-2492cce0d9f4.jsonl", "date_range": "2026-09-11/14", "result": "no new vault content; surfaced and resolved the master-branch ECC-layer conflict (see _meta/conflicts.md, 14_decisions/2026-10-27 - Recover ECC Capability Layer From Orphaned Master Branch.md)"},
+    {"source": "chat:E--Thesis-Thesis-Project/93b0576e-9481-4d83-98a6-4c370d32a2f9.jsonl", "date_range": "2026-09-12/13", "result": "recovered PUBLICATION_FEASIBILITY_CRITIQUE_2026-09-13.md (root) + hard-stop rule into 00_project_governance/PROJECT_RULES.md; proposal-PDF ambiguity already resolved on disk, consistent with vault, no action needed"}
   ],
   "graphify_last_run_batch": 0,
   "branch": "vault-reconciliation",

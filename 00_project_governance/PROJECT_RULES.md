@@ -67,4 +67,19 @@ Update 2026-08-12: snapshot and helper provenance
 5.  The authoritative dataset link supplied by the user must be
     preserved in the dataset node.
 
+Update 2026-09-12: hard stop-condition on anomalies (recovered 2026-10-27
+from the orphaned `master` branch — see `_meta/conflicts.md`)
+
+Standing rule for this project, overriding any "disclose in the final
+report and continue" language anywhere else: if, mid-run, a file or
+directory is found missing/altered/deleted without the session having
+done it, or state doesn't match the last verified checkpoint, or
+something falls outside the current phase's planned scope — STOP
+EXECUTION IMMEDIATELY. Do not proceed to further steps, even unrelated
+ones already queued in the same phase. Surface exactly what was found,
+ask for explicit confirmation on how to proceed, and wait. "Found it,
+kept going, told you afterward" is a failure of this rule even when the
+anomaly turns out benign. Source: `chat:E--Thesis-Thesis-Project/
+93b0576e-9481-4d83-98a6-4c370d32a2f9.jsonl#L635-656`.
+
 ------------------------------------------------------------------------

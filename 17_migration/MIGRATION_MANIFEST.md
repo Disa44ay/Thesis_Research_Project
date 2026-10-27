@@ -270,3 +270,16 @@ No existing `main`/`vault-reconciliation` file was renamed, moved, or removed. T
 name. `.claude/settings.json`'s hooks are new to `main` — they will run on future Edit/Write/
 MultiEdit calls in this project from here on (quarantine guard + linkedin guard + the
 continuous-learning-v2 observe hooks); flagged here so that's not a surprise later.
+
+## Addendum (Phase 2 batch 2, same recovery)
+
+Two more items recovered from `master`, found via chat batch 2
+(`chat:E--Thesis-Thesis-Project/93b0576e-...jsonl`):
+
+- `PUBLICATION_FEASIBILITY_CRITIQUE_2026-09-13.md` (root) — restored verbatim from master
+  commit `50f4ace`, with a prepended notice pointing to the later notes that resolved its
+  open findings (Gate H, Gate E, B0-B5 results). Not referenced from anywhere else in the
+  vault previously (new content, not a replacement).
+- A standing "hard stop-condition on anomalies" rule, established 2026-09-12 in chat but never
+  written to any durable file — added as an "Update 2026-09-12" entry in
+  `00_project_governance/PROJECT_RULES.md`, same style as that file's existing dated updates.

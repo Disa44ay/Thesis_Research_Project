@@ -269,3 +269,5 @@ See [[31_defensibility_and_positioning/OPEN_ITEMS]].
 | Date | Decision | Full record |
 |---|---|---|
 | 2026-10-27 | Recover the orphaned `.claude/` ECC capability layer and `AUDIT_FIX_LOG.md` from the local `master` branch onto `main` | [[14_decisions/2026-10-27 - Recover ECC Capability Layer From Orphaned Master Branch]] |
+| 2026-09-12 (recorded 2026-10-27) | Hard stop-condition on any run-time anomaly — stop and ask, never "note and continue" | [[00_project_governance/PROJECT_RULES]] Update 2026-09-12 |
+| 2026-09-13 (recovered 2026-10-27) | Publication Feasibility Critique — workshop-tier verdict, Gate H/compute-cost gap flagged | [[PUBLICATION_FEASIBILITY_CRITIQUE_2026-09-13]] |
