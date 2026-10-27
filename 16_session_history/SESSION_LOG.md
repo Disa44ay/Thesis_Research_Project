@@ -265,6 +265,34 @@ N1's execution and all of N2-N5.
 that preceded N1; N1 execution and later notebooks are reserved for a
 future release.
 
+**Added 2026-10-27, recovered from chat `chat:E--Thesis/f8b1bea9-cce9-4292-9034-304a65659923.jsonl`
+(session ran 2026-09-23 05:34-06:34 UTC):** the packaging QA caught real content loss
+introduced by an earlier automated rebuild of the Release 06 candidate, before anything
+was committed or pushed:
+- `14_decisions/DECISION_LOG.md` had lost the entire "2026-09-10 – Match 132831 formally
+  excluded" entry (11 lines, sourced calibration numbers) — this file is append-only by
+  project rule, so losing an entry was a rule violation, not a stylistic drift.
+- The same calibration-defect sourced detail was stripped from `03_datasets/DATASET_DOCUMENTATION.md`,
+  `22_feasibility/BAA_BENCHMARK_CONSTRUCTION.md`, and `22_feasibility/FEASIBILITY_REPLICATION_STATUS.md`.
+- Match 132831 was wrongly re-listed as usable in more than one place.
+- `.obsidian/app.json` was blanked, and `RELATED_WORK_MATRIX.md` lost its frontmatter.
+- `16_session_history/SESSION_LOG.md` itself was missing a verification-pass entry (restored).
+
+All of the above were restored before the Release 06 commit landed — `main`'s actual
+Release 06 commit (`0024b96`, tag `release-06`/`v0.6.0`) does not carry these defects; this
+is a record of what the pre-commit QA pass caught, not a defect in the published history.
+
+This session also discovered, and left alone, that a local branch `master` holds a
+completely disjoint history (no common ancestor with `origin/main`) built from an
+"archive every release as a subfolder" layout, separate from the flat vault that `main`
+actually publishes — `master` was not used for Release 06 and was not touched here. See
+`_meta/conflicts.md` and `14_decisions/2026-10-27 - Recover ECC Capability Layer From
+Orphaned Master Branch.md` for what was later recovered from it (unrelated `.claude/`
+tooling content, not vault notes — so it did not carry this same content-loss risk).
+Also retroactively added tag `v0.5.0` to the existing Release 05 commit in both repos, so
+the version sequence reads continuously `v0.1.0`→`v0.6.0` (Release 05 itself had originally
+been tagged only `release-05`, breaking the `vX.Y.0` pattern).
+
 ------------------------------------------------------------------------
 
 # Session Log — Release 07 Addition
