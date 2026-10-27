@@ -9,8 +9,7 @@ Anchor papers
 2.  [[../04_literature/sources/SOURCE - SoccerNet Challenges 2026]]
     documents the current 30-second observation to 5-second future
     challenge and reviewed BAA methods.
-3.  [[../04_literature/sources/SOURCE - Ochin Game State Action
-    Detection 2025]] establishes video plus explicit game-state graph
+3.  [[../04_literature/sources/SOURCE - Ochin Game State Action Detection 2025]] establishes video plus explicit game-state graph
     fusion for observed-action detection.
 4.  [[../04_literature/sources/SOURCE - SoccerTrack v2 2025]] provides
     the synchronized public data substrate.

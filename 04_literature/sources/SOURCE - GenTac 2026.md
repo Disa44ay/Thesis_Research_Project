@@ -20,8 +20,7 @@ Relevance
 
 Decision effect
 
-[[07_topic_selection/candidates/Candidate 03 - Tactical State
-Forecasting]] is downgraded unless reframed around a distinct target and
+[[07_topic_selection/candidates/Candidate 03 - Tactical State Forecasting]] is downgraded unless reframed around a distinct target and
 public-data contribution.
 
 ------------------------------------------------------------------------

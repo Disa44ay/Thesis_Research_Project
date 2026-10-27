@@ -34,3 +34,14 @@ canonical revision pinning, and independent teammate replication listed
 in [[../13_execution/ROADMAP]].
 
 ------------------------------------------------------------------------
+
+Update 2026-10-14 (Release 07)
+
+All six variants (B0–B5) are trained and evaluated on 5 grouped folds over 9
+matches (2026-10-02/03), with N4 aggregation, a data-efficiency study and a GSR
+alignment check. Results: [[../29_results_and_evidence/RESULTS_INDEX]].
+Main-protocol mean mAP10: B0 0.0677, B1 0.1270, B2 0.1350, B3 0.1334, B4
+0.1258, B5 0.1285; no pairwise difference is significant at n = 5. Independent
+teammate replication is still open.
+
+------------------------------------------------------------------------

@@ -43,4 +43,4 @@ halves without the offset and ignored the tail-loss defect entirely.
   pending further review (that review happened during N1 execution and
   is out of scope for this release).
 - This result is generalized into
-  [[../../Reusable_Research_OS/13_gate_extension_validation/MULTI_INSTANCE_GENERALIZATION_CHECK]].
+  Reusable_Research_OS vault: `13_gate_extension_validation/MULTI_INSTANCE_GENERALIZATION_CHECK`.

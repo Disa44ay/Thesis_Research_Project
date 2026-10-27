@@ -50,3 +50,13 @@ separate release. Release 06 covers `25_gate_validation/` (Gate H and
 Gate E extension results) and `26_implementation_architecture/` (the
 four-notebook pipeline decision, `common.py`'s architecture, and the
 general quarantine-mechanism design).
+
+## Release 07 row (added 2026-10-14)
+
+| Public release | Historical basis | Milestone |
+|---|---|---|
+| Release 07 | Release 06 plus N1–N4 as executed, the v1.2 dataset track, B0–B5 training and evaluation, defensibility and literature work, 2026-09-22 to 2026-10-14 | Implementation and B0–B5 Results |
+
+Release 06 reserved "N1–N5" for a separate release; this is that release. N5
+was never scoped on its own; its intended parts ran as N4 and standalone
+notebooks. See [[VERSION_BRIEF]] and [[START_HERE]].

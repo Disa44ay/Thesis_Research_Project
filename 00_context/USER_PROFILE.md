@@ -70,7 +70,6 @@ Capacity update 2026-08-10
 
 For execution planning, treat the team as three formal members but only
 two members with reliable capacity for continuous research and
-implementation work. See [[01_goals_constraints/constraints/Team
-Capacity]].
+implementation work. See [[01_goals_constraints/constraints/Team Capacity]].
 
 ------------------------------------------------------------------------

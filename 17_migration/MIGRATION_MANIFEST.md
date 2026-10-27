@@ -146,3 +146,66 @@ identified and fixed during Release 05 packaging (see
 - N1's own artifacts (notebook outputs, dataset inventory, the specific
   132877 quarantine record) are not part of this migration and will be
   introduced in a future release's own migration manifest.
+
+------------------------------------------------------------------------
+
+# Migration Manifest — Release 07 Addition (2026-10-14)
+
+## Old structure
+
+Release 06 tree (folders `00_` to `26_`, root docs), commit `0024b96`, tag
+`v0.6.0`. Work after 2026-09-22 existed only outside the vault: claude.ai
+Project documents (`claude/…`), Project memory notes, the results workbook, and
+Drive artifacts.
+
+## New structure
+
+```
+Thesis_Project/
+├── START_HERE.md                                   (NEW)
+├── 27_data_pipeline_execution/   13 notes          (NEW)
+├── 28_model_training/             8 notes          (NEW)
+├── 29_results_and_evidence/      11 notes          (NEW)
+├── 30_failures_and_fixes/        18 notes          (NEW)
+├── 31_defensibility_and_positioning/ 7 notes       (NEW)
+├── 32_provenance_and_governance/  7 notes          (NEW)
+├── 14_decisions/                 +22 notes, DECISION_LOG appended
+├── docs/diagrams/architecture/b0_b5_model_family_r07.md        (NEW)
+├── docs/diagrams/experiments/data_to_results_pipeline_r07.md   (NEW)
+├── docs/diagrams/knowledge_graph/release_07_reasoning_chain_r07.md (NEW, new subfolder)
+├── README.md, ARCHITECTURE.md, CURRENT_STATE.md, VERSION_BRIEF.md   (rewritten)
+├── RELEASE_HISTORY.md, KNOWLEDGE_GRAPH.md, GRAPH_AUDIT.md           (appended)
+├── FILE_INTEGRITY_SHA256.txt                                       (regenerated)
+└── appended: 03_datasets/DATASET_DOCUMENTATION, 08_experiments/EXPERIMENT_LOG,
+    08_experiments/EXPERIMENT_STATUS, 09_implementation/IMPLEMENTATION_STATUS,
+    10_writing/THESIS_AND_PAPER_STATUS, 13_execution/ROADMAP,
+    16_session_history/SESSION_LOG, 18_version_history/VERSION_HISTORY,
+    22_feasibility/ERROR_LOG, 22_feasibility/FEASIBILITY_REPLICATION_STATUS,
+    25_gate_validation/GATE_STATUS_SUMMARY,
+    26_implementation_architecture/FOUR_NOTEBOOK_PIPELINE_DECISION,
+    00_project_governance/CURRENT_STATE, this file
+```
+
+Folder numbers 27–32 are the next free numbers after `26_`.
+
+## Migration path
+
+1. Checkpoint: local vault verified identical to `v0.6.0` before any change.
+2. Link repair on 30 existing notes and `.obsidian/app.json` (approved;
+   [[32_provenance_and_governance/VAULT_LINK_REPAIR_2026-10-14]]).
+3. Content from Project documents and memory written as atomic notes, each
+   citing its source; key result numbers re-read from Drive primary files.
+4. Logs appended; four root files rewritten; audit and hashes regenerated.
+
+## Compatibility
+
+No Release 01–06 path was renamed, moved or removed. Cross-vault wikilinks
+were turned into plain-text references; anything that relied on those links as
+graph edges now reads the text instead. The `RELATED_WORK_MATRIX.md` garbled
+links remain as before.
+
+## Deprecated
+
+As current references (kept as history): v1.0 counts (8,917 / 8,897), the
+8-match census, Release 06 `CURRENT_STATE.md` content, the "5.4M parameters"
+figure.

@@ -87,3 +87,12 @@ Handoff files
     earlier vault-native feasibility design.
 
 ------------------------------------------------------------------------
+
+## Release 07 note (2026-10-14)
+
+The ten-match extension ran on the v1.2 track (9 usable matches;
+[[../27_data_pipeline_execution/DATA_PIPELINE_INDEX]]). **Independent teammate
+replication has still not happened** and is listed as a limitation
+([[../31_defensibility_and_positioning/LIMITATIONS_REGISTER]]).
+
+------------------------------------------------------------------------

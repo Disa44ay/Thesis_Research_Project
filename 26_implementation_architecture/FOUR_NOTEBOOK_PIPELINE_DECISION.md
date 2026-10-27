@@ -64,3 +64,15 @@ duplicating logic across notebooks.
 
 This file records the pipeline-split decision itself, made 2026-09-14,
 before N1 was executed. It does not include N1's actual run results.
+
+
+------------------------------------------------------------------------
+
+## Release 07 addition — as executed (2026-10-14)
+
+The four-notebook split held for N1 and N2. In practice the "N3 Game-State
+Features" and "N4 Fusion & Baselines" stages became `N3_PreFlight` (CPU),
+`N3_Prep` (CPU), `N3_Train` (GPU, all of B0–B5) and an N4 aggregation notebook
+(CPU), plus standalone data-efficiency and GSR-check notebooks. The v1.2 track
+uses `common_v12.py` instead of `common.py`. See
+[[28_model_training/MODEL_TRAINING_INDEX]].

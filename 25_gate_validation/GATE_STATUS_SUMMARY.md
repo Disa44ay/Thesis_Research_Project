@@ -5,7 +5,7 @@ updated: 2026-09-22
 related:
   - "[[GATE_H_COMPUTE_FEASIBILITY_RESULTS]]"
   - "[[GATE_E_MULTI_MATCH_OFFSET_RESULTS]]"
-  - "[[../../Reusable_Research_OS/13_gate_extension_validation/TRACKING_SYNC_RECONCILIATION_NOTE]]"
+  - "Reusable_Research_OS vault: `13_gate_extension_validation/TRACKING_SYNC_RECONCILIATION_NOTE`"
 ---
 
 # Gate Status Summary — Release 06
@@ -30,7 +30,7 @@ remote at that point. The record above, relayed directly in the working
 session, shows both gates resolved with specific dated results.
 
 Per the reconciliation principle this discrepancy is generalized into
-([[../../Reusable_Research_OS/13_gate_extension_validation/TRACKING_SYNC_RECONCILIATION_NOTE]]),
+(Reusable_Research_OS vault: `13_gate_extension_validation/TRACKING_SYNC_RECONCILIATION_NOTE`),
 neither record is treated as automatically correct. Both are stated
 here, dated, side by side. The gap closes when the Gate H and Gate E
 work is pushed to the git remote and the next automated check picks it
@@ -45,3 +45,16 @@ gate-result files it summarizes, deliberately stop before the N1
 inventory, exact window counts, GSR-array build results, and the final
 132877 quarantine decision are not included here. They belong to a
 future release covering N1 through N5.
+
+
+------------------------------------------------------------------------
+
+## Release 07 addition (2026-10-14)
+
+- The 132877 decisions that Release 06 kept out of scope are now recorded:
+  quarantined in N1 on v1.0 ([[14_decisions/2026-09-22 - Match 132877 Quarantined In N1]]),
+  released on v1.2 ([[14_decisions/2026-09-29 - Held Matches Option B]]).
+  The +12-frame H1 residual itself was never explained.
+- The tracking-sync gap stated above is closed in practice by the cross-chat
+  ledger ([[32_provenance_and_governance/CROSS_CHAT_SYNC_PROTOCOL]]). Release 07
+  is the first git release since Release 06.

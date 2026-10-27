@@ -159,8 +159,7 @@ The candidate survived only after narrowing the novelty boundary.
 
 1.  [[04_literature/sources/SOURCE - FAANTRA 2025]] defines future Ball
     Action Anticipation.
-2.  [[04_literature/sources/SOURCE - Ochin Game State Action Detection
-    2025]] already fuses visual and explicit game-state features, but
+2.  [[04_literature/sources/SOURCE - Ochin Game State Action Detection 2025]] already fuses visual and explicit game-state features, but
     for detection rather than anticipation.
 3.  [[04_literature/sources/SOURCE - GenTac 2026]] and
     [[04_literature/sources/SOURCE - TacticGen 2026]] make generic

@@ -92,3 +92,11 @@ status, including the Gate H and Gate E extension resolutions recorded
 in [[../25_gate_validation/GATE_STATUS_SUMMARY]]. Read this file for
 the Release 05 snapshot of project state; read the root `CURRENT_STATE.md`
 for the current one.
+
+## Release 07 note (2026-10-14)
+
+Still kept as the Release 05 snapshot. The current state is in the root
+[[../CURRENT_STATE]]; new readers should start at [[../START_HERE]]. The
+"immediate next action" above (ten-match extension, replication) was overtaken
+by the v1.2 track: the extension ran on 9 usable matches; replication is still
+open.

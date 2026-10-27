@@ -48,3 +48,14 @@ API/deployment layer) has not started - only the single-match
 feasibility probe has run.
 
 ------------------------------------------------------------------------
+
+Update 2026-10-14 (Release 07)
+
+Production-scale implementation ran on 9 matches: N1/N2 pipelines, a pinned
+v1.2 data layer (`common_v12.py` 0.5.1), D9 cleaning, N3 training
+infrastructure with resumable, crash-isolated folds, and N4 aggregation. See
+[[../27_data_pipeline_execution/DATA_PIPELINE_INDEX]] and
+[[../28_model_training/MODEL_TRAINING_INDEX]]. The API/deployment demo
+(Objective 5, one variant) has no recorded status: Unknown.
+
+------------------------------------------------------------------------

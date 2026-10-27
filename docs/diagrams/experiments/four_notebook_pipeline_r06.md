@@ -3,7 +3,7 @@ type: diagram
 status: active
 purpose: "Four-notebook pipeline architecture and the shared common.py module."
 created: 2026-09-22
-related_document: "[[../../26_implementation_architecture/FOUR_NOTEBOOK_PIPELINE_DECISION]]"
+related_document: "[[../../../26_implementation_architecture/FOUR_NOTEBOOK_PIPELINE_DECISION]]"
 ---
 
 # Four-Notebook Pipeline — Release 06

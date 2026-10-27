@@ -91,3 +91,32 @@ This is not a full experiment log entry for N1's dataset build or any
 B0-B5 model run — those experiments have not been packaged into this
 release. Only the two pre-implementation gate-validation scripts above
 are in scope.
+
+------------------------------------------------------------------------
+
+# Experiment Log — Release 07 Addition
+
+Each entry links to its full record. Evidence labels as in [[START_HERE]].
+
+| Date | Run | Result (short) | Record |
+|---|---|---|---|
+| 2026-09-22 | N1 v1.0 | 8 matches, 8,897 usable windows (superseded) | [[27_data_pipeline_execution/N1_ACQUIRE_VALIDATE_V10_RUN]] |
+| 2026-09-23 | N2 v1.0, A100-40GB | 16 halves, 512-d FP16 | [[27_data_pipeline_execution/N2_VISUAL_FEATURES_V10_RUN]] |
+| 2026-09-24 | N1 v1.2 + independent checks | 0 STOP; 11,050 windows | [[27_data_pipeline_execution/V12_RELEASE_LOCK]] |
+| 2026-09-24 | Follow-ups A, B, C, E | v1.2 clock supported; C inconclusive | [[27_data_pipeline_execution/V12_CLOCK_ALIGNMENT_EVIDENCE]] |
+| 2026-09-24 | Checks Part III | 16/16 N2 halves reusable | [[27_data_pipeline_execution/N2_FEATURE_REUSE_CHECK]] |
+| 2026-09-24 | Parts J–N | off-pitch, roster, gaps, speed (max 10.52 m/s) | [[27_data_pipeline_execution/OFF_PITCH_ROSTER_SPEED_CHECKS]] |
+| 2026-09-25 | Held-match test T1–T6 | rules say EXCLUDE both; rule flaw found | [[27_data_pipeline_execution/HELD_MATCH_TEST_T1_T6]] |
+| 2026-09-25 | N3 timing pilot (B1) | ~16 CU/h, 301.6 MB; no accuracy number | [[28_model_training/N3_TIMING_PILOT]] |
+| 2026-09-29 | N1c-v2: decision + D9 + figures | 9,972 → 9,928 windows; 43 figures | [[27_data_pipeline_execution/D9_PREPROCESSING_RUN]] |
+| 2026-09-30 | N2 for 132877 + row check | both halves PASS | [[27_data_pipeline_execution/MATCH_132877_N2_EXTRACTION]] |
+| 2026-09-30 | N3_PreFlight | census, weights, 5 folds, cost floor | [[28_model_training/N3_PREFLIGHT]] |
+| 2026-10-01 | N3_Prep | derived state, S_MAX 35 | [[28_model_training/N3_PREP]] |
+| 2026-10-02/03 | N3_Train B0–B5 × 5 folds | B2 0.1350 best mean mAP10; nothing significant | [[29_results_and_evidence/B0_B5_MAIN_PROTOCOL_RESULTS]] |
+| 2026-10-03 | N4 aggregation | official scorer, 10 Wilcoxon tests, fold diagnostic | [[28_model_training/N4_AGGREGATION]] |
+| 2026-10-03/04 | Data-efficiency study (B3) | curve still rising at 100 % | [[29_results_and_evidence/DATA_EFFICIENCY_STUDY]] |
+| 2026-10-04 | GSR zero-offset pixel check | Run 1 invalid; Run 2 peaks at 0 on the mean | [[29_results_and_evidence/GSR_ZERO_OFFSET_PIXEL_CHECK]] |
+
+The 2026-08-20 "planned next entries" above (teammate replication, nine-match
+extension, first B0/B1 run): the extension and all baselines ran on the v1.2
+track; teammate replication has still not happened.

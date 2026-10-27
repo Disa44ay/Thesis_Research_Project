@@ -88,3 +88,28 @@ decision covers pipeline buildability only.
 The next public release for this project will cover N1 through N5 as a
 single unit, consistent with the user's explicit instruction that
 "N1-N5 will be in a separate release."
+
+------------------------------------------------------------------------
+
+# Roadmap — Release 07 Addition (2026-10-14)
+
+## Done since Release 06
+
+N1 (v1.0 and v1.2), N2 (v1.0 + 132877), dataset pin, held-match decision, D9
+cleaning, N3 pre-flight/prep/train for B0–B5, N4 aggregation, data-efficiency
+study, GSR pixel check, limitations and literature positioning. The
+tracking-sync gap of Release 06 is closed by the cross-chat ledger.
+
+## Next (thesis deadline roughly late Oct–Nov 2026)
+
+1. Write the thesis using [[31_defensibility_and_positioning/CLAIM_WORDING_RULES]]
+   and [[31_defensibility_and_positioning/LIMITATIONS_REGISTER]].
+2. Related-work sentence on anticipation vs spotting; FOOTPASS re-added.
+3. Objective 5 demo (one variant) — status Unknown.
+4. Cheap strengthening if time allows: seed repeats for B3, a paired test on
+   the GSR pixel check, independent replication.
+5. Records: re-export the workbook, rebuild the handout PDF, apply protocol v3,
+   commit and tag Release 07 (`v0.7.0`).
+
+Full list: [[31_defensibility_and_positioning/OPEN_ITEMS]]. Publication track:
+[[31_defensibility_and_positioning/FUTURE_WORK_PUBLICATION_TRACK]].

@@ -1,69 +1,76 @@
 ---
 type: architecture
 status: active
-updated: 2026-09-22
-note: "This file is a full rewrite for Release 06, describing the current architecture directly rather than as a diff against Release 05."
+updated: 2026-10-14
+note: "Full rewrite for Release 07, describing the system as executed. The Release 06 version (as designed, before N1) is in git at v0.6.0."
 related:
   - "[[README]]"
   - "[[VERSION_BRIEF]]"
-  - "[[26_implementation_architecture/FOUR_NOTEBOOK_PIPELINE_DECISION]]"
+  - "[[28_model_training/B0_B5_ARCHITECTURE]]"
+  - "[[27_data_pipeline_execution/DATA_PIPELINE_INDEX]]"
 ---
 
-# Architecture — Release 06 Update
+# Architecture — Release 07 (as executed)
 
-## Updated flow
+## Flow
 
 ```
-Research Goal --> Dataset Selection (SoccerTrack v2) --> Mini Feasibility
-Pilot (single match) --> Pre-Implementation Gate Extension
-(Gate H compute measurement, Gate E multi-match offset check)
---> Four-Notebook Pipeline (N1 Acquire & Validate, N2 Visual Features,
-N3 Game-State Features, N4 Fusion & Baselines) --> B0-B5 Model Matrix
---> Evaluation --> Publication
+Research goal -> SoccerTrack v2 -> feasibility pilot (R05) -> Gate H / Gate E (R06)
+-> N1/N2 on v1.0 -> dataset drift found -> v1.2 track with pinned release lock
+-> validation (follow-ups A-E, Part III, Parts J-N, held-match test T1-T6)
+-> D9 cleaning -> N3_PreFlight -> N3_Prep -> N3_Train (B0-B5 x 5 folds)
+-> N4 aggregation -> results, limitations -> thesis
 ```
 
-## The gate-extension stage, applied to this project
+Diagram: [[docs/diagrams/experiments/data_to_results_pipeline_r07]].
 
-- **Gate H (compute feasibility):** measured ~5.8 min/match,
-  ~0.73 compute units/match, GPU at ~0.34% utilization for the
-  acquisition/validation stage. Result: CPU-only feasible. See
-  `25_gate_validation/GATE_H_COMPUTE_FEASIBILITY_RESULTS.md`.
-- **Gate E extension (multi-match offset):** the Release 05 single-match
-  1-second offset held in 14/20 halves, was absent in 6/20; a new
-  tail-loss defect was found in 10/20 halves; one half unresolved. See
-  `25_gate_validation/GATE_E_MULTI_MATCH_OFFSET_RESULTS.md`.
+## Data layer (v1.2 track)
 
-## Pipeline architecture
+- Module `common_v12.py` 0.5.1 on Drive `Thesis_Project_v12/code/`.
+- Release lock: HF commit `325bd4c5…`, 197 files, write-once, every download
+  verified before use ([[27_data_pipeline_execution/V12_RELEASE_LOCK]]).
+- Clock: annotation frame k = video frame k
+  ([[14_decisions/2026-09-24 - D2 Adopt v1.2 Clock]]).
+- Hold registry: `C.record_decision` (append-only) and `C.refresh_holds`
+  replace v1.0's `QUARANTINED_MATCHES` tuple; per-window `hold_state` /
+  `usable` columns. 132831 EXCLUDE, 132877 RELEASED_BY_DECISION.
+- Cleaning: `preprocess_v12.py` flags cells / frames / windows without
+  deleting frames ([[27_data_pipeline_execution/D9_PREPROCESSING_RUN]]).
 
-Four Colab notebooks share a single `common.py` module on Google Drive:
+## Features
 
-- **N1 — Acquire & Validate** (CPU-only, per Gate H): dataset pull,
-  alignment/quarantine checks, window index.
-- **N2 — Visual Features** (GPU): ResNet-18 feature extraction.
-- **N3 — Game-State Features**: GSR-derived feature representation.
-- **N4 — Fusion & Baselines**: B0-B5 model training and evaluation.
+- Visual: 5 FPS frozen ResNet-18, 512-d FP16; row j = frame 5j, time 0.2 j.
+  v1.0 arrays reused for 8 matches; new extraction for 132877 (`n2_v12.py`).
+- Game state: positions, velocity (25-frame lag), presence, role, team per
+  slot; ball excluded; R4 off-pitch masking.
+- Relations: B4 flat 1,785-d (35 slots padded, validity mask); B5 graph on
+  native slots.
 
-See `26_implementation_architecture/FOUR_NOTEBOOK_PIPELINE_DECISION.md`
-and `26_implementation_architecture/COMMON_PY_ARCHITECTURE.md` for the
-full reasoning.
+## Models
 
-## Quarantine mechanism
+One config-driven class; temporal Transformer encoder + query decoder
+(actionness, class, time) + Hungarian matching; B0 is a statistical floor.
+1.35–1.59M parameters. [[28_model_training/B0_B5_ARCHITECTURE]],
+[[docs/diagrams/architecture/b0_b5_model_family_r07]].
 
-`common.py` defines a general, reasoned exclusion mechanism for dataset
-instances that fail alignment or other validation checks. See
-`26_implementation_architecture/QUARANTINE_MECHANISM_DESIGN.md` for the
-design; this release does not specify which instances are quarantined
-under it, since those decisions are made as each notebook actually
-runs.
+## Training and evaluation
 
-## Unchanged
+Class-weighted loss (sqrt-inverse, 10x cap) with learned uncertainty weights;
+early stopping on raw validation loss; resumable, crash-isolated folds with run
+manifests. Two scorers: main protocol and the official SoccerNet scorer;
+Wilcoxon with Holm. [[28_model_training/TRAINING_INFRASTRUCTURE]],
+[[28_model_training/EVALUATION_PROTOCOL]].
 
-The proposal content (`21_proposal/`), the single-match feasibility
-evidence (`22_feasibility/`), the experiment framework
-(`23_experiment_framework/`), and the publication positioning
-(`24_publication_positioning/`) are unchanged from Release 05.
+## Deployment
 
-## Scope boundary
+Objective 5 (one-variant end-to-end demo, no recurring paid infrastructure,
+[[20_system_architecture/DEPLOYMENT_ARCHITECTURE]]) has no recorded build
+status. Unknown.
 
-This architecture update describes the pipeline as designed, before N1
-executed. It does not describe N1's actual output.
+## What stayed the same
+
+The four-notebook idea and shared-module principle from Release 06
+([[26_implementation_architecture/FOUR_NOTEBOOK_PIPELINE_DECISION]]), the
+quarantine principle ([[26_implementation_architecture/QUARANTINE_MECHANISM_DESIGN]]),
+the 30 s / 5 s / 10-class protocol, and the CPU-first, GPU-only-where-needed
+rule from Gate H.

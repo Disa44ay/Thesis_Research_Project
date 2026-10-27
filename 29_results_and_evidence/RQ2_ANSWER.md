@@ -1,0 +1,68 @@
+---
+type: research-answer
+status: answer-for-thesis
+release: "Release 07"
+updated: 2026-10-14
+evidence: "overall numbers VERIFIED; per-class main-protocol deltas SECONDARY"
+sources:
+  - "final_summary.json, official_faantra_protocol_scores.json, all_pairwise_significance_n4.json, fold_diagnostic_n4.json (Drive, read 2026-10-14)"
+  - "claude/LIMITATIONS_2026-10-04.md item 1; claude/DEFENSIBILITY_ASSESSMENT_2026-10-04.md (per-class deltas)"
+related:
+  - "[[29_results_and_evidence/PER_CLASS_AND_FOLD_DIAGNOSTICS]]"
+  - "[[29_results_and_evidence/PAIRWISE_SIGNIFICANCE]]"
+  - "[[06_research_gaps/Gap - Relation Aware Player Interactions for BAA]]"
+  - "[[14_decisions/2026-10-01 - Keep Model Capacity Small]]"
+---
+
+# RQ2 — does relation-aware modelling add value beyond flat state?
+
+> RQ2: "If game state is useful, does relation-aware modeling of player
+> interactions offer additional value beyond a flat representation of the same
+> information?"
+
+## Answer
+
+**No overall gain at this model size and data size. A class-conditional
+pattern underneath, which depends on the scorer. Nothing is significant.**
+
+| Comparison | Main mAP10 | Folds | p (raw / Holm) |
+|---|---|---|---|
+| B4 flat relations vs B3 | 0.1258 vs 0.1334 (−0.0076) | B4 ahead 1/5 | 0.1875 / 1.0 |
+| B5 relation-aware vs B3 | 0.1285 vs 0.1334 (−0.0049) | B5 ahead 2/5 | 0.3125 / 1.0 |
+| B5 vs B4 (the information-matched pair) | +0.0027 | B5 ahead 2/5 | 1.0 / 1.0 |
+
+Official scorer: fold-mean puts B3 (0.1435) above B4 (0.1389) and B5 (0.1411);
+pooled puts B4 (0.1331) above B3 (0.1317). The B3/B4 order depends on the
+metric.
+
+## Class-conditional pattern (main protocol, SECONDARY)
+
+Relations help DRIVE (B4 +0.024, B5 +0.027 AP vs B3) and PLAYER SUCCESSFUL
+TACKLE (+0.009, +0.007) — both classes are about one player's position relative
+to another. Both also gain under the official scorer (VERIFIED: DRIVE B3 0.434
+→ B4 0.487, B5 0.466; TACKLE 0.022 → 0.026, 0.025). PASS is the largest main-
+protocol loss (−0.025, −0.052), but under the official scorer B4's PASS (0.459)
+is above B3's (0.429) and only B5's (0.397) is below. Do not write "relations
+hurt PASS" without naming the scorer.
+
+## Is the shortfall caused by sparse relation data?
+
+Correlation of per-fold B4/B5 − B3 with pair-valid density: r = −0.04
+(p = 0.95) for B4, r = −0.53 (p = 0.36) for B5 (recomputed from
+`fold_diagnostic_n4.json` in this release). **Caveat added in this release:**
+pair-valid density barely varies across folds (0.3868 to 0.3878), so this test
+has almost nothing to work with. The sparsity explanation is not supported, but
+it was not strongly tested either. See
+[[29_results_and_evidence/PER_CLASS_AND_FOLD_DIAGNOSTICS]].
+
+## Possible reading (not tested)
+
+The 1,785-dim flat relation vector competes for capacity in a small shared
+model (B4 has the most parameters, 1,587,535, and the weakest mean).
+
+## Scope of the claim
+
+"Relations did not help **at this model scale** (~1.5M parameters, ~9.9k
+windows)." Not "relations do not help". The data curve was still rising
+([[29_results_and_evidence/DATA_EFFICIENCY_STUDY]]), so the variants may not
+have had enough data to separate.

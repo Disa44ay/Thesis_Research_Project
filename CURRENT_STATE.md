@@ -1,57 +1,62 @@
 ---
 type: current-state
 status: active
-updated: 2026-09-22
+updated: 2026-10-14
+release: "Release 07"
+related:
+  - "[[START_HERE]]"
+  - "[[31_defensibility_and_positioning/OPEN_ITEMS]]"
+  - "[[29_results_and_evidence/RESULTS_INDEX]]"
 ---
 
-# Current State (Release 06)
+# Current State (Release 07, as of 2026-10-14)
 
 ## What this project is
 
-A thesis project studying whether synchronized player game-state data
-(from SoccerTrack v2's Game State Reconstruction) improves short-horizon
-Ball Action Anticipation over visual-only models, via a B0-B5 model
-comparison (statistical floor, visual-only, game-state-only, simple
-fusion, flat-relations, relation-aware fusion).
+A thesis testing whether synchronized player game state improves short-horizon
+Ball Action Anticipation over visual-only models, via a B0–B5 comparison on
+SoccerTrack v2.
 
-## What is confirmed as of this release
+## Confirmed
 
-- The Release 04/05 single-match feasibility pilot passed (match
-  117093: alignment confirmed, features extracted, windows built).
-- Gate H (compute feasibility): resolved 2026-09-15. The
-  acquisition/validation stage is CPU-only feasible at near-zero
-  compute cost — see `25_gate_validation/GATE_H_COMPUTE_FEASIBILITY_RESULTS.md`.
-- Gate E extension (multi-match offset): resolved 2026-09-16/17. The
-  single-match offset does not generalize as a universal constant; a
-  new tail-loss defect was found; one half remains unclassified — see
-  `25_gate_validation/GATE_E_MULTI_MATCH_OFFSET_RESULTS.md`.
-- The four-notebook pipeline architecture (N1-N4 + shared `common.py`)
-  and the general quarantine-mechanism design are decided — see
-  `26_implementation_architecture/`.
+- **Dataset pinned:** HF commit `325bd4c5…`, lock_sha256 `12384556…0767ab`
+  (2026-09-24). [[27_data_pipeline_execution/V12_RELEASE_LOCK]]
+- **Usable set:** 9 matches, 18 halves, 9,928 cleaned windows; 132831
+  excluded; 132877 released 2026-09-29.
+  [[27_data_pipeline_execution/DATASET_COUNTS_LEDGER]]
+- **All six variants trained** on 5 grouped folds (2026-10-02/03) and
+  aggregated (N4, 2026-10-03). Primary files on Drive; key ones re-read
+  2026-10-14.
+- **Main-protocol mean mAP10:** B0 0.0677 · B1 0.1270 · B2 0.1350 · B3 0.1334
+  · B4 0.1258 · B5 0.1285. [[29_results_and_evidence/B0_B5_MAIN_PROTOCOL_RESULTS]]
+- **No pairwise B1–B5 difference is significant** (10 Wilcoxon tests, Holm
+  p = 1.0). [[29_results_and_evidence/PAIRWISE_SIGNIFICANCE]]
+- **RQ1:** consistent directional benefit from game state, not confirmed.
+  **RQ2:** no overall gain from relations at this scale; class-conditional
+  pattern. [[29_results_and_evidence/RQ1_ANSWER]], [[29_results_and_evidence/RQ2_ANSWER]]
+- **Data-efficiency curve still rising** at 100 %.
+- **GSR zero offset:** supported by a small pixel check, not proven.
+- **Verdict:** defensible for the thesis bar.
+  [[31_defensibility_and_positioning/DEFENSIBILITY_VERDICT]]
 
-## What is deliberately not in this release
+## Open (top items)
 
-Per explicit scope decision, N1 (Acquire & Validate) has already
-executed per project memory (completed 2026-09-22), and N2-N5 have not
-yet started. None of that work — dataset inventory counts, exact window
-and GSR-array figures, the final 132877 quarantine decision, or any
-later notebook's output — is packaged into Release 06. It is reserved
-for a future, separate release covering N1 through N5.
+1. Write the thesis (deadline roughly late Oct–Nov 2026).
+2. Anticipation-vs-spotting sentence in related work; FOOTPASS re-added.
+3. Objective 5 demo status: Unknown.
+4. Optional strengthening: seed repeats, paired GSR test, replication.
+5. Records: workbook re-export, handout PDF rebuild, protocol v3 in the
+   scheduled task, git commit and tag of this release.
 
-## Open item: tracking-sync gap
+Full list: [[31_defensibility_and_positioning/OPEN_ITEMS]].
 
-The companion Reusable Research OS's `13_gate_extension_validation/TRACKING_SYNC_RECONCILIATION_NOTE.md`
-generalizes a real, currently open discrepancy: this project's
-automated git-based state check (`claude/CURRENT_STATE.md`, local
-vault) reported Gate H and the Gate E extension as "not yet run" as of
-its last run (2026-09-21), because that work had not yet been pushed to
-the git remote. The session-relayed record in this file, and in
-`25_gate_validation/`, shows both gates resolved. Both records are
-correct within their own scope; the gap closes when the work is pushed
-and the next automated check runs — not before.
+## Which other records are stale
 
-## Immediate next action
+`claude/CURRENT_STATE.md` (body), `RELEASE_07_STAGING_LOG.md` §2 and §9–10,
+the workbook's text sheets, and `handout.pdf` lag behind this note.
+[[30_failures_and_fixes/BUG_DOCUMENTATION_STATUS_DRIFT]].
 
-Push the Gate H and Gate E extension documentation to the git remote so
-the automated daily check reflects the resolved status. Then begin
-scoping the N1-N5 release.
+## Previous state
+
+Release 06 state ("N1 not yet packaged; tracking-sync gap open") is in git at
+`v0.6.0`. The tracking-sync gap is closed by the cross-chat ledger.

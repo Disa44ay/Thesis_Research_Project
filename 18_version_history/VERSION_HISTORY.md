@@ -71,7 +71,7 @@ Public Git release mapping
 -   Release 05: Release 04 plus the executed feasibility pilot,
     2026-08-16 to 2026-08-20
 
-See [[../../RELEASE_HISTORY]] and [[../../VERSION_BRIEF]].
+See [[../RELEASE_HISTORY]] and [[../VERSION_BRIEF]].
 
 ------------------------------------------------------------------------
 
@@ -88,3 +88,16 @@ Research OS. Release 06 packages only the portion of v6 that precedes
 N1's execution. N1 itself completed 2026-09-22 per project memory, but
 its execution results are deliberately withheld from this release and
 will be packaged, along with N2-N5, in a later release.
+
+------------------------------------------------------------------------
+
+# Version History — Release 07 Addition
+
+| Internal version | Public release | Date closed | Headline |
+|---|---|---|---|
+| v7 | Release 07 | 2026-10-14 | Implementation and B0–B5 results: N1–N4 executed on a pinned v1.2 dataset, all six variants trained on 5 grouped folds, limitations and positioning recorded |
+
+Continues v1 → v2 → v3 → v4 → v5 → v6 → v7, in step with the Reusable
+Research OS Release 07. Release 06's reserved "N1–N5 release" is this one; N5
+was never separately scoped, and its parts (aggregation, data-efficiency,
+alignment check) ran as N4 and standalone notebooks.

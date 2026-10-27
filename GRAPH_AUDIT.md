@@ -40,8 +40,7 @@ unmodified from Release 04, not introduced by Release 05: 9 are inside
 `04_literature/RELATED_WORK_MATRIX.md`, where a markdown table's cell
 text appears to have become interleaved with adjacent wikilink brackets
 during an earlier conversion pass, producing garbled link targets like
-`[[04_literature/sources/SOURCE - BAA Yes No Yes Yes no explicit
-FAANTRA 2025]]`. The 10th was a genuine new-content issue (a
+`[[04_literature/sources/SOURCE - BAA Yes No Yes Yes no explicit FAANTRA 2025]]`. The 10th was a genuine new-content issue (a
 cross-repository reference incorrectly formatted as an in-vault
 wikilink in a Release 05 file) and has been fixed in this release by
 rewriting it as plain text rather than a wikilink.
@@ -122,3 +121,32 @@ existing convention from Release 05 onward).
 The Release 05 audit findings for `21_proposal/` through
 `24_publication_positioning/` are unchanged; see the Release 05
 snapshot's own `GRAPH_AUDIT.md` body.
+
+------------------------------------------------------------------------
+
+# Graph Audit — Release 07 Addition (2026-10-14)
+
+Method: a script that resolves wikilinks the way Obsidian does (one-line
+links only; vault-root path, path relative to the note, or unique note name;
+links inside code are ignored; nested `Release_*` snapshot folders excluded).
+Earlier audits checked file existence and missed Obsidian-specific failures;
+see `32_provenance_and_governance/VAULT_LINK_REPAIR_2026-10-14.md`.
+
+| Check | Before repair (Release 06 tree) | Release 07 final |
+|---|---|---|
+| Markdown notes (outside snapshots) | 155 | 245 |
+| Wikilinks checked | 372 | 981 |
+| Unresolved wikilinks | 59 | **9** (all in `04_literature/RELATED_WORK_MATRIX.md`, left by decision) |
+| Duplicate note stems | 1 (`CURRENT_STATE`, root and `00_project_governance/`, pre-existing) | 1 (same) |
+| Notes with no inbound link | 39 | 20, all pre-existing (older diagrams, concept notes, reconstruction notes) |
+| Cross-vault wikilinks | 11 | 0 |
+| `.obsidian/app.json` valid JSON | no | yes |
+
+Every note added in Release 07 has at least one inbound and one outbound link;
+each new folder has an index note linked from `START_HERE.md`.
+
+The Release 06 statement that cross-vault links "resolve provided both
+repositories are checked out as siblings" does not hold in Obsidian, which does
+not follow links outside a vault. Those links are now plain text.
+
+Validation status: PASS with the 9 known exceptions.

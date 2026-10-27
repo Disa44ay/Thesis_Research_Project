@@ -16,8 +16,7 @@ What is already known
     No reviewed BAA report identified in the official results was
     verified to use explicit synchronized per-player pitch coordinates
     or GSR trajectories.
-3.  [[04_literature/sources/SOURCE - Ochin Game State Action Detection
-    2025]] already fuses video and explicit game state for
+3.  [[04_literature/sources/SOURCE - Ochin Game State Action Detection 2025]] already fuses video and explicit game state for
     current-action detection.
 4.  [[04_literature/sources/SOURCE - GenTac 2026]],
     [[04_literature/sources/SOURCE - TacticAI 2024]],

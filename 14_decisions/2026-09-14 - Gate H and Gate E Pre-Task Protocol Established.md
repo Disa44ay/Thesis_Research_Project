@@ -38,7 +38,7 @@ work is already committed.
   measuring it.
 - **Run only Gate H, assume the single-match offset generalizes.**
   Rejected: this is exactly the assumption
-  [[../../Reusable_Research_OS/13_gate_extension_validation/MULTI_INSTANCE_GENERALIZATION_CHECK]]
+  Reusable_Research_OS vault: `13_gate_extension_validation/MULTI_INSTANCE_GENERALIZATION_CHECK`
   argues against.
 
 ## Consequences

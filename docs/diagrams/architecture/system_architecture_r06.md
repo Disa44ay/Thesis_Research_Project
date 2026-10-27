@@ -3,7 +3,7 @@ type: diagram
 status: active
 purpose: "System architecture as of Release 06 — the pre-implementation state, before N1 execution."
 created: 2026-09-22
-related_document: "[[../../ARCHITECTURE]]"
+related_document: "[[../../../ARCHITECTURE]]"
 ---
 
 # System Architecture — Release 06

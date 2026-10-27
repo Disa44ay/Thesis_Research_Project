@@ -65,3 +65,15 @@ this.
   item, not a resolved universal constant, until checked.
 
 ------------------------------------------------------------------------
+
+## Release 07 addition (2026-10-14)
+
+The open item above is closed: the 1-second offset is not universal (14 of 20
+halves; Release 06 Gate E), and the v1.2 release changed the clock convention
+([[../27_data_pipeline_execution/V12_CLOCK_ALIGNMENT_EVIDENCE]]).
+
+Errors found from N1 onward are recorded one per note in
+[[../30_failures_and_fixes/FAILURES_INDEX]] (17 notes: pipeline, training,
+evaluation and record-keeping failures).
+
+------------------------------------------------------------------------

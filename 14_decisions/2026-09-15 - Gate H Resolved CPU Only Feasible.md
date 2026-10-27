@@ -35,4 +35,4 @@ assumption that this stage would be meaningfully GPU-bound was wrong.
   example of why the measurement, not the plan, was the deciding
   evidence.
 - This result is generalized into
-  [[../../Reusable_Research_OS/13_gate_extension_validation/COMPUTE_FEASIBILITY_MEASUREMENT_PRINCIPLE]].
+  Reusable_Research_OS vault: `13_gate_extension_validation/COMPUTE_FEASIBILITY_MEASUREMENT_PRINCIPLE`.

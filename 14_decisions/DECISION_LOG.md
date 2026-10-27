@@ -105,15 +105,13 @@ Chosen: keep active topic search within football. See
 Decision 14 — Multimodality is preferred, not mandatory
 
 Chosen: meaningful multimodal work receives preference, but stronger
-unimodal football CV research may win. See [[14_decisions/2026-08-10 -
-Multimodality Is Preference Not Requirement]].
+unimodal football CV research may win. See [[14_decisions/2026-08-10 - Multimodality Is Preference Not Requirement]].
 
 Decision 15 — Research compute may expand modestly
 
 Chosen: modest paid Colab compute may be used if necessary. This does
 not remove the large-video feasibility constraint. See
-[[14_decisions/2026-08-10 - Research Compute Expanded Deployment Still
-Free]].
+[[14_decisions/2026-08-10 - Research Compute Expanded Deployment Still Free]].
 
 Decision 16 — Deployment recurring cost must be zero
 
@@ -162,15 +160,12 @@ Recent verified work already uses tactical and graph context. See
 
 Decisions added 2026-08-12
 
-1.  [[14_decisions/2026-08-12 - Candidate 01 Narrowed to Relation Aware
-    Multimodal BAA]]
-2.  [[14_decisions/2026-08-12 - SoccerTrack v2 Primary Feasibility
-    Dataset]]
+1.  [[14_decisions/2026-08-12 - Candidate 01 Narrowed to Relation Aware Multimodal BAA]]
+2.  [[14_decisions/2026-08-12 - SoccerTrack v2 Primary Feasibility Dataset]]
 3.  [[14_decisions/2026-08-12 - BAA Benchmark Protocol 30s to 5s]]
 4.  [[14_decisions/2026-08-12 - Raw 4K End to End Training Rejected]]
 5.  [[14_decisions/2026-08-12 - External AI Helper Strategy]]
-6.  [[14_decisions/2026-08-12 - Strategic Related Work and Proposal
-    Sprint]]
+6.  [[14_decisions/2026-08-12 - Strategic Related Work and Proposal Sprint]]
 
 2026-08-14 - Candidate 01 survives full re-verification
 
@@ -225,3 +220,44 @@ See [[../22_feasibility/MATCH_132831_CALIBRATION_DEFECT]].
 No decision entry from N1's actual execution (including the specific
 132877 quarantine decision, made 2026-09-22 during N1) is included
 here. That belongs to the future N1-N5 release.
+
+------------------------------------------------------------------------
+
+# Decision Log — Release 07 Addition
+
+Release 07 covers N1 through N4 as executed (2026-09-22 to 2026-10-14). One
+atomic note per decision; reasoning, alternatives and consequences are in each
+note.
+
+| Date | Decision | Full record |
+|---|---|---|
+| 2026-09-22 | Quarantine all of 132877 in N1 (later reversed on v1.2) | [[14_decisions/2026-09-22 - Match 132877 Quarantined In N1]] |
+| 2026-09-22 | N2 locked: 5 FPS, ResNet-18, 512-d, FP16 | [[14_decisions/2026-09-22 - N2 Visual Feature Spec Locked]] |
+| 2026-09-23 | MOT boxes not used as input | [[14_decisions/2026-09-23 - MOT Boxes Not Used As Input]] |
+| 2026-09-24 | D1 separate v1.2 track | [[14_decisions/2026-09-24 - D1 Separate v1.2 Track]] |
+| 2026-09-24 | D2 adopt the v1.2 clock | [[14_decisions/2026-09-24 - D2 Adopt v1.2 Clock]] |
+| 2026-09-24 | D3 reuse N2 features by row index | [[14_decisions/2026-09-24 - D3 Reuse N2 Features By Row Index]] |
+| 2026-09-24 | D4 ball track excluded from inputs | [[14_decisions/2026-09-24 - D4 Ball Track Excluded From Inputs]] |
+| 2026-09-24 | D5 off-pitch rule R4 | [[14_decisions/2026-09-24 - D5 Off-Pitch Rule R4]] |
+| 2026-09-24 | D6 10-class primary, 9-class secondary | [[14_decisions/2026-09-24 - D6 Ten Class Primary Nine Class Secondary]] |
+| 2026-09-24 | D9 clean data before N3 | [[14_decisions/2026-09-24 - D9 Clean Data Before N3]] |
+| 2026-09-29 | Held matches: exclude 132831, release 132877 (Option B, post hoc T4b disclosed) | [[14_decisions/2026-09-29 - Held Matches Option B]] |
+| 2026-09-30 | All six variants required | [[14_decisions/2026-09-30 - All Six Variants Required]] |
+| 2026-09-30 | 5-fold grouped CV | [[14_decisions/2026-09-30 - Five Fold Grouped Cross Validation]] |
+| 2026-09-30 | sqrt-inverse class weights, 10x cap | [[14_decisions/2026-09-30 - Class Weights Sqrt Inverse Capped 10x]] |
+| 2026-10-01 | One config-driven model class | [[14_decisions/2026-10-01 - One Config Driven Model Class]] |
+| 2026-10-01 | Keep capacity small | [[14_decisions/2026-10-01 - Keep Model Capacity Small]] |
+| 2026-10-01/02 | Early stopping on raw validation loss | [[14_decisions/2026-10-01 - Early Stopping On Raw Validation Loss]] |
+| 2026-10-01 | Build order by RQ dependency | [[14_decisions/2026-10-01 - Build Order Follows RQ Dependency]] |
+| 2026-10-01 | Scope cuts (dual mAP, no ablations, one-variant demo) | [[14_decisions/2026-10-01 - Thesis Scope Cuts]] |
+| 2026-10-01 | Velocity and relation feature spec (S_MAX 35) | [[14_decisions/2026-10-01 - Relation And Velocity Feature Spec]] |
+| 2026-10-01 | Equal matching costs, learned uncertainty loss weights | [[14_decisions/2026-10-01 - Matching Costs And Uncertainty Loss Weighting]] |
+| 2026-10-01 | Official scorer as labelled reference only | [[14_decisions/2026-10-01 - Official Scorer As Labelled Reference Only]] |
+| 2026-10-14 | Vault link repair approved ("fix mechanically, log it"); vault holds evidence, not binary result files | [[32_provenance_and_governance/VAULT_LINK_REPAIR_2026-10-14]] |
+| 2026-10-14 | Release 07 packaged as one release covering N1–N4 | [[VERSION_BRIEF]] |
+
+## Not decided (recorded so nobody assumes otherwise)
+
+Literature-note proposals (test-time ablation, extra seeds, leave-one-match-
+out) and protocol v3 for the scheduled sync task have no recorded approval.
+See [[31_defensibility_and_positioning/OPEN_ITEMS]].

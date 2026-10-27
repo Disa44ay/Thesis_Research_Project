@@ -89,3 +89,23 @@ variation, not confirmed constants.
   GOAL) is not locked.
 
 ------------------------------------------------------------------------
+
+## Release 07 addition (2026-10-14)
+
+- **Revision pinned:** Hugging Face commit
+  `325bd4c57ee8e135ab652f3921d274526ada496b`, 197 files, `lock_sha256`
+  `12384556b01a85654f989432123b33e7d3738eb9a77b2a2fb3a3adb3d60767ab`
+  ([[../27_data_pipeline_execution/V12_RELEASE_LOCK]]). The release changed
+  between v1.0 and v1.2 ([[../27_data_pipeline_execution/DATASET_RELEASE_DRIFT_V10_TO_V12]]).
+- **Components:** 20 video, 20 GSR, 11 BAS, 102 raw, 21 mot, 20 ball (v1.0
+  inventory 194 files). MOT not used; ball excluded as an input
+  ([[../27_data_pipeline_execution/BALL_AND_MOT_COMPONENTS]]).
+- **Usable set:** 9 matches / 18 halves. 132831 excluded (calibration; T1/T3
+  failures); 132877 released 2026-09-29.
+- **Trained-on windows:** 9,928 after D9 cleaning; class targets and all
+  earlier counts in [[../27_data_pipeline_execution/DATASET_COUNTS_LEDGER]].
+- **Class policy:** 10 classes primary (HEADER, 27 events), 9-class secondary.
+- **Coordinates:** pitch metres, centre origin, ±52.5 × ±34 m, 1.05 × 0.68 m
+  grid; players and goalkeepers only.
+
+------------------------------------------------------------------------

@@ -132,7 +132,6 @@ tactical-state forecasting.
 These remain hypotheses and are represented in the candidate nodes under
 [[07_topic_selection/TOPIC_LOCK_STATUS]].
 
-Historical rejected or high-risk branch: [[06_research_gaps/Candidate
-Gap C - Shared Backbone]].
+Historical rejected or high-risk branch: [[06_research_gaps/Candidate Gap C - Shared Backbone]].
 
 ------------------------------------------------------------------------

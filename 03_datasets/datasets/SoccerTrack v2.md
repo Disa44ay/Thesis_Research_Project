@@ -46,8 +46,7 @@ The released GSR units are multi-gigabyte files. See
 Current thesis role
 
 SoccerTrack v2 is the primary feasibility dataset for
-[[07_topic_selection/candidates/Candidate 01B - Relation Aware
-Multimodal BAA]]. It enables a derived 30-second observation to 5-second
+[[07_topic_selection/candidates/Candidate 01B - Relation Aware Multimodal BAA]]. It enables a derived 30-second observation to 5-second
 future BAA benchmark without large-scale manual relabeling.
 
 ------------------------------------------------------------------------

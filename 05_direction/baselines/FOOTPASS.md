@@ -6,8 +6,7 @@ player-centric/action modeling and temporal sequence processing.
 Exact bibliographic metadata and current implementation details must be
 verified from official sources before citation.
 
-Related: - [[PCBAS]] - [SoccerNet] - [[Candidate Gap A - ID Drop
-Repair]]
+Related: - [[PCBAS]] - [SoccerNet] - [[Candidate Gap A - ID Drop Repair]]
 
 Verification update 2026-08-10
 
@@ -16,8 +15,7 @@ multimodal, multi-agent tactical context dataset or benchmark for
 play-by-play player-centric action spotting. See
 [[04_literature/sources/SOURCE - FOOTPASS 2025]].
 
-This directly affects [[06_research_gaps/Candidate Gap B - Tactical
-Priors]] and supports the downgrade recorded in
+This directly affects [[06_research_gaps/Candidate Gap B - Tactical Priors]] and supports the downgrade recorded in
 [[07_topic_selection/downgraded/PCBAS Generic Tactical Context]].
 
 ------------------------------------------------------------------------

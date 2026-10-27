@@ -6,7 +6,7 @@ resolved: 2026-09-15
 related:
   - "[[../14_decisions/2026-09-14 - Gate H and Gate E Pre-Task Protocol Established]]"
   - "[[GATE_STATUS_SUMMARY]]"
-  - "[[../../Reusable_Research_OS/13_gate_extension_validation/COMPUTE_FEASIBILITY_MEASUREMENT_PRINCIPLE]]"
+  - "Reusable_Research_OS vault: `13_gate_extension_validation/COMPUTE_FEASIBILITY_MEASUREMENT_PRINCIPLE`"
 ---
 
 # Gate H — Compute Feasibility Results
@@ -57,7 +57,7 @@ only surfaced by running it and measuring.
 
 Resolved 2026-09-15. This result is generalized, without
 thesis-specific numbers, into the companion Reusable Research OS as
-[[../../Reusable_Research_OS/13_gate_extension_validation/COMPUTE_FEASIBILITY_MEASUREMENT_PRINCIPLE]].
+Reusable_Research_OS vault: `13_gate_extension_validation/COMPUTE_FEASIBILITY_MEASUREMENT_PRINCIPLE`.
 
 ## Scope note
 

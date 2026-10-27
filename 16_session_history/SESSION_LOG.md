@@ -65,12 +65,9 @@ Research findings verified during the session
 
 Current candidate families
 
-1.  [[07_topic_selection/candidates/Candidate 01 - Game State Aware
-    Action Anticipation]]
-2.  [[07_topic_selection/candidates/Candidate 02 - Tactical
-    Spatiotemporal Retrieval]]
-3.  [[07_topic_selection/candidates/Candidate 03 - Tactical State
-    Forecasting]]
+1.  [[07_topic_selection/candidates/Candidate 01 - Game State Aware Action Anticipation]]
+2.  [[07_topic_selection/candidates/Candidate 02 - Tactical Spatiotemporal Retrieval]]
+3.  [[07_topic_selection/candidates/Candidate 03 - Tactical State Forecasting]]
 
 Preserved rejected or downgraded branches
 
@@ -90,15 +87,11 @@ Session 2026-08-12, Candidate 01 validation sprint
 
 External AI research
 
-1.  [[15_ai_configuration/research_runs/PR 001 - Gemini Adversarial
-    Literature Hunt]] completed with metadata and reasoning corrections.
-2.  [[15_ai_configuration/research_runs/PR 002 - Claude Deep
-    Verification]] partially completed before Claude Free quota
+1.  [[15_ai_configuration/research_runs/PR 001 - Gemini Adversarial Literature Hunt]] completed with metadata and reasoning corrections.
+2.  [[15_ai_configuration/research_runs/PR 002 - Claude Deep Verification]] partially completed before Claude Free quota
     exhaustion.
-3.  [[15_ai_configuration/research_runs/PR 003 - Gemini Targeted
-    Verification]] completed with several factual corrections.
-4.  [[15_ai_configuration/research_runs/PR 004 - Perplexity Novelty
-    Audit]] completed in free Search mode and required a
+3.  [[15_ai_configuration/research_runs/PR 003 - Gemini Targeted Verification]] completed with several factual corrections.
+4.  [[15_ai_configuration/research_runs/PR 004 - Perplexity Novelty Audit]] completed in free Search mode and required a
     novelty-reasoning correction.
 
 Dataset work
@@ -111,8 +104,7 @@ anomaly cluster.
 Candidate evolution
 
 The original game-state anticipation idea was narrowed to
-[[07_topic_selection/candidates/Candidate 01B - Relation Aware
-Multimodal BAA]]. Generic tactical forecasting was downgraded.
+[[07_topic_selection/candidates/Candidate 01B - Relation Aware Multimodal BAA]]. Generic tactical forecasting was downgraded.
 
 Compute decision
 
@@ -272,3 +264,50 @@ N1's execution and all of N2-N5.
 **Scope decision (user-confirmed):** stop at the structure-update phase
 that preceded N1; N1 execution and later notebooks are reserved for a
 future release.
+
+------------------------------------------------------------------------
+
+# Session Log — Release 07 Addition
+
+Work between Release 06 and Release 07 ran across many chats under the
+claude.ai Project; the chat ledger (`claude/CHAT_LEDGER.md`, rows L-01 to L-17)
+is the detailed record. Summary by date:
+
+## 2026-09-22/23 — N1 and N2 on the v1.0 track
+N1 completed (8 usable matches); 132877 quarantined; N2 on A100 for 16 halves;
+MOT assessed and not used. [[27_data_pipeline_execution/N1_ACQUIRE_VALIDATE_V10_RUN]]
+
+## 2026-09-24 — dataset drift found; v1.2 track built and validated
+Release lock written; follow-ups A–E; Part III; Parts J–N; D1–D9 decided.
+[[27_data_pipeline_execution/DATASET_RELEASE_DRIFT_V10_TO_V12]]
+
+## 2026-09-25 — held-match test and N3 timing pilot
+[[27_data_pipeline_execution/HELD_MATCH_TEST_T1_T6]], [[28_model_training/N3_TIMING_PILOT]]
+
+## 2026-09-28 — governance check
+Five open items settled or flagged. [[32_provenance_and_governance/GOVERNANCE_RESOLUTIONS]]
+
+## 2026-09-29/30 — Option B, D9 run, 132877 N2, pre-flight
+[[14_decisions/2026-09-29 - Held Matches Option B]], [[28_model_training/N3_PREFLIGHT]]
+
+## 2026-10-01 — N3 build strategy locked; N3_Prep run; official scorer adapter
+[[28_model_training/MODEL_TRAINING_INDEX]]
+
+## 2026-10-02/03 — N3_Train B0–B5 and N4; bugs caught from real output
+[[29_results_and_evidence/RESULTS_INDEX]], [[30_failures_and_fixes/FAILURES_INDEX]]
+
+## 2026-10-03/04 — cross-chat sync protocol; data-efficiency and GSR checks; Drive inventory
+[[32_provenance_and_governance/CROSS_CHAT_SYNC_PROTOCOL]]
+
+## 2026-10-04/05 — limitations, defensibility, handout
+[[31_defensibility_and_positioning/DEFENSIBILITY_INDEX]]
+
+## 2026-10-05/06 — literature survey; governance resolution with direct Drive reads
+[[31_defensibility_and_positioning/LITERATURE_GAP_2026-10]]
+
+## 2026-10-13 — catch-up; wording fixes H-1, H-5, H-7 at source
+
+## 2026-10-14 — Release 07 vault update (this release)
+Both folders opened as separate Obsidian vaults; link defects repaired with
+approval; primary result files re-read from Drive; all of the above written as
+linked notes. [[32_provenance_and_governance/VAULT_LINK_REPAIR_2026-10-14]]

@@ -6,7 +6,7 @@ resolved: 2026-09-16/17
 related:
   - "[[../14_decisions/2026-09-16 - Gate E Extension Run Across Ten Matches]]"
   - "[[GATE_STATUS_SUMMARY]]"
-  - "[[../../Reusable_Research_OS/13_gate_extension_validation/MULTI_INSTANCE_GENERALIZATION_CHECK]]"
+  - "Reusable_Research_OS vault: `13_gate_extension_validation/MULTI_INSTANCE_GENERALIZATION_CHECK`"
 ---
 
 # Gate E Extension — Multi-Match Offset Results
@@ -69,7 +69,7 @@ rather than one constant.
 
 Resolved 2026-09-16/17 for the check itself. Generalized, without
 thesis-specific numbers, into
-[[../../Reusable_Research_OS/13_gate_extension_validation/MULTI_INSTANCE_GENERALIZATION_CHECK]].
+Reusable_Research_OS vault: `13_gate_extension_validation/MULTI_INSTANCE_GENERALIZATION_CHECK`.
 
 ## Scope note
 

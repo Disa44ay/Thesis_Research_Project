@@ -3,7 +3,7 @@ type: diagram
 status: active
 purpose: "How Gate H and the Gate E extension were run and resolved, 2026-09-14 to 2026-09-17."
 created: 2026-09-22
-related_document: "[[../../25_gate_validation/GATE_STATUS_SUMMARY]]"
+related_document: "[[../../../25_gate_validation/GATE_STATUS_SUMMARY]]"
 ---
 
 # Gate H / Gate E Resolution Timeline — Release 06

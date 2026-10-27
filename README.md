@@ -1,74 +1,87 @@
-# Thesis Research Project — Release 06
+# Thesis Research Project — Release 07
 
 ## 1. Project Overview
 
-Evaluating Game-State Fusion for Short-Horizon Ball Action Anticipation
-in Football. The project studies whether synchronized player game-state
-data (SoccerTrack v2 Game State Reconstruction) improves anticipation of
-ball-related actions before they happen, compared to visual-only
-models, under a common B0-B5 evaluation protocol.
+Evaluating Game-State Fusion for Short-Horizon Ball Action Anticipation in
+Football. The project tests whether synchronized player game state (positions,
+velocities, team relations from SoccerTrack v2 Game State Reconstruction)
+helps a model anticipate ball actions in the next 5 seconds, compared with
+video alone, under one shared model and a common evaluation protocol.
 
-Release 06: Pre-Implementation Gate Extension records the two
-pre-tasks run between the Release 05 single-match feasibility pilot and
-the start of the mandatory model matrix — measuring real compute cost
-(Gate H) and testing the single-match alignment offset against the full
-ten-match dataset (Gate E extension) — plus the four-notebook pipeline
-architecture decision that followed from them.
+**Release 07 — Implementation and B0–B5 Results** records N1 through N4 as
+executed: the dataset drift and the pinned v1.2 track, the held-match
+decision, data cleaning, training of all six variants on five grouped folds,
+evaluation with two scorers, significance tests, and the limitations.
 
-Start with [[VERSION_BRIEF]] for the release history and
-[[CURRENT_STATE]] for what is confirmed vs. still open.
+Start with [[START_HERE]], then [[CURRENT_STATE]].
 
-## 2. What's new at Release 06
+## 2. Results at a glance (main protocol, mean mAP10 over 5 folds)
 
-1. `25_gate_validation/` — Gate H and Gate E extension results, plus a
-   combined status summary.
-2. `26_implementation_architecture/` — the four-notebook pipeline
-   decision, `common.py`'s architecture, and the general
-   quarantine-mechanism design.
-3. Four new decision records under `14_decisions/`.
-4. Three new diagrams under `docs/diagrams/`.
+| B0 floor | B1 visual | B2 state | B3 fusion | B4 flat rel. | B5 rel.-aware |
+|---|---|---|---|---|---|
+| 0.0677 | 0.1270 | **0.1350** | 0.1334 | 0.1258 | 0.1285 |
 
-## 3. Research Question
+No pairwise difference among B1–B5 is significant (Wilcoxon, n = 5, Holm
+p = 1.0). Details: [[29_results_and_evidence/RESULTS_INDEX]].
 
-Whether an explicit description of match state (player positions,
-velocities, team relations) improves short-horizon anticipation of
-football actions, beyond what a visual-only model can infer, evaluated
-via SoccerNet's Ball Action Anticipation formulation on SoccerTrack v2.
+## 3. Research Questions
 
-## 4. Architecture
+- RQ1: does explicit player-level game state improve short-horizon BAA over a
+  visual-only model? → [[29_results_and_evidence/RQ1_ANSWER]]
+- RQ2: if so, does relation-aware modelling add value beyond a flat
+  representation of the same information? → [[29_results_and_evidence/RQ2_ANSWER]]
+
+## 4. Tech stack
+
+| Tool | Role |
+|---|---|
+| Google Colab (CPU; A100/T4 GPU) | all notebook execution |
+| Google Drive | code modules, artifacts, result JSONs, release lock |
+| Hugging Face (pinned commit) | dataset source, verified downloads |
+| PyTorch, torchvision ResNet-18 | frozen visual features, B1–B5 models |
+| SciPy | Hungarian matching, Wilcoxon tests |
+| SoccerNet 0.1.62 | official FAANTRA-protocol scorer |
+| Obsidian + Git | this research record |
+
+## 5. Architecture
 
 ```
-Research Goal --> Dataset Selection (SoccerTrack v2) --> Mini Feasibility
-Pilot (single match) --> Pre-Implementation Gate Extension (Gate H,
-Gate E extension) --> Four-Notebook Pipeline (N1-N4) --> B0-B5 Model
-Matrix --> Evaluation --> Publication
+SoccerTrack v2 (pinned commit 325bd4c5) -> N1 acquire/validate (v1.2)
+-> D9 cleaning (9,928 windows, 9 matches) -> N2 visual features (5 FPS ResNet-18)
+-> N3 pre-flight / prep (folds, weights, game state, relations)
+-> N3_Train B0-B5 x 5 folds -> N4 aggregation (two scorers, Wilcoxon)
+-> results, limitations, thesis
 ```
 
-See [[ARCHITECTURE]] for the updated flow and
-[[26_implementation_architecture/FOUR_NOTEBOOK_PIPELINE_DECISION]] for
-the notebook split.
+See [[ARCHITECTURE]] and [[docs/diagrams/experiments/data_to_results_pipeline_r07]].
 
-## 5. Project Structure
+## 6. Project Structure
 
-The established numbered folders are preserved. Key entry points for
-this release:
+Numbered folders `00_` to `26_` hold Releases 01–06 (topic search, literature,
+datasets, proposal, feasibility, gates, pipeline design). Release 07 adds:
 
-1. `14_decisions/` — decision records, including four new Release 06
-   entries.
-2. `21_proposal/`, `22_feasibility/` — Release 05 proposal and
-   feasibility content (unchanged).
-3. `23_experiment_framework/`, `24_publication_positioning/` — unchanged.
-4. `25_gate_validation/` — new at Release 06.
-5. `26_implementation_architecture/` — new at Release 06.
-6. `17_migration/`, `18_version_history/`, `16_session_history/` —
-   provenance and chronological history.
+| Folder | Holds |
+|---|---|
+| `27_data_pipeline_execution/` | N1/N2 runs, dataset drift, release lock, alignment checks, held-match test, cleaning, counts |
+| `28_model_training/` | pre-flight, prep, B0–B5 architecture, training infrastructure, evaluation protocol, N4 |
+| `29_results_and_evidence/` | results, significance, RQ answers, diagnostics, data-efficiency, GSR check, workbook record |
+| `30_failures_and_fixes/` | one note per real bug |
+| `31_defensibility_and_positioning/` | verdict, limitations, wording rules, literature gap, open items, future work |
+| `32_provenance_and_governance/` | source stores, accounts, Drive inventory, cross-chat protocol, governance, link repair |
+| `14_decisions/` | decision notes, including 22 new ones |
 
-See [[RELEASE_HISTORY]], `18_version_history/VERSION_HISTORY.md`, and
-[[GRAPH_AUDIT]].
+## 7. Evidence boundary and limitations
 
-## 6. Scope boundary for this release
+Numbers are labelled VERIFIED (read from a primary Drive file) or SECONDARY
+(recorded from run output in a Project document). Main limits: five folds,
+single seed, a still-rising data curve, an alignment assumption supported but
+not proven, no independent replication.
+[[31_defensibility_and_positioning/LIMITATIONS_REGISTER]].
 
-This release stops before the N1 (Acquire & Validate) notebook's own
-execution. N1 has, per project memory, already run — but its results
-are deliberately withheld from Release 06 and reserved for a future
-release covering N1 through N5, per explicit project instruction.
+Large data, checkpoints, notebooks and the results workbook are not in this
+repository; see [[32_provenance_and_governance/SOURCE_STORES_MAP]].
+
+## 8. History
+
+[[RELEASE_HISTORY]], [[VERSION_BRIEF]], [[GRAPH_AUDIT]],
+`18_version_history/VERSION_HISTORY.md`.

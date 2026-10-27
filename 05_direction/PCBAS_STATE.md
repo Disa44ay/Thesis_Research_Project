@@ -82,8 +82,7 @@ PCBAS is no longer treated as the sole strongest direction.
 New evidence shows that FOOTPASS and 2026 PCBAS extensions already use
 tactical or graph-based context with per-player visual information.
 Therefore, the broad candidate gap “add tactical context to PCBAS” is
-downgraded. See [[07_topic_selection/downgraded/PCBAS Generic Tactical
-Context]].
+downgraded. See [[07_topic_selection/downgraded/PCBAS Generic Tactical Context]].
 
 PCBAS remains in the research space only if a narrower weakness is
 independently validated, such as identity robustness, missing

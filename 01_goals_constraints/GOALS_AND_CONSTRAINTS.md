@@ -55,8 +55,7 @@ The active search is now restricted to football. See
 Supervisor fit
 
 Computer Vision is preferred because the thesis instructor specializes
-in CV. See [[01_goals_constraints/constraints/Computer Vision
-Preference]].
+in CV. See [[01_goals_constraints/constraints/Computer Vision Preference]].
 
 Multimodality
 

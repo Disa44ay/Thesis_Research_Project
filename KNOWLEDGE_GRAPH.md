@@ -26,13 +26,11 @@ Evidence spine
 
 -   [[04_literature/sources/SOURCE - FAANTRA 2025]]
 -   [[04_literature/sources/SOURCE - SoccerNet Challenges 2026]]
--   [[04_literature/sources/SOURCE - Ochin Game State Action Detection
-    2025]]
+-   [[04_literature/sources/SOURCE - Ochin Game State Action Detection 2025]]
 -   [[04_literature/sources/SOURCE - Beyond Pixels 2025]]
 -   [[04_literature/sources/SOURCE - FOOTPASS 2025]]
 -   [[04_literature/sources/SOURCE - SoccerTrack v2 2025]]
--   [[15_ai_configuration/research_runs/PR 005 - Claude Final Evidence
-    Lock]]
+-   [[15_ai_configuration/research_runs/PR 005 - Claude Final Evidence Lock]]
 -   [[19_verification/FULL_EVIDENCE_REVERIFICATION_2026-08-14]]
 
 Dataset and benchmark spine
@@ -56,10 +54,8 @@ Experiment and execution spine
 Historical branches preserved
 
 -   [[05_direction/PCBAS_STATE]]
--   [[07_topic_selection/candidates/Candidate 02 - Tactical
-    Spatiotemporal Retrieval]]
--   [[07_topic_selection/candidates/Candidate 03 - Tactical State
-    Forecasting]]
+-   [[07_topic_selection/candidates/Candidate 02 - Tactical Spatiotemporal Retrieval]]
+-   [[07_topic_selection/candidates/Candidate 03 - Tactical State Forecasting]]
 -   [[07_topic_selection/downgraded/PCBAS Generic Tactical Context]]
 -   [[07_topic_selection/rejections/Generic Football RAG]]
 
@@ -71,3 +67,31 @@ See [[18_version_history/VERSION_HISTORY]],
 Proposal draft: [[21_proposal/PROPOSAL_DRAFT]].
 
 ------------------------------------------------------------------------
+
+## Release 07 spine (added 2026-10-14)
+
+    flowchart TD
+        EP[[23_experiment_framework/EXPERIMENT_PROTOCOL]] --> DP[[27_data_pipeline_execution/DATA_PIPELINE_INDEX]]
+        DP --> DR[[27_data_pipeline_execution/DATASET_RELEASE_DRIFT_V10_TO_V12]]
+        DR --> RL[[27_data_pipeline_execution/V12_RELEASE_LOCK]]
+        RL --> HT[[27_data_pipeline_execution/HELD_MATCH_TEST_T1_T6]]
+        HT --> OB[[14_decisions/2026-09-29 - Held Matches Option B]]
+        OB --> D9[[27_data_pipeline_execution/D9_PREPROCESSING_RUN]]
+        D9 --> PF[[28_model_training/N3_PREFLIGHT]]
+        PF --> AR[[28_model_training/B0_B5_ARCHITECTURE]]
+        AR --> RS[[29_results_and_evidence/B0_B5_MAIN_PROTOCOL_RESULTS]]
+        RS --> Q1[[29_results_and_evidence/RQ1_ANSWER]]
+        RS --> Q2[[29_results_and_evidence/RQ2_ANSWER]]
+        Q1 --> LIM[[31_defensibility_and_positioning/LIMITATIONS_REGISTER]]
+        Q2 --> LIM
+
+Release 07 hubs
+
+-   [[START_HERE]]
+-   [[27_data_pipeline_execution/DATA_PIPELINE_INDEX]]
+-   [[28_model_training/MODEL_TRAINING_INDEX]]
+-   [[29_results_and_evidence/RESULTS_INDEX]]
+-   [[30_failures_and_fixes/FAILURES_INDEX]]
+-   [[31_defensibility_and_positioning/DEFENSIBILITY_INDEX]]
+-   [[32_provenance_and_governance/PROVENANCE_INDEX]]
+-   [[docs/diagrams/knowledge_graph/release_07_reasoning_chain_r07]]

@@ -77,7 +77,6 @@ datasets are acceptable when public, feasible, and scientifically
 useful.
 
 Relevant active SoccerNet task families were verified from official
-challenge material. See [[04_literature/sources/SOURCE - SoccerNet
-Challenges 2026]].
+challenge material. See [[04_literature/sources/SOURCE - SoccerNet Challenges 2026]].
 
 ------------------------------------------------------------------------
