@@ -41,6 +41,11 @@ over the 10 pairs.
 - B1 vs B3 is the strongest contrast: B3 ahead on 4 of 5 folds with the
   smallest spread (std 0.0067).
 
+**Re-verified 2026-10-27** (Phase 3, vault reconciliation): re-read
+`all_pairwise_significance_n4.json` directly from Drive (same file ID as above). All
+10 rows (mean diff, std, folds-B-better, W, p, Holm p) match the source exactly. No
+drift found.
+
 ## History
 
 The Excel workbook carries only three of these rows (B3–B4, B3–B5, B4–B5). On

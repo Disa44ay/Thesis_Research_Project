@@ -47,6 +47,12 @@ Bold = best of B1–B5 in that fold. B1 is best in fold 4 (0.1391).
 On mAP9, B3 (0.1439) is narrowly ahead of B2 (0.1429): the B2-over-B3 order
 on mAP10 depends on HEADER. B2 fold 1 is the only case where mAP9 < mAP10.
 
+**Re-verified 2026-10-27** (Phase 3, vault reconciliation): re-read
+`final_summary.json` directly from Drive (same file ID as above) and recomputed
+every value in both tables above — all 6 variants, both metrics, every per-fold
+value, mean, and std match the source JSON exactly to 4 decimal places. No
+drift found.
+
 ## Fold wins (B beats A, of 5), computed from the per-fold values
 
 | A → B | wins | A → B | wins |
