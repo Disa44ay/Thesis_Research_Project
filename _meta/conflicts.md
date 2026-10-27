@@ -1,9 +1,15 @@
 ---
 type: conflict
-status: open
+status: resolved
 date: 2026-10-27
+resolved_by: "[[../14_decisions/2026-10-27 - Recover ECC Capability Layer From Orphaned Master Branch]]"
 source: chat:E--Thesis-Thesis-Project/5fa19c0c-b2e7-4d5f-9795-2492cce0d9f4.jsonl#L1148-L1255 (2026-09-14/15 session); file:.git (local branches/tags/stash, this repo)
 ---
+
+**Resolved 2026-10-27:** user chose option 2 ("Recover the ECC layer"). See
+[[../14_decisions/2026-10-27 - Recover ECC Capability Layer From Orphaned Master Branch]] and
+[[../17_migration/MIGRATION_MANIFEST]] for what was ported and what was deliberately left out
+(the stash entry). `master` branch itself is untouched — kept as history, per the never-delete rule.
 
 # Conflict — local `master` branch vs `main` (Phase 2, batch 1)
 
