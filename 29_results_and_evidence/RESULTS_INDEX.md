@@ -38,6 +38,7 @@ added per explicit user instruction. See the two new notes below.
 | [[29_results_and_evidence/PAIRWISE_SIGNIFICANCE]] | all 10 Wilcoxon tests, Holm, n = 5 folds (superseded as a significance claim, not as data) | VERIFIED |
 | [[29_results_and_evidence/MATCH_LEVEL_SIGNIFICANCE_N9]] | same 10 tests + bootstrap CIs, n = 9 matches — canonical significance result | VERIFIED |
 | [[29_results_and_evidence/CAUSAL_ABLATION_PROBES]] | zero/shuffle ablation, multiseed robustness, state dose-response, fusion-mechanism check | VERIFIED (mostly) |
+| [[29_results_and_evidence/ERROR_TAXONOMY_PASS_DRIVE]] | hit/miss/confusion/FP taxonomy for PASS and DRIVE at a fixed threshold | VERIFIED |
 | [[29_results_and_evidence/RQ1_ANSWER]] | does game state help? | derived from the above |
 | [[29_results_and_evidence/RQ2_ANSWER]] | do relations help beyond flat state? | derived from the above |
 | [[29_results_and_evidence/PER_CLASS_AND_FOLD_DIAGNOSTICS]] | per-class deltas, density correlations | mixed (labelled) |

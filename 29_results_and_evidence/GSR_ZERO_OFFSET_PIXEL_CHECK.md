@@ -7,6 +7,8 @@ evidence: SECONDARY
 sources:
   - "claude/NOTEBOOKS_DATA_EFFICIENCY_AND_GSR_OFFSET_2026-10-04.md §2"
   - "claude/DRIVE_INVENTORY_2026-10-04.md, artifacts/gsr_offset_check/"
+  - "Drive RESEARCH_TRACKER (Google Sheet, file id 1gScjOWISy4dHeokdVZW6031emmtbXqEk8Yv01uBNUr0), sheet Open_Items, read 2026-10-28"
+  - "Drive artifacts/n3_train/gsr_box_spatial_audit_r30/checkpoint.json (file id 1fWppvx0nwxRXY5fHb4vm117RQsSLTrVX), gsr_box_yolo_audit_18half/checkpoint.json (file id 1n1l-dmLWnOysAQkO6jCsg4e11ePwXZk1) and 132877_H1_yolo_check.json (file id 1q1UJOE0YEWzXVSyBb0Pu2DHZfAfeSEr6), read 2026-10-28"
 related:
   - "[[27_data_pipeline_execution/V12_CLOCK_ALIGNMENT_EVIDENCE]]"
   - "[[28_model_training/N3_PREP]]"
@@ -96,3 +98,28 @@ vault has independently verified end to end. Treat the "supports zero offset,
 does not establish it" verdict above as still the vault's primary claim; this
 update only flags that the statistic behind it has at least one known blind
 spot.
+
+**Correction found 2026-10-28:** the tracker's "15 of 18 halves still need
+inspection, Part B not yet run" (as of 2026-10-20) is now stale. Two further
+audits exist on Drive, dated **after** that tracker snapshot and run to
+completion on all 18 halves:
+
+- `gsr_box_spatial_audit_r30/` (2026-10-23, `checkpoint.json` file id
+  `1fWppvx0nwxRXY5fHb4vm117RQsSLTrVX` lists all 18 half-keys as `"status":
+  "OK"`) — pixel/box spatial audit, per-half JSON + a 4 MB
+  `all_18_halves_summary.json`, not pulled in full here.
+- `gsr_box_yolo_audit_18half/` (2026-10-24, `checkpoint.json` file id
+  `1n1l-dmLWnOysAQkO6jCsg4e11ePwXZk1` lists all 18 `[match, half]` pairs as
+  done) — an independent YOLO-detector-vs-GSR-box IoU matching audit, one
+  JSON per half.
+
+**Spot-checked one half, 132877_H1** (file id `1q1UJOE0YEWzXVSyBb0Pu2DHZfAfeSEr6`,
+read 2026-10-28): across 40 sampled frames, GSR's given player boxes are
+matched by an independent YOLO detection (by IoU) in a **mean 41% of cases**
+(range 14%–68% per frame), mean IoU of matched pairs ≈0.26. This is a
+noticeably weaker alignment signal than the pixel-sharpness check above and
+is a single half, not a representative aggregate — **the other 17 halves in
+both audits were not pulled into this pass.** This spot-check neither
+confirms nor overturns anything above; it is flagged as a concrete open item
+for the next reconciliation pass, not as this vault's verdict on GSR/video
+alignment.

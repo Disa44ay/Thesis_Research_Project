@@ -8,6 +8,7 @@ sources:
   - "Drive artifacts/n3_train/fold_diagnostic_n4.json (file id 1EI04PPvUyYdKS6atqzw5EJ47muJJD7hl), read 2026-10-14"
   - "Drive artifacts/n3_train/official_faantra_protocol_scores.json, read 2026-10-14"
   - "claude/DEFENSIBILITY_ASSESSMENT_2026-10-04.md (main-protocol per-class deltas from per_class_breakdown_tol3s_n4.json, not re-read)"
+  - "Drive artifacts/n3_train/n7_per_class_breakdown/per_class_per_match_ap10.csv (file id 1SrqxUx2MAeZQ0JYUH0_JVPBD5aIf-rgr), b2_vs_b1_by_class.csv (file id 1VsrH7JK80kGQt294ktFvyMnEvaj2ZrzR), b3_vs_b1_by_class.csv (file id 1j6rJbU1G1GHUvarpJjU9FtxV48xw_lkC), read 2026-10-28"
 related:
   - "[[29_results_and_evidence/RQ2_ANSWER]]"
   - "[[29_results_and_evidence/OFFICIAL_PROTOCOL_RESULTS]]"
@@ -62,6 +63,40 @@ Official deltas computed from the per-class table in
 [[29_results_and_evidence/OFFICIAL_PROTOCOL_RESULTS]] (B3 DRIVE 0.434, TACKLE
 0.022, PASS 0.429). Only DRIVE and TACKLE gain under both scorers; PASS flips
 sign for B4.
+
+## Match-level per-class comparison (n = 9 matches, VERIFIED, added 2026-10-28)
+
+Discovered during a Drive inventory pass (folder `n7_per_class_breakdown`,
+run 2026-10-20, not captured in any processed chat log). Per-class AP10 for
+every one of the 9 matches, all 5 variants — a finer-grained companion to the
+fold-level per-class table above, read directly from
+`per_class_per_match_ap10.csv` (file id `1SrqxUx2MAeZQ0JYUH0_JVPBD5aIf-rgr`)
+and the two pairwise summary files `b2_vs_b1_by_class.csv` (file id
+`1VsrH7JK80kGQt294ktFvyMnEvaj2ZrzR`) and `b3_vs_b1_by_class.csv` (file id
+`1j6rJbU1G1GHUvarpJjU9FtxV48xw_lkC`), read 2026-10-28:
+
+| Class | B2 vs B1: wins /9, mean Δ | B3 vs B1: wins /9, mean Δ |
+|---|---|---|
+| HEADER | 7, +0.057 | 5, +0.017 |
+| CROSS | 8, +0.021 | 7, +0.020 |
+| OUT | 7, +0.009 | 7, +0.013 |
+| SHOT | 5, +0.004 | 7, +0.013 |
+| HIGH PASS | 4, +0.002 | 5, +0.005 |
+| BALL PLAYER BLOCK | 4, +0.002 | 5, +0.006 |
+| PLAYER SUCCESSFUL TACKLE | 6, +0.001 | 3, −0.004 |
+| PASS | 4, +0.001 | 5, −0.004 |
+| THROW IN | 3, −0.002 | 3, −0.004 |
+| DRIVE | 4, −0.003 | 4, +0.0004 |
+
+Values are from the source CSVs' own `*_wins`/`mean_diff` columns, not
+recomputed from the per-match table (that table was spot-checked for a few
+rows and is internally consistent with these summaries). Both state-carrying
+variants (B2, B3) beat visual-only (B1) on HEADER, CROSS, OUT and SHOT in a
+majority of matches; both roughly break even or lose slightly on DRIVE,
+THROW IN and PLAYER SUCCESSFUL TACKLE. This is a different class ranking from
+the official-scorer deltas in the next section (B4/B5 vs B3, not B2/B3 vs
+B1) — do not merge the two tables without naming which comparison and scorer
+is meant.
 
 ## HEADER
 
