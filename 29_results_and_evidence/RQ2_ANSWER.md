@@ -60,6 +60,23 @@ it was not strongly tested either. See
 The 1,785-dim flat relation vector competes for capacity in a small shared
 model (B4 has the most parameters, 1,587,535, and the weakest mean).
 
+## Update 2026-10-28 (Phase 3 vault reconciliation)
+
+Causal ablation probes discovered during a Drive inventory pass
+([[29_results_and_evidence/CAUSAL_ABLATION_PROBES]]) give a mechanistic
+explanation for why B4 barely reacts to perturbing *either* modality
+(−0.3% zeroing visual, −4.7% zeroing state, vs. B3's −15.6%/−7.5%): a
+fusion-mechanism capacity check shows B4's gap between gated and MLP fusion
+(0.0009) is far smaller than B3's (0.0057), consistent with B4's relation
+branch dominating its fused representation regardless of fusion architecture
+— an output-scale imbalance, not a learned preference for relations. This is
+a plausible mechanism, not independently re-derived in full here (the
+specific per-branch contribution-share number was tracker-reported, not
+recomputed from raw per-branch activations). At n = 9 matches, no RQ2 pair
+(B3 vs B4, B3 vs B5, B4 vs B5) has a bootstrap CI excluding zero either
+([[29_results_and_evidence/MATCH_LEVEL_SIGNIFICANCE_N9]]) — the "no overall
+gain" verdict below is unchanged and, if anything, reinforced.
+
 ## Scope of the claim
 
 "Relations did not help **at this model scale** (~1.5M parameters, ~9.9k

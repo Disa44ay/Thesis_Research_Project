@@ -69,3 +69,30 @@ instead (3.3, 2.7, 3.3, 2.7 GB).
 Files: Drive `artifacts/gsr_offset_check/` (Run 1 and Run 2 logs and manifests,
 `gsr_offset_check_results.json`, shift-curve PNG, 20 overlay JPGs overwritten in
 place by Run 2).
+
+## Update 2026-10-28 (Phase 3 vault reconciliation) — extended per-half crosscheck (N11, partial)
+
+Discovered during a Drive inventory pass: a follow-up extended this check to
+more match-halves (2026-10-19/20, Drive folders `gsr_offset_verification_extended/`
+and `gsr_box_spatial_audit*`, not captured in any processed chat log). Per
+RESEARCH_TRACKER (Google Sheet, file id
+`1gScjOWISy4dHeokdVZW6031emmtbXqEk8Yv01uBNUr0`, sheet Open_Items, read
+2026-10-28), status is **partially resolved, not independently re-derived
+here**:
+
+- 117093_half1's own `score_shift` statistic agrees with a separately-known
+  visual misalignment for that half (argmax shift −1, not 0).
+- 117092_half2's statistic does **not** detect that same kind of visual
+  misalignment (argmax shift exactly 0) — i.e. the statistic has a
+  demonstrated blind spot; a half passing it is not sufficient evidence of
+  real alignment on its own.
+- 15 of 18 halves still need the visual-overlay half of the check (Part B),
+  scaffolded but not run as of 2026-10-20.
+
+This is reported as SECONDARY (tracker-stated) because the per-half sample
+CSVs and the exact `score_shift` definition were not pulled into this
+reconciliation pass — unlike the Run 1/Run 2 pixel check above, which this
+vault has independently verified end to end. Treat the "supports zero offset,
+does not establish it" verdict above as still the vault's primary claim; this
+update only flags that the statistic behind it has at least one known blind
+spot.

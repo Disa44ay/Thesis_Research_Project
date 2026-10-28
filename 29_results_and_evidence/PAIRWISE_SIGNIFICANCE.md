@@ -46,6 +46,18 @@ over the 10 pairs.
 10 rows (mean diff, std, folds-B-better, W, p, Holm p) match the source exactly. No
 drift found.
 
+## Update 2026-10-28 (Phase 3 vault reconciliation)
+
+**This fold-level test is superseded as a significance claim, not retracted
+as data.** A later workstream (2026-10-18/20, not captured in any processed
+chat log, discovered during a Drive inventory pass) ran the same question at
+match level (n = 9 matches instead of n = 5 folds), which can actually reach
+p < 0.05 (floor 0.0039 vs this test's floor 0.0625). See
+[[29_results_and_evidence/MATCH_LEVEL_SIGNIFICANCE_N9]] — same qualitative
+verdict (no pair significant after Holm correction), but now a real test
+rather than a mathematical impossibility. Use that note's p-values when
+citing significance; this note's per-fold mAP10 values remain valid data.
+
 ## History
 
 The Excel workbook carries only three of these rows (B3–B4, B3–B5, B4–B5). On

@@ -15,8 +15,19 @@ related:
 
 B0 0.0677 · B1 0.1270 · B2 **0.1350** · B3 0.1334 · B4 0.1258 · B5 0.1285.
 Every informed variant is about 1.9–2.0x the statistical floor. **No pairwise
-difference among B1–B5 is statistically significant** (all Holm p = 1.0;
-smallest raw p = 0.125, B1 vs B3). Read every comparison as a fold-level trend.
+difference among B1–B5 is statistically significant**, at fold level (n = 5,
+all Holm p = 1.0; smallest raw p = 0.125, B1 vs B3) or at the stronger
+match level (n = 9, all Holm p = 1.0; smallest raw p = 0.0742, B1 vs B3) — see
+[[29_results_and_evidence/MATCH_LEVEL_SIGNIFICANCE_N9]]. Read every comparison
+as a trend. Bootstrap CIs at n = 9 do support B1-vs-B2 and B1-vs-B3
+directionally (exclude zero) without reaching formal significance.
+
+## Update 2026-10-28 (Phase 3 vault reconciliation)
+
+A parallel workstream (2026-10-18/20, not captured in any processed chat log)
+ran match-level significance and several causal ablation/robustness probes
+directly against Drive. Discovered during a Drive folder inventory pass and
+added per explicit user instruction. See the two new notes below.
 
 ## Notes
 
@@ -24,7 +35,9 @@ smallest raw p = 0.125, B1 vs B3). Read every comparison as a fold-level trend.
 |---|---|---|
 | [[29_results_and_evidence/B0_B5_MAIN_PROTOCOL_RESULTS]] | per-fold mAP10/mAP9, all six variants | VERIFIED |
 | [[29_results_and_evidence/OFFICIAL_PROTOCOL_RESULTS]] | official SoccerNet scorer, fold-mean and pooled, per class | VERIFIED |
-| [[29_results_and_evidence/PAIRWISE_SIGNIFICANCE]] | all 10 Wilcoxon tests, Holm | VERIFIED |
+| [[29_results_and_evidence/PAIRWISE_SIGNIFICANCE]] | all 10 Wilcoxon tests, Holm, n = 5 folds (superseded as a significance claim, not as data) | VERIFIED |
+| [[29_results_and_evidence/MATCH_LEVEL_SIGNIFICANCE_N9]] | same 10 tests + bootstrap CIs, n = 9 matches — canonical significance result | VERIFIED |
+| [[29_results_and_evidence/CAUSAL_ABLATION_PROBES]] | zero/shuffle ablation, multiseed robustness, state dose-response, fusion-mechanism check | VERIFIED (mostly) |
 | [[29_results_and_evidence/RQ1_ANSWER]] | does game state help? | derived from the above |
 | [[29_results_and_evidence/RQ2_ANSWER]] | do relations help beyond flat state? | derived from the above |
 | [[29_results_and_evidence/PER_CLASS_AND_FOLD_DIAGNOSTICS]] | per-class deltas, density correlations | mixed (labelled) |

@@ -62,6 +62,28 @@ flattened ([[29_results_and_evidence/DATA_EFFICIENCY_STUDY]]); a second B3
 training differed by up to 0.009 per fold, as large as the gaps between
 models. See [[31_defensibility_and_positioning/LIMITATIONS_REGISTER]].
 
+## Update 2026-10-28 (Phase 3 vault reconciliation)
+
+A match-level significance test (n = 9 matches, stronger than the n = 5 fold
+test above) and a causal state-perturbation probe were discovered during a
+Drive inventory pass and added to the vault:
+
+- [[29_results_and_evidence/MATCH_LEVEL_SIGNIFICANCE_N9]]: still no pair
+  significant after Holm correction at n = 9, but the 95% bootstrap CI
+  **excludes zero for B1 vs B2 and B1 vs B3** — suggestive (not confirmatory)
+  support for state-only and fusion beating visual-only, same direction as
+  the main answer above.
+- [[29_results_and_evidence/CAUSAL_ABLATION_PROBES]]: corrupting game state at
+  increasing doses degrades B2/B3 in a graded, knee-shaped way, while B1's
+  state-free control line is exactly flat — direct causal evidence that B2/B3
+  actually use state content, not an artifact of its mere presence. Shuffling
+  (not just zeroing) state is nearly as costly as removing it, meaning wrong
+  state actively misleads the model rather than being merely uninformative.
+
+Neither new result changes the verdict ("consistent directional improvement,
+not statistically confirmed"); both make the existing direction harder to
+dismiss as noise.
+
 ## Prior work context
 
 State helping action *recognition* is not new (e.g. SoccerNet-GAR, per the

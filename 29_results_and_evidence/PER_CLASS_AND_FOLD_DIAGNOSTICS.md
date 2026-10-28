@@ -37,6 +37,14 @@ related:
 The first two match the earlier reports exactly. The presence-density rows are
 new in this release and descriptive only.
 
+**Re-verified 2026-10-27** (Phase 3, vault reconciliation): re-read
+`fold_diagnostic_n4.json` directly from Drive (same file ID as above). Every
+value in the fold-diagnostic table above (test matches, presence density,
+pair-valid density, B3, B4−B3, B5−B3, all 5 folds) matches the source JSON
+exactly. No drift found. Correlations table and per-class deltas not
+independently recomputed here (correlations derive from these same verified
+fold values; per-class deltas are SECONDARY per the frontmatter).
+
 **Observation:** pair-valid density spans only 0.3868–0.3878 across folds, so
 its correlation with anything is close to uninformative. The fold where
 relations do worst (fold 3) has the *highest* player presence, the opposite of

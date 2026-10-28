@@ -53,3 +53,8 @@ this scorer.
   main protocol B4 loses on PASS. Any per-class claim must name the scorer.
 - PASS and DRIVE carry most of the AP; seven classes sit below 0.12 for every
   variant.
+
+**Re-verified 2026-10-27** (Phase 3, vault reconciliation): re-read
+`official_faantra_protocol_scores.json` directly from Drive (same file ID as
+above). All per-fold, fold-mean ± std, pooled, and per-class values in both
+tables above match the source JSON exactly. No drift found.
