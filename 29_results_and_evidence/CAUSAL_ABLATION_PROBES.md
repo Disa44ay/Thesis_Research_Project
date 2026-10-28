@@ -42,10 +42,16 @@ change from that baseline, averaged over the 5 folds:
 
 **Re-derived independently 2026-10-28** from the raw per-fold CSV: all values
 above match RESEARCH_TRACKER's Mechanistic_Findings sheet to within 0.1
-percentage point (my aggregation method — mean of per-fold-pair percentage
-changes — was not stated in the tracker, so an exact replication script was
-not available; the agreement is close enough that no number here is in
-doubt).
+percentage point. **Correction 2026-10-28 (caught by independent QA
+re-verification):** the aggregation method that actually reproduces these
+numbers is the mean raw value across the 5 folds for each mode, with the
+percentage change taken between those two pooled means (Σperturbed/5 vs.
+Σbaseline/5) — not a per-fold percentage change averaged afterward, which
+gives noticeably different numbers (e.g. B2 zero_state: −9.1%, not −9.8%).
+The tracker's own method was not stated, so an exact replication script was
+not available regardless; the agreement is close enough that no number in
+the table above is in doubt, but the method description here was wrong until
+this correction.
 
 **Reading:**
 - Zeroing state costs every variant that has it, most B2 (−9.8%, the only
