@@ -85,13 +85,16 @@ duplicate):
 
 [SECONDARY] As of the 2026-10-24 revision to Colab workflow rules in
 `ways-of-working.md`: **JP's own account is on the free-tier T4** (limited
-GPU runtime hours) — this is new and relevant to the compute conflict in
-section 4 below: it suggests the N2 10fps re-extraction (local-runtime mode,
-possibly not consuming Colab Pro A100 minutes at all) may be on a *different*
-compute budget than the "Colab Pro compute nearly exhausted" note from
-2026-10-17, which is most plausibly about the `armanmahmud003@gmail.com`
-A100 account used for actual training. **Neither side has stated this
-explicitly — flagging it as a plausible reading, not a confirmed resolution.**
+GPU runtime hours) — relevant to the compute conflict in section 4 below.
+
+**Confirmed, not just plausible, 2026-10-28** [SECONDARY, from
+`memory/areas/v12_track.md`, researcher-confirmed per that file, not this
+session's own inference]: "the managed/A100 GPU the researcher has access to
+can only be used for the actual training step, not preprocessing." The N2
+10fps re-extraction runs on a second physical device — local CPU only (8
+cores/16 threads, 14.9GB RAM, **no GPU**), via Colab's local-runtime mode —
+and **does not touch the Colab Pro compute-unit budget at all**. See the
+updated section 4.
 
 ## 3. What's already VERIFIED in this vault and needed no new work
 
@@ -127,10 +130,15 @@ too, with a direct finding of my own.**
   raw panorama videos finished downloading at 07:05 UTC this morning. **This
   extraction is actively, currently running — it is not stalled.**
 
-**This vault cannot resolve the conflict** (no visibility into the actual
-Colab compute-unit balance on either account) but the free-tier-T4 /
-local-runtime distinction in section 2 is a plausible reconciliation worth
-putting to the researcher directly rather than guessing further.
+**Narrowed, not resolved, 2026-10-28** [SECONDARY, from
+`memory/areas/v12_track.md`]: the extraction itself was never in tension
+with the 2026-10-17 "compute almost exhausted" note — it runs on local CPU,
+not the Colab Pro account, confirmed directly in section 2 above. **This
+vault still cannot resolve the real remaining question**: once the 10fps
+features exist, does retraining B2–B5 on them (which does need the
+`armanmahmud003@gmail.com` A100 account) fit the exhausted budget? No source
+either side has read states this one way or the other — still the
+researcher's call (question 1, section 7).
 
 ## 5. Decisions and findings new to this vault (not yet cross-checked against 14_decisions/, left as follow-up)
 
@@ -210,18 +218,27 @@ putting to the researcher directly rather than guessing further.
 
 ## 7. Questions for the researcher to relay back to the Desktop chat (or answer directly here)
 
-1. **Compute conflict (section 4)**: is the N2 10fps re-extraction running on
-   a Colab Pro account's A100, or free-tier/local-runtime compute separate
-   from the "nearly exhausted" budget? Is B2–B5 retraining on 10fps features
-   actually planned once extraction finishes, and if so, on which account's
-   compute?
+1. **Compute conflict (section 4) — narrowed same day, not resolved**: a
+   second CLI session read `claude_sync/memory/areas/v12_track.md` directly
+   and confirmed [REPORTED, researcher-stated in that file]: the managed
+   A100 is usable **only** for the actual training step, never
+   preprocessing. The N2 10fps re-extraction runs on a separate device's
+   **local CPU only** (8 cores/16 threads, 14.9 GB RAM, no GPU) via Colab
+   local-runtime mode, so it **does not draw on the Colab Pro compute-unit
+   budget at all** — the extraction was never actually in tension with the
+   2026-10-17 "almost exhausted" note. The real remaining question is
+   narrower: once the 10fps features exist, does retraining B2–B5 on them
+   (which *does* need the A100/GPU account) still fit inside that account's
+   remaining budget? **That part is still genuinely open and is the
+   researcher's call** — neither CLI session can see the actual compute-unit
+   balance.
 2. ~~BACKBONE_CHOICE_PROBE.md's methodology~~ — **answered same day, see
    section 5**: a caveat was added directly rather than left pending.
 3. ~~The missing 6 of 18 GSR overlay halves~~ — **answered same day, see
    section 5**: all 18 images exist; the gap was only in one checkpoint
    file's structured log.
-4. **GTATrack citation**: should a proper `SOURCE - GTATrack 2026.md` note be
-   added to `04_literature/sources/` through the normal literature pipeline?
+4. ~~GTATrack citation~~ — **answered same day**: `SOURCE - GTATrack 2026.md`
+   added to `04_literature/sources/` (commit `0c1bb95`).
 5. Is there a `FILE_REGISTRY.md`-equivalent the researcher wants mirrored into
    `claude_sync/` going forward, given it's now the Desktop side's own
    standing rule (per `ways-of-working.md`) to prevent "can't find the file"
