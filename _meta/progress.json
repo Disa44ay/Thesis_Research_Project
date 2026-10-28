@@ -20,11 +20,13 @@
   "backup_path": "E:\\Thesis\\_vault_backup_20261027-1618",
   "chat_log_sources": [
     "C:\\Users\\LENOVO\\.claude\\projects\\E--Thesis",
-    "C:\\Users\\LENOVO\\.claude\\projects\\E--Thesis-Thesis-Project"
+    "C:\\Users\\LENOVO\\.claude\\projects\\E--Thesis-Thesis-Project",
+    "drive:Thesis_Project_v12/claude_sync/ (standing source as of 2026-10-28; check SYNC_WATERMARK.md and ledger/ for new entries each future reconciliation pass)"
   ],
   "qa_pass_2026-10-28": "Independent QA subagent re-downloaded and recomputed every Drive-cited numeric claim across all 9 Phase 3 additions (MATCH_LEVEL_SIGNIFICANCE_N9, CAUSAL_ABLATION_PROBES, ERROR_TAXONOMY_PASS_DRIVE, TRAIN_TEST_GENERALIZATION_GAP, BACKBONE_CHOICE_PROBE, OFFICIAL_PROTOCOL_RESULTS addendum, PER_CLASS_AND_FOLD_DIAGNOSTICS n=9 section, GSR_ZERO_OFFSET_PIXEL_CHECK update, RQ1/RQ2_ANSWER updates). Result: 0 numeric mismatches, 0 broken wikilinks, frontmatter schema consistent. One documentation-wording bug found and fixed: CAUSAL_ABLATION_PROBES.md's modality-ablation section described its aggregation method incorrectly (said per-fold-pair averaging, actual method is pct change between pooled per-mode means) -- numbers were always correct, only the method description was wrong; corrected same day.",
-  "pending_sources": [
-    {"source": "drive:Thesis_Project_v12/claude_sync/", "status": "designed_2026-10-28_not_yet_populated", "note": "Bridge for the claude.ai Desktop Project's own knowledge/memory/chat ledger, which is unreachable by this vault's tooling otherwise (confirmed via direct Drive search, no claude/* paths exist on Drive). Spec handed to researcher to paste into the Desktop Project chat. Once CURRENT_STATE.md/memory/CHAT_LEDGER.md/ledger/ appear under this path, ingest in a future batch per 32_provenance_and_governance/CROSS_CHAT_SYNC_PROTOCOL.md v3 and SOURCE_STORES_MAP.md."}
+  "pending_sources": [],
+  "done_sources_claude_sync": [
+    {"source": "drive:Thesis_Project_v12/claude_sync/ (CURRENT_STATE.md, memory/overview.md, memory/ways-of-working.md, CHAT_LEDGER.md, SYNC_WATERMARK.md)", "date_range": "backfill written 2026-10-28T07:42Z, read same day", "result": "First live ingestion of the claude.ai Desktop Project's own record. Synthesized into 00_project_governance/MASTER_STATE_2026-10-28.md with direct cross-verification (git tag v0.7.0 confirmed never created in either repo; N2 10fps re-extraction confirmed 16/18 halves done via direct Drive read, not the Desktop side's stale 10/18 snapshot). Added caveats to BACKBONE_CHOICE_PROBE.md (methodology now flagged unreliable by the project's own 2026-10-26 decision) and GSR_ZERO_OFFSET_PIXEL_CHECK.md (two night halves reported with real visual misalignment) and RESULTS_WORKBOOK.md (staleness confirmation). One real conflict surfaced, not resolved: Colab compute-budget-exhausted vs in-progress retraining prep -- questions handed back to researcher in MASTER_STATE_2026-10-28.md section 7. memory/index.md and memory/areas/*.md (3 files) not yet read -- lower priority, index.md is tiny per its file size (300 bytes) and areas/* content is already substantially covered by CURRENT_STATE.md's own synthesis of them."}
   ],
   "updated": "2026-10-28T02:30:00"
 }

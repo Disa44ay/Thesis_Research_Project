@@ -9,6 +9,8 @@ sources:
   - "claude/DRIVE_INVENTORY_2026-10-04.md, artifacts/gsr_offset_check/"
   - "Drive RESEARCH_TRACKER (Google Sheet, file id 1gScjOWISy4dHeokdVZW6031emmtbXqEk8Yv01uBNUr0), sheet Open_Items, read 2026-10-28"
   - "Drive artifacts/n3_train/gsr_box_spatial_audit_r30/checkpoint.json (file id 1fWppvx0nwxRXY5fHb4vm117RQsSLTrVX), gsr_box_yolo_audit_18half/checkpoint.json (file id 1n1l-dmLWnOysAQkO6jCsg4e11ePwXZk1) and 132877_H1_yolo_check.json (file id 1q1UJOE0YEWzXVSyBb0Pu2DHZfAfeSEr6), read 2026-10-28"
+  - "Drive docs/images/thesis/05_alignment/ (direct listing, 18 halves confirmed present), read 2026-10-28"
+  - "drive:claude_sync/CURRENT_STATE.md §8 (claude.ai Desktop Project bridge), as_of 2026-10-28T07:40:00Z"
 related:
   - "[[27_data_pipeline_execution/V12_CLOCK_ALIGNMENT_EVIDENCE]]"
   - "[[28_model_training/N3_PREP]]"
@@ -89,7 +91,8 @@ here**:
   demonstrated blind spot; a half passing it is not sufficient evidence of
   real alignment on its own.
 - 15 of 18 halves still need the visual-overlay half of the check (Part B),
-  scaffolded but not run as of 2026-10-20.
+  scaffolded but not run as of 2026-10-20. **Stale as of 2026-10-28 — see
+  correction below: all 18 overlay images now exist on Drive.**
 
 This is reported as SECONDARY (tracker-stated) because the per-half sample
 CSVs and the exact `score_shift` definition were not pulled into this
@@ -126,6 +129,30 @@ sharpness check above. 3 more halves (118576_H1, 118576_H2, 118577_H1) are
 marked `SKIPPED_ALREADY_DONE` (figure already existed, not regenerated, no
 "supports" text recorded here). The remaining 6 of 18 halves are not in this
 checkpoint file.
+
+**Correction 2026-10-28 (direct Drive check, folder `docs/images/thesis/05_alignment/`):**
+all 18 halves (117092, 117093, 118575, 118576, 118577, 118578, 128057, 128058,
+132877 — each H1 and H2) now have a rendered overlay figure (.png + .pdf),
+created between 2026-09-29 and 2026-10-26. The "6 of 18 not in this checkpoint
+file" gap above is a gap in `n11_overlay_checkpoint.json`'s structured
+"supports" log, not a gap in the images themselves — the images exist for
+every half; only 12 of 18 have been logged with a qualitative read-out.
+
+**New information via the `claude_sync/` Desktop bridge (2026-10-28, REPORTED
+not independently re-derived by this vault):** the claude.ai Project side
+independently reports that **two specific night halves — 117092_half2 and
+117093_half1 — show GSR box overlays landing on empty pitch beside the
+players on direct visual inspection (2026-10-20)**, i.e. a real, visible
+misalignment, not just a blind spot in the `score_shift` statistic as framed
+above. Neither half is among the 9 with a logged "supports zero offset" read
+in `n11_overlay_checkpoint.json`, and neither is in the 2026-09-24
+Run-1/Run-2 pixel check above (that check used 117093_H1 and 132877_H1 as its
+two test halves, not 117092 or 117093_half1 specifically — half numbering
+should be double-checked against the original check before treating these as
+the same halves). **This is a real, specific counter-example to the
+"supports zero offset" reading and should be weighed accordingly** — whether
+it generalizes to other halves (day/night status for the other 7 matches is
+UNKNOWN per the Desktop side) is unresolved.
 
 **Spot-checked one half for the independent YOLO-IoU audit, 132877_H1**
 (file id `1q1UJOE0YEWzXVSyBb0Pu2DHZfAfeSEr6`,

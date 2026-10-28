@@ -1,12 +1,13 @@
 ---
 type: experiment-record
-status: supportive-not-proof
+status: "supportive-not-proof; methodology-flagged-2026-10-28, see caveat"
 release: "Release 08 (post-reconciliation)"
 date: "2026-10-24 to 2026-10-26"
-evidence: VERIFIED
+evidence: "VERIFIED (the table values); methodology now considered unreliable by the project's own later decision, see caveat"
 sources:
   - "Drive artifacts/n3_train/backbone_baa_probe_features/eval_results_checkpoint_corrected.json (file id 1aH__ZPJ-KlOVQwq_-xMhdSbkRQGOEwIh), read 2026-10-28"
   - "Drive artifacts/n3_train/backbone_fps_probe_12combo/vit_b_16_fps5_probe.json (file id 17PjaGR6Tfwr5ATdHmBLnqFz5shqr9NOv) and sibling probe-config files, read 2026-10-28"
+  - "drive:claude_sync/CURRENT_STATE.md §6-7 (claude.ai Desktop Project bridge), as_of 2026-10-28T07:40:00Z"
 related:
   - "[[29_results_and_evidence/B0_B5_MAIN_PROTOCOL_RESULTS]]"
 ---
@@ -62,3 +63,30 @@ Small-sample probe (2,886 windows vs. the main protocol's 9,928), 5 folds,
 single run per backbone (no seed variation checked). Treat as supportive
 context for the backbone choice, not as a result that changes any B0–B5
 conclusion elsewhere in this vault.
+
+## Caveat added 2026-10-28, via the `claude_sync/` Desktop bridge — methodology risk
+
+**[REPORTED, via claude.ai Project side, not independently re-derived by this
+vault]** A *separate* comparison in this same probe family — ResNet-18 at 5
+FPS vs. 10 FPS — initially showed an accuracy edge for 10 FPS, but that edge
+was investigated and found to be **driven entirely by a single HEADER-class
+(27 total instances project-wide) ranking flip in one fold**, then retracted;
+the FPS=10 choice now rests on temporal-resolution and compute-cost
+reasoning only, not an accuracy claim. As a direct consequence, the project
+**locked a methodology change on 2026-10-26** (not yet implemented anywhere,
+per the same source): future backbone/FPS linear-probe comparisons should
+use pooled/out-of-fold AP, not per-fold-averaged AP, specifically to prevent
+one low-support class from swinging a whole fold's average and distorting a
+ranking.
+
+**The table above uses per-fold-averaged AP — the exact method just flagged
+as unreliable for this class of comparison.** This vault independently
+re-verified that the table's numbers match the source JSON exactly (the
+re-derivation claim stands), but has *not* independently re-checked whether
+the ResNet-18-highest ranking survives a pooled/out-of-fold recomputation,
+or whether it is itself a HEADER-driven artifact like the FPS comparison
+was. Until that re-check happens (on the raw per-fold-per-class data, not
+yet pulled into this vault), **downgrade this note's "ResNet-18 scores
+highest" claim from supportive evidence to an open question** — it may
+still be true, but the method that produced it has since been judged
+unreliable by the same project for a structurally identical comparison.

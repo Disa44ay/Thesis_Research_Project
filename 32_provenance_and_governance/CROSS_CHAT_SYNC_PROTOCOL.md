@@ -95,10 +95,15 @@ instruct it) is not duplicated here — see this session's chat transcript,
 the v2 standing rules above (read at start, write at end, cite everything,
 never silently resolve a conflict, UNKNOWN over invention).
 
-**Status: designed and handed to the researcher to paste; not yet confirmed
-written on Drive.** Once `claude_sync/CURRENT_STATE.md` exists, a future
-reconciliation batch ingests it the same way as every other Drive source in
-this vault (cited as `drive:claude_sync/...`, never invented, VERIFIED only
-if read directly). See [[32_provenance_and_governance/SOURCE_STORES_MAP]]
-for the updated store list and [[_meta/progress.json]]'s `chat_log_sources`
-for where this is tracked as a standing source to check.
+**Status: LIVE as of 2026-10-28T07:42Z.** The researcher pasted the spec into
+the Desktop Project chat, which wrote the full initial backfill:
+`claude_sync/CURRENT_STATE.md`, `memory/` (6 files), `CHAT_LEDGER.md` (35
+condensed rows, L-01 through L-35, plus the gap period and this backfill
+chat itself), `SYNC_WATERMARK.md`, and an empty `ledger/` ready for future
+entries. This CLI session read all of it the same day and ingested it into
+[[00_project_governance/MASTER_STATE_2026-10-28]], with direct
+cross-verification where this side has its own access (git tags, the N2
+10fps extraction's actual current progress). See that note for the full
+synthesis, including one open conflict neither side could resolve (Colab
+compute budget vs. in-progress retraining prep) and a list of questions
+handed back to the researcher to relay to the Desktop side.
