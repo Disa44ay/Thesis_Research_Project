@@ -130,15 +130,18 @@ too, with a direct finding of my own.**
   raw panorama videos finished downloading at 07:05 UTC this morning. **This
   extraction is actively, currently running — it is not stalled.**
 
-**Narrowed, not resolved, 2026-10-28** [SECONDARY, from
-`memory/areas/v12_track.md`]: the extraction itself was never in tension
-with the 2026-10-17 "compute almost exhausted" note — it runs on local CPU,
-not the Colab Pro account, confirmed directly in section 2 above. **This
-vault still cannot resolve the real remaining question**: once the 10fps
-features exist, does retraining B2–B5 on them (which does need the
-`armanmahmud003@gmail.com` A100 account) fit the exhausted budget? No source
-either side has read states this one way or the other — still the
-researcher's call (question 1, section 7).
+**Narrowed, then resolved by the researcher directly, 2026-10-28**: the
+extraction itself was never in tension with the 2026-10-17 "compute almost
+exhausted" note — it runs on local CPU, not the Colab Pro account, confirmed
+in section 2 above. **The retraining question is now answered**: the
+`armanmahmud003@gmail.com` A100 account's budget is NOT being used for
+B2–B5 retraining — the researcher is instead running it on a **third,
+separate GPU device they manage personally** (not Colab-hosted). The
+researcher will supply the training code; a person operating that device
+runs it; results are written to the **same `Thesis_Project_v12` Drive
+folder**, so everything stays in one place regardless of which device
+produced it. [STATED by the researcher, 2026-10-28 — this is a new fact,
+not previously in any source either Claude side had read.]
 
 ## 5. Decisions and findings new to this vault (not yet cross-checked against 14_decisions/, left as follow-up)
 
@@ -204,11 +207,17 @@ researcher's call (question 1, section 7).
   weaken anything already marked VERIFIED here.
 - **Git tag `v0.7.0`**: memory says "decided 2026-10-14... had not been
   pushed to either remote" as of 2026-10-16/17. **VERIFIED by this session,
-  2026-10-28, direct check**: the tag does not exist **locally or on either
+  2026-10-28, direct check**: the tag did not exist **locally or on either
   remote**, in either `Thesis_Project` or `Reusable_Research_OS` — it was
-  never created, not just unpushed. Latest real tag in both repos is `v0.6.0`.
-  Staged as a decision item (creating + pushing a tag is a visible, shared
-  action neither CLI session will take without the researcher's go-ahead).
+  never created, not just unpushed. **Researcher confirmed go-ahead
+  2026-10-28; created and pushed to `Thesis_Project`** (annotated tag on
+  `vault-reconciliation`'s tip, commit history up to and including this
+  session's reconciliation work — `git push origin v0.7.0` succeeded).
+  **NOT YET done for `Reusable_Research_OS`**: that repo's `main` branch has
+  a large pile of uncommitted modified and untracked files (not touched by
+  this session, pre-existing) — tagging a commit there before understanding
+  what that uncommitted work is would be reckless. Flagged to the researcher
+  as a separate blocker, not resolved here.
 - Notebooks N5 through N11 and the backbone/FPS probe notebooks **exist only
   as files delivered to the researcher via chat, not on any Drive account and
   not in the Project's own file store.** If this vault ever needs their code
@@ -218,20 +227,13 @@ researcher's call (question 1, section 7).
 
 ## 7. Questions for the researcher to relay back to the Desktop chat (or answer directly here)
 
-1. **Compute conflict (section 4) — narrowed same day, not resolved**: a
-   second CLI session read `claude_sync/memory/areas/v12_track.md` directly
-   and confirmed [REPORTED, researcher-stated in that file]: the managed
-   A100 is usable **only** for the actual training step, never
-   preprocessing. The N2 10fps re-extraction runs on a separate device's
-   **local CPU only** (8 cores/16 threads, 14.9 GB RAM, no GPU) via Colab
-   local-runtime mode, so it **does not draw on the Colab Pro compute-unit
-   budget at all** — the extraction was never actually in tension with the
-   2026-10-17 "almost exhausted" note. The real remaining question is
-   narrower: once the 10fps features exist, does retraining B2–B5 on them
-   (which *does* need the A100/GPU account) still fit inside that account's
-   remaining budget? **That part is still genuinely open and is the
-   researcher's call** — neither CLI session can see the actual compute-unit
-   balance.
+1. ~~Compute conflict (section 4)~~ — **answered by the researcher directly,
+   2026-10-28**: the N2 10fps extraction never drew on the Colab Pro budget
+   (confirmed local-CPU-only). For the actual B2–B5 retraining, the
+   `armanmahmud003@gmail.com` A100 account is **not** being used — the
+   researcher is running it on a **third, separate GPU device they manage**,
+   with results written into the same `Thesis_Project_v12` Drive folder.
+   See section 4's update.
 2. ~~BACKBONE_CHOICE_PROBE.md's methodology~~ — **answered same day, see
    section 5**: a caveat was added directly rather than left pending.
 3. ~~The missing 6 of 18 GSR overlay halves~~ — **answered same day, see
