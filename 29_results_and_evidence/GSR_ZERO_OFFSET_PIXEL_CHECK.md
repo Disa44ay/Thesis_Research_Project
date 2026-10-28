@@ -113,13 +113,32 @@ completion on all 18 halves:
   done) — an independent YOLO-detector-vs-GSR-box IoU matching audit, one
   JSON per half.
 
-**Spot-checked one half, 132877_H1** (file id `1q1UJOE0YEWzXVSyBb0Pu2DHZfAfeSEr6`,
+**Visual-overlay checkpoint read in full, 2026-10-28** (`n11_overlay_checkpoint.json`,
+file id `1KO61Cm1-Rv9pftn4UUIkUfWqFaUsxd2-`, dated 2026-10-21): 9 halves
+(118577_H2, 118578_H1, 118578_H2, 128057_H1, 128057_H2, 128058_H1, 128058_H2,
+132877_H1, 132877_H2) have a completed box-overlay figure — GSR player boxes
+drawn on decoded video frames at three PASS events per half, plus the same
+frames 25 frames later. Every one of the 9 records the same qualitative
+finding: **"boxes sit on the players at the same index and drift off after a
+1 s shift"** — i.e. visually confirms zero offset and a visible misalignment
+at a 1-second shift, consistent with (and reinforcing) the Run 2 pixel-
+sharpness check above. 3 more halves (118576_H1, 118576_H2, 118577_H1) are
+marked `SKIPPED_ALREADY_DONE` (figure already existed, not regenerated, no
+"supports" text recorded here). The remaining 6 of 18 halves are not in this
+checkpoint file.
+
+**Spot-checked one half for the independent YOLO-IoU audit, 132877_H1**
+(file id `1q1UJOE0YEWzXVSyBb0Pu2DHZfAfeSEr6`,
 read 2026-10-28): across 40 sampled frames, GSR's given player boxes are
 matched by an independent YOLO detection (by IoU) in a **mean 41% of cases**
 (range 14%–68% per frame), mean IoU of matched pairs ≈0.26. This is a
-noticeably weaker alignment signal than the pixel-sharpness check above and
-is a single half, not a representative aggregate — **the other 17 halves in
-both audits were not pulled into this pass.** This spot-check neither
-confirms nor overturns anything above; it is flagged as a concrete open item
-for the next reconciliation pass, not as this vault's verdict on GSR/video
-alignment.
+noticeably weaker alignment signal than either the pixel-sharpness check or
+the visual-overlay checkpoint above, and is a single half out of 18, not a
+representative aggregate — **17 of 18 halves in the YOLO audit, and the
+other 17 of 18 in the spatial pixel audit, were not pulled into this pass.**
+Taken together: the pixel check (Run 2) and the 9-half visual overlay both
+qualitatively support zero offset; this one YOLO-IoU half is more skeptical.
+None of this overturns the vault's existing "supports, does not establish"
+verdict; it is flagged as a concrete open item — specifically, reconciling
+why the YOLO-IoU match rate is only ~41% when the overlay and pixel checks
+look clean — for the next reconciliation pass.

@@ -7,6 +7,7 @@ evidence: VERIFIED
 sources:
   - "Drive artifacts/n3_train/error_analysis/error_breakdown_summary_adaptive_threshold.csv (file id 1Hjn5fzehwF_vyvNEoHTKQy2dLOBbza0u), read 2026-10-28"
   - "Drive artifacts/n3_train/error_analysis/score_distribution.csv (file id 1AGgC-ky9qDjGOAWPqlmjdBJAAfE31yOd), read 2026-10-28"
+  - "Drive artifacts/n3_train/fusion_hypothesis_tests/gt_adjacency_rates.csv (file id 13Q7pmJLGyflN44FjiBNGv-MDDFUxuxOx), read 2026-10-28"
 related:
   - "[[29_results_and_evidence/PER_CLASS_AND_FOLD_DIAGNOSTICS]]"
   - "[[29_results_and_evidence/CAUSAL_ABLATION_PROBES]]"
@@ -62,6 +63,19 @@ isn't a true positive is `class_confusion_fp` or `spurious_fp`.
   above 0.5 (median raw scores are 0.06–0.10), confirming all models operate
   at a low raw-score regime at this adaptive threshold — consistent with the
   class-confusion-heavy PASS picture above rather than a separate finding.
+
+## Why PASS/DRIVE confusion is plausible: ground-truth temporal adjacency
+
+`gt_adjacency_rates.csv` (Drive `fusion_hypothesis_tests/`, file id
+`13Q7pmJLGyflN44FjiBNGv-MDDFUxuxOx`, read 2026-10-28) measures, in the
+**ground truth itself**, how often one class's event is followed by another
+class's event within 1/2/3 seconds. PASS→DRIVE adjacency is 23.1% within 1s,
+63.8% within 2s, 75.9% within 3s; DRIVE→PASS is 25.1% / 68.2% / 79.2%. These
+two classes are extremely likely to appear right next to each other in the
+real sequence of play (a pass is usually followed by a drive, or vice versa).
+This is dataset structure, not a model property, but it is a plausible
+contributor to why class confusion (not missed detection) dominates PASS's
+errors above — not independently proven to be the cause.
 
 ## Scope
 
