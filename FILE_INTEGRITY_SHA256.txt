@@ -70,11 +70,12 @@ e3c0d3eb3b8a326ab5928c3cf14ab64cff63e1a36b453723db10daf5ae605a5e  ./03_datasets/
 d322a5ce55b55e618e92e0ac9281e6baa2833f1211a48d743ca3c192443afc5c  ./03_datasets/datasets/SoccerNet GSR.md
 568b2c2604352ca1ca2a30be90e9c6f814e62f2b53080d0458562c3426f972de  ./03_datasets/datasets/SoccerTrack v2.md
 9fa0d56da13726700aeeb0127c318e03b868aaa8b3537f1f506b497dd3644017  ./04_literature/LITERATURE_FINDINGS.md
-485cfd87b5c24d7d839426bff1389f48a37c9b7ebd389bdd56e474e8082dd6a6  ./04_literature/RELATED_WORK_MATRIX.md
+235866e96b69f9c94f2fa276e9f39de2ece65bdf3ad2babd5a0c78350ba8d3ae  ./04_literature/RELATED_WORK_MATRIX.md
 67722cfc296adec9ce9bdeb96ea257d7fbe744c740b8490eb9095185e8fe12d5  ./04_literature/sources/SOURCE - Beyond Pixels 2025.md
 d969949913c3911ef31fb3aa15b971622844ea944b526b4eb36634eb54cf522c  ./04_literature/sources/SOURCE - EventGPT ScoutGPT 2025-2026.md
 50ac586225b09c2a5786756ffc32c2eb0b3495c4e5ad97f32087ec775c3fee66  ./04_literature/sources/SOURCE - FAANTRA 2025.md
 1ffd345fd272fe84c159d0226deae5d5e55e9b8f61c0bc8fa604ef85ba57dcfb  ./04_literature/sources/SOURCE - FOOTPASS 2025.md
+875b21e19c0d5b333af1587aefce939ea253a8fae62ec87a8b978e23366cf639  ./04_literature/sources/SOURCE - GTATrack 2026.md
 f8f4d6fbd5d9e7c3c7cb7bce9f75cbf31df3f3040e6fa1ff2067bab85d047e72  ./04_literature/sources/SOURCE - GenTac 2026.md
 9efd75834dc87703658eda7218f10f5531e63c48c72db8550f70ac5156d840b5  ./04_literature/sources/SOURCE - Google Colab Paid Services 2026.md
 7e3330313e0295db93a32f0da9426a0879d81f9df3adf54258b3ed69c20dc07c  ./04_literature/sources/SOURCE - Ochin Game State Action Detection 2025.md
@@ -299,7 +300,7 @@ fc1d1bab190c39498bf9c35376a8477a9f980eb8baa43e78217176e0d41f012a  ./Untitled.bas
 fe0b1e5dbb8bdea8d41b6e3ebc9f1cc376aacf0d8ead6d9d92ed5bafab10595e  ./VERSION_BRIEF.md
 f19ba38ef51573f93d8b9cd395ab1b116af3cba592acf47822214414ffb7b154  ./_meta/audit_report.md
 c5f704a8b879c71f4aef72ed8c8afc25d106c292c4b534a541480dd8ca0ab9a9  ./_meta/conflicts.md
-88885a2ad57166dc066a806f22b49d11231a6db4a72045519c028aa497147f87  ./_meta/progress.json
+db4898fb606c62c56f7bece7e2619779b936680a1b9672fb004cff1b6ac90ec8  ./_meta/progress.json
 577a836ba9b4dc7b4ae78b48f55ff8cb74d0489e0934e70e0e992636e9f7f891  ./docs/diagrams/architecture/b0_b5_model_family_r07.md
 6acbea385d09ee3626263e7e455ea52a8ed92a79e86339bef5d1ebd5c98e5dcf  ./docs/diagrams/architecture/system_architecture_r05.md
 2a602efbdfc52c38e067b86a10f259bfa98c18fc2f40bb24c8bd73bd42b00afd  ./docs/diagrams/architecture/system_architecture_r06.md
