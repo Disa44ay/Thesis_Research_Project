@@ -22,5 +22,8 @@
     "C:\\Users\\LENOVO\\.claude\\projects\\E--Thesis",
     "C:\\Users\\LENOVO\\.claude\\projects\\E--Thesis-Thesis-Project"
   ],
-  "updated": "2026-10-28T02:00:00"
+  "pending_sources": [
+    {"source": "drive:Thesis_Project_v12/claude_sync/", "status": "designed_2026-10-28_not_yet_populated", "note": "Bridge for the claude.ai Desktop Project's own knowledge/memory/chat ledger, which is unreachable by this vault's tooling otherwise (confirmed via direct Drive search, no claude/* paths exist on Drive). Spec handed to researcher to paste into the Desktop Project chat. Once CURRENT_STATE.md/memory/CHAT_LEDGER.md/ledger/ appear under this path, ingest in a future batch per 32_provenance_and_governance/CROSS_CHAT_SYNC_PROTOCOL.md v3 and SOURCE_STORES_MAP.md."}
+  ],
+  "updated": "2026-10-28T02:15:00"
 }

@@ -1,12 +1,13 @@
 ---
 type: protocol
-status: active-v2-in-scheduled-task
+status: "active-v2-in-scheduled-task; v3-designed-2026-10-28-pending-researcher-paste"
 release: "Release 07"
-date: "2026-10-03 (v2), 2026-10-06 (v3 written), 2026-10-13 (v3 block not applied)"
+date: "2026-10-03 (v2), 2026-10-06 (v3 written), 2026-10-13 (v3 block not applied), 2026-10-28 (v3 redesigned as a Drive bridge, claude_sync/)"
 evidence: SECONDARY
 sources:
   - "Project memory ways-of-working.md, 'Cross-chat continuity — standing rules' (stated 2026-10-04)"
   - "claude/CHAT_LEDGER.md; claude/CURRENT_STATE_ADDENDUM_2026-10-13.md; claude/ledger/CHAT_2026-10-13_2300Z_catchup-and-wording-fixes.md"
+  - "This CLI session, 2026-10-28: direct Drive search confirming no claude/* paths exist on Drive; researcher instruction to design and hand off a claude_sync/ bridge"
 related:
   - "[[32_provenance_and_governance/GOVERNANCE_RESOLUTIONS]]"
   - "[[30_failures_and_fixes/BUG_DOCUMENTATION_STATUS_DRIFT]]"
@@ -61,3 +62,43 @@ The ledger is the working record between vault releases. A vault release
 (like this one) consolidates it into linked notes. The general method is
 written up without thesis detail in the Reusable Research OS vault
 (`14_implementation_validation/CROSS_SESSION_LEDGER_PRINCIPLE`).
+
+## v3 applied — 2026-10-28 (supersedes the "S6 Drive" line above, not retracted as a plan, just finally executed)
+
+The v3 block was written 2026-10-06 but never pasted into the Project/applied
+(see the "State as of 2026-10-14" section above). During Phase 3 vault
+reconciliation (2026-10-28) this CLI/vault session confirmed directly: none
+of the `claude/...`-cited documents (`claude/CHAT_LEDGER.md`,
+`claude/ledger/CHAT_*.md`, `claude/CURRENT_STATE_ADDENDUM_*.md`, etc.) exist
+anywhere on Google Drive — searched `Thesis_Project_v12` directly, zero
+hits. They live only inside the claude.ai Project's own knowledge store,
+which this vault's tooling (Google Drive connector only) cannot reach at
+all. This was a real, previously undiagnosed gap, not a citation error: every
+`claude/...` source cited elsewhere in this vault is SECONDARY and
+unreachable from this side until backfilled under the new path below.
+
+**New concrete bridge, Drive path `Thesis_Project_v12/claude_sync/`:**
+
+- `claude_sync/CURRENT_STATE.md` — full current-state snapshot (rewritten in
+  place each sync, not diffed)
+- `claude_sync/memory/` — verbatim copies of the claude.ai Project's own
+  memory files (`overview.md`, `ways-of-working.md`, `areas/*.md`)
+- `claude_sync/CHAT_LEDGER.md` — one row per past chat, CONFIDENT or
+  RECONSTRUCTING
+- `claude_sync/ledger/CHAT_<date>_<HHMM>Z_<slug>.md` — one permanent,
+  never-edited-after-the-fact file per chat that changed anything
+- `claude_sync/SYNC_WATERMARK.md` — last-sync UTC timestamp
+
+Full spec (what the researcher pastes into the Desktop Project chat to
+instruct it) is not duplicated here — see this session's chat transcript,
+2026-10-28, "write your design for it". Rules carried over unchanged from
+the v2 standing rules above (read at start, write at end, cite everything,
+never silently resolve a conflict, UNKNOWN over invention).
+
+**Status: designed and handed to the researcher to paste; not yet confirmed
+written on Drive.** Once `claude_sync/CURRENT_STATE.md` exists, a future
+reconciliation batch ingests it the same way as every other Drive source in
+this vault (cited as `drive:claude_sync/...`, never invented, VERIFIED only
+if read directly). See [[32_provenance_and_governance/SOURCE_STORES_MAP]]
+for the updated store list and [[_meta/progress.json]]'s `chat_log_sources`
+for where this is tracked as a standing source to check.
