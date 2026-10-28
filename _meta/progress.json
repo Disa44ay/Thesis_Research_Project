@@ -22,8 +22,9 @@
     "C:\\Users\\LENOVO\\.claude\\projects\\E--Thesis",
     "C:\\Users\\LENOVO\\.claude\\projects\\E--Thesis-Thesis-Project"
   ],
+  "qa_pass_2026-10-28": "Independent QA subagent re-downloaded and recomputed every Drive-cited numeric claim across all 9 Phase 3 additions (MATCH_LEVEL_SIGNIFICANCE_N9, CAUSAL_ABLATION_PROBES, ERROR_TAXONOMY_PASS_DRIVE, TRAIN_TEST_GENERALIZATION_GAP, BACKBONE_CHOICE_PROBE, OFFICIAL_PROTOCOL_RESULTS addendum, PER_CLASS_AND_FOLD_DIAGNOSTICS n=9 section, GSR_ZERO_OFFSET_PIXEL_CHECK update, RQ1/RQ2_ANSWER updates). Result: 0 numeric mismatches, 0 broken wikilinks, frontmatter schema consistent. One documentation-wording bug found and fixed: CAUSAL_ABLATION_PROBES.md's modality-ablation section described its aggregation method incorrectly (said per-fold-pair averaging, actual method is pct change between pooled per-mode means) -- numbers were always correct, only the method description was wrong; corrected same day.",
   "pending_sources": [
     {"source": "drive:Thesis_Project_v12/claude_sync/", "status": "designed_2026-10-28_not_yet_populated", "note": "Bridge for the claude.ai Desktop Project's own knowledge/memory/chat ledger, which is unreachable by this vault's tooling otherwise (confirmed via direct Drive search, no claude/* paths exist on Drive). Spec handed to researcher to paste into the Desktop Project chat. Once CURRENT_STATE.md/memory/CHAT_LEDGER.md/ledger/ appear under this path, ingest in a future batch per 32_provenance_and_governance/CROSS_CHAT_SYNC_PROTOCOL.md v3 and SOURCE_STORES_MAP.md."}
   ],
-  "updated": "2026-10-28T02:15:00"
+  "updated": "2026-10-28T02:30:00"
 }
