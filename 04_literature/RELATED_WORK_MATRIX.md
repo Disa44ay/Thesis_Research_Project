@@ -99,3 +99,16 @@ football action understanding already has prior art in
 detection/spotting. The remaining defensible bridge is explicit
 game-state value for unobserved-future BAA. See
 [[../19_verification/FULL_EVIDENCE_REVERIFICATION_2026-08-14]].
+
+2026-10-28 addendum — [[sources/SOURCE - GTATrack 2026]]
+
+Not added as a matrix row above: it does not compete on any of the matrix's
+scoring dimensions (no future-action prediction of any kind). Noted here
+because it is, as far as this review has found, **the only other published
+work using the SoccerTrack v2 dataset at all** — and it addresses
+multi-object tracking (HOTA) only, not GSR, BAS, or BAA. This directly
+supports (does not merely assume) the novelty line above: SoccerTrack v2's
+only other known use is unrelated to this project's task. Reached this
+vault via the `claude_sync/` Desktop-Project bridge; the "only other paper"
+claim is REPORTED from that source, not from an exhaustive re-search by this
+session — plausible, not proven exhaustively.
