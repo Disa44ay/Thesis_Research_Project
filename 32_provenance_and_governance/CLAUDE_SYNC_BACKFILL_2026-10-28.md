@@ -241,10 +241,13 @@ not previously in any source either Claude side had read.]
    file's structured log.
 4. ~~GTATrack citation~~ — **answered same day**: `SOURCE - GTATrack 2026.md`
    added to `04_literature/sources/` (commit `0c1bb95`).
-5. Is there a `FILE_REGISTRY.md`-equivalent the researcher wants mirrored into
-   `claude_sync/` going forward, given it's now the Desktop side's own
-   standing rule (per `ways-of-working.md`) to prevent "can't find the file"
-   incidents?
+5. ~~FILE_REGISTRY.md equivalent~~ — **answered same day**: researcher said
+   yes. Created `claude_sync/FILE_REGISTRY.md` (Drive file id
+   `1Vs6zqvFv2hh7WTlDv9LDldvC8dIqOtt1`) listing every file this vault has
+   confirmed on Drive during Phase 3, plus what's confirmed NOT reachable
+   from Drive at all. Standing rule going forward: add a new entry there the
+   same turn a new file location is confirmed, same discipline as the
+   Desktop side's own `claude/FILE_REGISTRY.md`.
 
 ## History
 
