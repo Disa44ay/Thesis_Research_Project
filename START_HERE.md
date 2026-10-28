@@ -6,7 +6,7 @@ updated: 2026-10-14
 audience: "any human or AI reader opening this vault cold"
 related:
   - "[[CURRENT_STATE]]"
-  - "[[00_project_governance/MASTER_STATE_2026-10-28]]"
+  - "[[32_provenance_and_governance/CLAUDE_SYNC_BACKFILL_2026-10-28]]"
   - "[[VERSION_BRIEF]]"
   - "[[KNOWLEDGE_GRAPH]]"
   - "[[00_project_governance/PROJECT_RULES]]"
@@ -35,10 +35,11 @@ the topic-free method. They do not link to each other with wikilinks.
 ## Read in this order
 
 1. [[CURRENT_STATE]] — what is confirmed and what is open, today.
-   Also read [[00_project_governance/MASTER_STATE_2026-10-28]] alongside it —
-   the synthesis of the claude.ai Desktop Project's own record (via the
-   `claude_sync/` Drive bridge) merged with this vault's direct verification;
-   it carries decisions and open items CURRENT_STATE does not have.
+   Also read [[32_provenance_and_governance/CLAUDE_SYNC_BACKFILL_2026-10-28]]
+   alongside it — the synthesis of the claude.ai Desktop Project's own record
+   (via the `claude_sync/` Drive bridge) merged with this vault's direct
+   verification; it carries decisions and open items CURRENT_STATE does not
+   have.
 2. [[29_results_and_evidence/RESULTS_INDEX]] — the numbers.
 3. [[29_results_and_evidence/RQ1_ANSWER]] and
    [[29_results_and_evidence/RQ2_ANSWER]].

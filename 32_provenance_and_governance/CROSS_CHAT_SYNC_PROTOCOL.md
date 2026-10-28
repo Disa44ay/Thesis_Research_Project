@@ -101,7 +101,7 @@ the Desktop Project chat, which wrote the full initial backfill:
 condensed rows, L-01 through L-35, plus the gap period and this backfill
 chat itself), `SYNC_WATERMARK.md`, and an empty `ledger/` ready for future
 entries. This CLI session read all of it the same day and ingested it into
-[[00_project_governance/MASTER_STATE_2026-10-28]], with direct
+[[32_provenance_and_governance/CLAUDE_SYNC_BACKFILL_2026-10-28]], with direct
 cross-verification where this side has its own access (git tags, the N2
 10fps extraction's actual current progress). See that note for the full
 synthesis, including one open conflict neither side could resolve (Colab
