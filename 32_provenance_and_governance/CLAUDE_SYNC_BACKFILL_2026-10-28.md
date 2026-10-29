@@ -249,6 +249,29 @@ not previously in any source either Claude side had read.]
    same turn a new file location is confirmed, same discipline as the
    Desktop side's own `claude/FILE_REGISTRY.md`.
 
+## 8. Update 2026-10-29: N2 5fps full re-extraction complete
+
+[VERIFIED by this session, 2026-10-29, direct Drive read of
+`artifacts/n2_visual_5fps_full/` (folder id `1uMMGaKjQvV6T4OzkhqLwjt_hBh2VjkyP`)]
+The second N2 re-extraction pass — 5 FPS visual features, started
+2026-10-28 ~17:33 UTC (see section 4's 10fps entry for the first pass,
+which finished 18/18 on 2026-10-28) — is now also **complete: 18 of 18
+halves present**. All 9 matches (117092, 117093, 118575, 118576, 118577,
+118578, 128057, 128058, 132877) have both `H1.npz` and `H2.npz` in the
+folder; no `checkpoint.json` was present, so completeness was confirmed by
+direct enumeration of the 18 distinct `<match>_<half>.npz` filenames rather
+than a checkpoint log. Last file written: `132877_H2.npz`, modified
+2026-10-29T09:00:27.970Z — taken as the completion timestamp.
+
+This gives the vault a fully v1.2-native feature set (both 5fps and 10fps)
+for all 9 matches for the first time. Previously, 8 of the 9 matches'
+5fps features were reused from the older v1.0 extraction track (only the
+10fps pass had been fully re-run under v1.2 for all matches) — see
+section 4 above and `memory/areas/v12_track.md`'s historical note (via
+[[32_provenance_and_governance/CLAUDE_SYNC_BACKFILL_2026-10-28|this file's
+own section 2]]) for that prior state. `FILE_INTEGRITY_SHA256.txt`
+regenerated and this file / `_meta/progress.json` updated same day.
+
 ## History
 
 Written in full by one CLI session, then briefly collapsed into a pointer
