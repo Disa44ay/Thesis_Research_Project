@@ -416,6 +416,85 @@ same baseline section 4's open conflict or `B0_B5_MAIN_PROTOCOL_RESULTS.md`
 refer to) was not traced. Flagged as a follow-up for whoever next reads
 these files in full, rather than guessed at here.
 
+## 11. Update 2026-11-01: corrections from the Desktop side, retraction of a premature claim, and what section 10's own CSVs resolve on their own
+
+**Context**: a Claude Code session drafted a plain-language summary of the
+whole thesis for the researcher and sent it to the Desktop side for review.
+The Desktop side replied with two corrections and one serious objection.
+Checked here against this vault's own evidence (primary files on Drive),
+not taken on trust, per this vault's standing rule.
+
+**Correction 1 — normalization-fix reasoning "doesn't exist anywhere."**
+Overclaimed. The Desktop side names `claude/NORMALIZATION_FIX_DIFF_2026-10-23.md`
+as the doc that explains it — a `claude/`-prefixed path, so still not
+reachable from this CLI session directly (same recurring gap as section 9).
+**But** this session independently pulled `b2b5_retrain_task_weights.csv`
+(section 10's own file, id `1npzVmmpTzMYCnpNW83Q1bz6K1anm1RWV`) and found
+real, measurable support for *something* changing between the old and new
+runs: mean learned task weights (actionness/class/time) dropped for B2
+(0.92/0.94/0.98 → 0.84/0.85/0.87) and dropped more sharply for B5
+(1.00/1.01/1.06 → 0.81/0.81/0.83), while B3 and B4 barely moved. A shift of
+this shape is consistent with an input-scale change (e.g. a normalization
+fix) affecting the state/relation pathway more than the pure-fusion
+pathway — but this is this session's own inference from the numbers, not a
+read of the actual fix. **Status: HYPOTHESIS, not VERIFIED** — the
+normalization-fix document itself still needs to be mirrored into
+`claude_sync/` before this can be confirmed.
+
+**Correction 2 — the 5fps-vs-10fps mismatch "isn't resolved."** Accepted as
+a real correction. The Desktop side's explanation (B2–B5's fusion
+concatenates branches, requiring identical sequence length T; the state/
+relation features were built at the 5fps grid, so 10fps visual features
+are architecturally incompatible with B2–B5 as currently built; only B1
+could take 10fps as-is) is a specific, falsifiable technical claim this
+session cannot independently check without reading the actual model code —
+not available here. Consistent circumstantial evidence this session *can*
+see: `b2b5_retrain_comparison.csv` (section 10) marks B1 as
+`is_retrained_this_run = False` with only an "old" column — i.e. this run
+genuinely did not touch B1 at all, which fits a story where B1 could have
+moved to 10fps but wasn't part of this particular retrain's scope either
+way. **Status: REPORTED**, plausible and consistent with what's visible,
+not independently verified against source code.
+
+**Objection — "relations don't add anything" stated as closed.** Correct,
+and this session retracts that framing. `b2b5_retrain_thesis_summary_table.csv`
+(section 10, id `1v_KrwWyUhn44AGjBM9fkuVl8tkoeRzsS`) has per-variant
+`fusion_contrib_*` columns this session had not read closely before: B4's
+relations branch is attributed 39.6% of fusion contribution (visual 44.2%,
+state 16.2%), and B5's relations branch is attributed **58.8%** (visual
+30.1%, state 11.1%) — yet neither B4 nor B5 outperforms B3 (no relations
+branch) on mAP10. A branch credited with the majority of a model's fusion
+contribution while that model does not win on accuracy is exactly the kind
+of result that needs the ablation the Desktop side describes
+(`N3_B4_Diagnostics_T4.ipynb`: branch-dropout ablation, encoder comparison,
+normalization scaling) before anyone treats either direction — "relations
+help" or "relations don't help" — as established. **Any prior wording in
+this vault's own notes that reads as a closed finding on this point should
+be read as superseded by this entry** until that diagnostic notebook
+reports.
+
+**Resolved by this session, without needing the Desktop side**: section
+10's own open follow-up ("provenance of the 'old' baseline... not traced")
+— checked directly against
+[[29_results_and_evidence/B0_B5_MAIN_PROTOCOL_RESULTS]]: B2's five "old"
+map10 values in `b2b5_retrain_comparison.csv` (0.1225, 0.1542, 0.1361,
+0.1238, 0.1384) match that file's canonical B2 row exactly, fold for fold.
+**"Old" = the original main-protocol run already in this vault, VERIFIED,
+not a mystery third run.**
+
+**Still open, passed back to the Desktop side** (would need the actual
+`claude/`-prefixed documents mirrored into `claude_sync/` to close, per the
+standing rule section 9 already asked for and which has not yet happened):
+the normalization-fix diff itself; the full "CRITICAL FINDING 2026-10-28"
+text in `memory/areas/v12_track.md`; current status of
+`N3_B4_Diagnostics_T4.ipynb` (empty as of this session's last check,
+2026-11-01 early); the pooled/out-of-fold AP methodology decision's
+full text (referenced in section 5's caveat, never itself mirrored); the
+Wilcoxon n=5-folds significance ceiling (p ≈ 0.0625 structural floor,
+referenced by the Desktop side, not found anywhere in this vault — a
+genuine gap, not yet resolved either way); and the QA reload-reverify
+discipline note.
+
 ## History
 
 Written in full by one CLI session, then briefly collapsed into a pointer
