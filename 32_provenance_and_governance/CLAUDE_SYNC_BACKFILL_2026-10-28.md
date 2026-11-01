@@ -601,6 +601,17 @@ itself imprecise — **but this session will not guess which, per the
 never-invent rule.** Flagged back to the researcher directly rather than
 assumed.
 
+**Resolved, 2026-11-01, researcher confirmed directly**: the plan changed
+after 2026-10-28. The researcher bought a new Colab Pro subscription on
+2026-10-31, making the `armanmahmud003@gmail.com` A100 account available
+again for this retrain — the 10-28 statement was accurate *as of that
+date*, not imprecise; the compute situation itself changed two days
+later. So: **one B2–B5 retrain, it ran on Colab Pro A100,
+`N3_Train_B2B5_ColabPro_Retrain.ipynb` is the real notebook, and
+`N3_Train_B2B5_LocalRetrain.ipynb` (section 10's invented name) should be
+treated as never having existed** — there was no second, separately-run
+notebook. No remaining contradiction.
+
 ## History
 
 Written in full by one CLI session, then briefly collapsed into a pointer
