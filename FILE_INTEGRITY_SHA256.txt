@@ -2,10 +2,10 @@ SHA-256 file integrity manifest
 
 Project: Thesis Research Project
 
-Public release: Release 07 — Implementation and B0–B5 Results (regenerated 2026-10-29
-during N2 5fps full re-extraction vault update; no new release cut)
+Public release: Release 07 — Implementation and B0–B5 Results (regenerated 2026-10-27
+during vault reconciliation; no new release cut)
 
-Generated: 2026-10-29
+Generated: 2026-10-27
 
 The integrity file itself is excluded from hashing. Nested Release_* snapshot folders and the volatile .obsidian/workspace*.json (git-ignored) are excluded. Hashes are of the files as committed to git (LF line endings); a Windows checkout with core.autocrlf=true holds CRLF copies of text files whose bytes differ while their committed content is identical.
 
@@ -288,8 +288,8 @@ e13da398342ed581ef98beaa7735997c09ed44c1593d13e16c4edc6d1d435179  ./32_provenanc
 09a19bc8d1972f63500d62afa80f0022325f63e5f290cf6a27565b47d869732a  ./ARCHITECTURE.md
 c20fa4f135b6f4613bfe4ebbc61ae0bd154e7cb909f928e436639ecb3560901f  ./AUDIT_FIX_LOG.md
 4cc70d43d55b5b1080bab28cb3454d6aeecda0aa13feb76a1e36ab904df74edc  ./CURRENT_STATE.md
-8eade3f792061ddb85906287b4ff8ea7ac76e68156a1cb5a90f14d0c032e8990  ./GRAPH_AUDIT.md
-6a81171cefeb1120f9ffe0270c9cee23c9321d9fe972b74e442dce6a7c78927e  ./KNOWLEDGE_GRAPH.md
+b71289d5347c93a1898f4c8bd57448b3fa1fa41b5c29c5a8898fe3ca1558f419  ./GRAPH_AUDIT.md
+f829eb619fcfebbb17974f440461967468b6ab453bbd768413c4dde58e92e54d  ./KNOWLEDGE_GRAPH.md
 fee1f31096867a7ac43844ac1fa82f40f53c9c9de1a69227eede53e48053b543  ./PUBLICATION_FEASIBILITY_CRITIQUE_2026-09-13.md
 85d9d88af59ffee4d045e853bd140f64f35ba7fa5bf20faeaa344446ddc3e865  ./README.md
 9baca99c3a07cc8c167941d35f76de21e0252410b7fbc7d6e11478a32bd6bfcd  ./RELEASE_HISTORY.md
