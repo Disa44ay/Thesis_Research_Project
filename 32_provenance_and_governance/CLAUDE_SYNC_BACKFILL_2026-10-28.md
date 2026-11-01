@@ -495,6 +495,112 @@ referenced by the Desktop side, not found anywhere in this vault — a
 genuine gap, not yet resolved either way); and the QA reload-reverify
 discipline note.
 
+## 12. Update 2026-11-01: the three mirrored docs read in full — VERIFIED detail, one self-correction, and one real unresolved contradiction
+
+[VERIFIED by this session, 2026-11-01, direct `read_file_content` of all three
+Drive files the Desktop side mirrored into `claude_sync/` this same day:
+`NORMALIZATION_FIX_DIFF_2026-10-23.md` (id `1GWcjapSmUrH6zRHf8j41P4Qzzv_mLNdSFg4EhDzKfNE`),
+`B2B5_COLAB_RETRAIN_RESULTS_2026-11-01.md` (id `19TmDZ9pHvhjcUkwnevPUJiHf48rJSrGAXFpxAAmaTo4`),
+`CLAUDE_CODE_SUMMARY_CORRECTIONS_2026-11-01.md` (id `1uuLhYJ4vVGkv_yJ9tRes4vCqivb6zCop-o1F1XK_wRA`),
+plus `FILE_REGISTRY_ADDENDUM_2026-11-01.md` (id `1YwyH4q7zvmvewscj_A6fNiyF0Dbc6gdghI2NDSnBZOg`).
+This closes the specific gap section 9/11 flagged — these are the real
+mirrored docs, read directly, not relayed.]
+
+**The mirroring itself, confirmed real**: a Drive search for each filename
+found all four files sitting in the `claude_sync/` folder (parentId
+`1uUpCttmN8bkS0ePMay5MjOCEy6JZumYA`), created 2026-11-01T02:29–02:33Z. Not
+taken on the Desktop side's word — checked directly.
+
+**Normalization fix, now VERIFIED in full detail**: before the fix,
+`BAAWindowDataset` applied **no normalization at all** to position,
+velocity, or relation-vector inputs (`norm_stats=None` was the only
+behavior that existed — not broken code, a missing feature). Real per-fold
+stats show why this mattered: relation-vector means sit around 26 while
+state means sit around 0.2–1.0 — a 25–30x scale difference. Fed raw into a
+fusion model, the larger-scale branch dominates the fusion weights
+regardless of actual predictive signal. An earlier diagnostic
+(`N3_FUSION_HYPOTHESIS_RESULTS_2026-10-18.md`, not in this vault) had
+already found and labeled this: B4's **old** effective fusion contribution
+was relations=0.719 / state=0.221 / visual=0.060, flagged at the time as
+"scale-dominance, not learned preference." The fix adds real z-score
+normalization `(x − mean) / (std + 1e-6)` from real train-only per-fold
+stats, applied after NaN-cleanup and before padding, with re-masking
+after normalization (required — otherwise padded/invalid slots pick up
+`-mean/std` instead of staying zero). This directly confirms this
+session's own section 11 hypothesis (the task-weight shift implied an
+input-scale change) was correct, and gives the actual mechanism instead of
+an inference from the numbers.
+
+**B2_fold0 incident, full root cause now VERIFIED**: the Colab runtime
+disconnected mid-run; on reconnect, B2_fold0 retrained from epoch 0 while
+every other fold correctly skip-resumed. Root cause: Colab's Drive FUSE
+mount only verifies a write reached the local FUSE cache, not that
+Google's backend actually persisted the bytes before disconnect — a real,
+isolated sync-loss on exactly one file, not a systemic resume-logic
+defect. A matching atomic-save patch was added to the new diagnostics
+notebook pre-emptively for the same reason.
+
+**Fusion-contribution numbers — convergence, not a conflict**: the
+Desktop-authored doc marks "Claude Code's" 39.6%/58.8% figures (section 11
+above) as REPORTED-not-CONFIRMED on its side, since it hasn't independently
+checked them against the xlsx. From this session's own side, those numbers
+are **VERIFIED** — they were read directly out of the real
+`b2b5_retrain_thesis_summary_table.csv` on Drive (section 10), not
+invented or relayed. Both sides reached the same numbers independently
+through different primary files (this session: the CSV; the Desktop
+side's own diagnostic: the qualitative direction, "relations' share moved
+in opposite directions for B4 vs. B5," without restating exact percentages
+per its own Never-Invent discipline) — a genuine cross-check, not a loose
+end.
+
+**The researcher's own standing position, now on record verbatim**: an
+earlier Desktop-side draft proposed a claim ("removing scale-dominance
+doesn't uniformly improve accuracy, and can hurt it") as possibly
+defense-ready. **The researcher rejected this directly: "we dont know why
+it happened so its not defensible."** This is the standing instruction —
+no claim in either direction about B4/B5's regression vs. B3 is
+defense-ready until `N3_B4_Diagnostics_T4.ipynb`'s mechanism tests land
+(branch-dropout ablation, per-branch LR/weight-decay, B4-vs-B5 under
+identical normalization, expanded leave-one-match-out validation). As of
+the mirroring pass, its fold-0 screening grid had 3 of its experiments
+done (`BASELINE_B4`, `EXP_A_relations_only`, `EXP_B_relnorm_alpha0.0`) with
+one more mid-run; the consolidated comparison (its own Section 6) and the
+expanded multi-fold validation (Section 9) had not run yet.
+
+**Wilcoxon n=5-fold ceiling, now explained, not found as a standalone
+doc**: this is a general documented fact living inside the still-unreached
+`claude/FILE_REGISTRY.md`'s "LOCKED DECISION" section (tied to the
+2026-10-26 backbone-comparison test), not a separate note — p ≈ 0.0625
+two-sided is the best any n=5-folds paired Wilcoxon test can reach even
+under a fully consistent 5-of-5 effect. Explicitly **no actual significance
+test has yet been run on this retrain's own B3-vs-B4/B5 difference** —
+this is cited as a general structural ceiling on method, not as evidence
+that nothing happened here.
+
+**A real, unresolved contradiction this session will not silently
+resolve** (per this vault's own hard-stop-on-anomaly rule): the
+Desktop-authored `B2B5_COLAB_RETRAIN_RESULTS_2026-11-01.md` states plainly
+that the 20-fold retrain this vault verified in section 9 ran on
+**"Colab Pro, A100-SXM4-40GB"** via `N3_Train_B2B5_ColabPro_Retrain.ipynb`.
+This is the **same** `b2b5_colab_retrain/results/` folder and the same 20
+fold files section 9 already verified — not a second run. But section 7
+of this very note records the researcher telling this CLI session directly
+on 2026-10-28 that the `armanmahmud003@gmail.com` Colab Pro A100 account
+was **not** going to be used for the B2–B5 retrain, and that a **third,
+separate, non-Colab GPU device** would be used instead. Those two
+statements do not agree. Compounding this: section 10's own text invented
+the name `N3_Train_B2B5_LocalRetrain.ipynb` to distinguish section 9's
+notebook from the Colab one — **that name was never actually verified
+against Drive by this session; it was an assumption built on the
+researcher's 10-28 statement, not a confirmed filename.** Correcting that
+now: there is no independent evidence of a second, locally-run notebook.
+The simplest reading consistent with everything directly verified is that
+there was one B2–B5 retrain, it ran on Colab Pro A100, and either the
+researcher's plan changed after 2026-10-28 or the 10-28 statement was
+itself imprecise — **but this session will not guess which, per the
+never-invent rule.** Flagged back to the researcher directly rather than
+assumed.
+
 ## History
 
 Written in full by one CLI session, then briefly collapsed into a pointer
