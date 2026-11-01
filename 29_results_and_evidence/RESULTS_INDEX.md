@@ -40,7 +40,8 @@ added per explicit user instruction. See the two new notes below.
 | [[29_results_and_evidence/CAUSAL_ABLATION_PROBES]] | zero/shuffle ablation, multiseed robustness, state dose-response, fusion-mechanism check | VERIFIED (mostly) |
 | [[29_results_and_evidence/ERROR_TAXONOMY_PASS_DRIVE]] | hit/miss/confusion/FP taxonomy for PASS and DRIVE at a fixed threshold | VERIFIED |
 | [[29_results_and_evidence/TRAIN_TEST_GENERALIZATION_GAP]] | train vs test mAP10 gap, B3/B4/B5 — no overfitting signal | VERIFIED |
-| [[29_results_and_evidence/BACKBONE_CHOICE_PROBE]] | 6-backbone comparison; ResNet-18 scores highest on a small probe | VERIFIED |
+| [[29_results_and_evidence/BACKBONE_CHOICE_PROBE]] | 6-backbone comparison; ResNet-18 scores highest on a small probe | numbers VERIFIED; "scores highest" downgraded to open question 2026-10-28, see its own caveat |
+| [[29_results_and_evidence/B2_B5_RETRAIN_2026-11-01]] | B2–B5 retrained with a normalization fix on unified 5fps features; ranking held, B4/B5-vs-B3 regression open | per-fold numbers VERIFIED; causal mechanism explicitly not established |
 | [[29_results_and_evidence/RQ1_ANSWER]] | does game state help? | derived from the above |
 | [[29_results_and_evidence/RQ2_ANSWER]] | do relations help beyond flat state? | derived from the above |
 | [[29_results_and_evidence/PER_CLASS_AND_FOLD_DIAGNOSTICS]] | per-class deltas, density correlations | mixed (labelled) |
