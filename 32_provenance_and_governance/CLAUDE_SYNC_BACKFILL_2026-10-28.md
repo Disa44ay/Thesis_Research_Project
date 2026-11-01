@@ -272,6 +272,110 @@ section 4 above and `memory/areas/v12_track.md`'s historical note (via
 own section 2]]) for that prior state. `FILE_INTEGRITY_SHA256.txt`
 regenerated and this file / `_meta/progress.json` updated same day.
 
+## 9. Update 2026-11-01: B2–B5 local retrain — all 20/20 folds VERIFIED, and the `claude/live/` vs `claude_sync/` gap has recurred
+
+[VERIFIED by this session, 2026-11-01, direct Drive download+decode of all 20
+result JSONs in `b2b5_colab_retrain/results/` (folder id
+`1x6Wz50OiyS4T6AQu0lppvyl8msH2gYsv`)]
+
+A pasted Desktop-chat transcript (2026-11-01) reported that the local B2–B5
+retrain on the researcher's separate GPU device (see section 7, item 1 —
+compute budget was narrowed there, not resolved, pending this confirmation)
+had finished all 20 fold-runs, with a `B2_fold0` Drive-sync-loss-and-redo
+incident along the way, and that work had moved on to
+`N3_B4_Diagnostics_T4.ipynb` (a screening grid, plus an atomic-save patch).
+This session does not treat a Desktop-chat paste as sufficient on its own —
+every number below was independently pulled and decoded from the primary
+JSON files on Drive, not taken from the paste.
+
+**Fold-existence check**: `B2_fold0`–`B2_fold4`, `B3_fold0`–`B3_fold4`,
+`B4_fold0`–`B4_fold4`, `B5_fold0`–`B5_fold4` — all 20 files exist. Confirms
+"20/20 complete" directly (this vault's own most recent snapshot, carried
+over from before this retrain finished, had said far fewer).
+
+**B2_fold0 sync-loss incident**: `B2_fold0_result.json` was created
+2026-10-31T23:36:13Z, *after* `B2_fold1`–`B2_fold4` (created between
+16:46:29Z and 17:58:13Z the same day) — an out-of-order creation pattern
+consistent with the reported incident (fold 0 lost and re-run). Its
+metrics are in-range for a B2 fold (not an outlier), so nothing in the
+numbers themselves suggests the redo produced a degraded result.
+
+**All 20 `metrics.map_10class` values, read directly from each file**:
+
+| Fold | B2 | B3 | B4 | B5 |
+|---|---|---|---|---|
+| 0 | 0.1260294606 | 0.1324462322 | 0.1130544227 | 0.1203658271 |
+| 1 | 0.1353427089 | 0.1298712999 | 0.1144889847 | 0.1159063837 |
+| 2 | 0.1503488882 | 0.1335986455 | 0.1241912236 | 0.1262140624 |
+| 3 | 0.1349939457 | 0.1277217663 | 0.1139257863 | 0.1317500114 |
+| 4 | 0.1794527517 | 0.1363468922 | 0.1365274686 | 0.1396178281 |
+| **mean** | **0.1452** | **0.1320** | **0.1204** | **0.1268** |
+
+Source file ids (Drive, `b2b5_colab_retrain/results/`): B2 fold0–4 =
+`1EmJk6osVuk034vcVAPbDbbYYi2Bdkkmw`, `1EPAfbtQMfhZY2DQKNhf0Q8ne-074ssvC`,
+`1kO6ervnnygYfo8jSX4sDwXfW2v6B9y7P`, `1_f6kreynThYaPKrsT0YTqaUAkbclhKuE`,
+`1ETy3NXE36tcacRbIH2d7iindHEGwuPAN`; B3 fold0–4 =
+`1X-Nelmz3rR0q60vxbYs1UDqwG5wEbSk9`, `1EUaFyIBE0Lvyxm_0VfLoFdtMzWHalmQG`,
+`1tSReNify-Qauku5YvTfy2wnZjemWY7Ya`, `13KJm9ImerHGYwfyejpY0jnP4GpmCwhLH`,
+`1wDk9ZQAdPupW7bn7BrhPaSwkr-WDtTcw`; B4 fold0–4 =
+`1LnPlPXBJ8ncY6vveK13NiMPhjfSd3ANc`, `14SPKzPqAw40-i5dlwnHizD07IKRMe_Ha`,
+`1Sh3MsYy04xPDWIWQIa4nDs8DR0GBOg58`, `1n9TEVZiJVFTMmhvmQ46VZG1PFA22l_dY`,
+`19vnuEeiaR4O3anLo43u8VOxdsXEyRsl7`; B5 fold0–4 =
+`1rRPxrDLo2-RUWew28D9CyR7lhw8h_neq`, `1TzqLF_J-fTXJwU_yre4wHPG4nHRAOeWF`,
+`1xqVWv2e1GT5q4Rf9SVR9VQddVlGP1KQs`, `1J1lMZCZ-PjDhN8By2pZw_lOWbCXgF_fG`,
+`158tUd3DhXc7nOBAQBJzZ9ZBNOfMCMvh3`. All read `unified_5fps_visual_dir =
+.../artifacts/n2_visual_5fps_full` — i.e. this retrain genuinely consumes
+the 5fps feature set this vault tracked to completion on 2026-10-29 (section
+8 above), not stale features.
+
+**Comparison against [[29_results_and_evidence/B0_B5_MAIN_PROTOCOL_RESULTS]]'s
+canonical numbers** (same metric, independently-run training, not the same
+run — this is a second, separate run of the full matrix, not a correction
+to the first):
+
+| Variant | Canonical mean mAP10 | This retrain's mean mAP10 | Δ |
+|---|---|---|---|
+| B2 | 0.1350 ± 0.0129 | 0.1452 | +0.0102 |
+| B3 | 0.1334 ± 0.0059 | 0.1320 | −0.0014 |
+| B4 | 0.1258 ± 0.0107 | 0.1204 | −0.0054 |
+| B5 | 0.1285 ± 0.0060 | 0.1268 | −0.0017 |
+
+Ranking by mean is **identical in both runs: B2 > B3 > B5 > B4** (the
+canonical file's own §"Ranking by mean" line, section 73-75 of that note).
+Every per-variant delta is well inside the canonical run's own per-fold
+spread (compare each Δ above to that variant's ± in the left column). This
+is a second independent run of the full B2–B5 matrix landing within
+noise of the first, on the variant ranking that matters for RQ1/RQ2 — a
+genuine, additional piece of evidence for robustness, not yet written into
+`B0_B5_MAIN_PROTOCOL_RESULTS.md` itself (that file's own scope is the
+original run; this note is the right place for a second run's results until
+the researcher decides whether/how to merge them).
+
+`N3_B4_Diagnostics_T4.ipynb` diagnostics (the reported next step, a
+screening grid plus an atomic-save patch): checked
+`b4_diagnostics_t4/results/` (folder id `1wusImMAPQe73VPVgRQbBDVzdnPQ6thKE`)
+and `crashes/` (folder id `1qs1QbkyvpO9DVyNN4Mcc0c4PA35dJuvW`) — both empty,
+consistent with "just started" (folder created 2026-11-01T01:03:25Z). Not
+independently verified beyond that; no results exist yet to verify.
+
+**The recurring gap**: the same pasted transcript showed the Desktop side
+creating `claude/B2B5_COLAB_RETRAIN_RESULTS_2026-11-01.md`,
+`claude/live/CLAIM_2026-11-01_0125Z_b2b5-retrain-b4-diagnostics.md`, and
+`claude/MULTI_CHAT_PROTOCOL_ADDENDUM_2026-11-01_CHECK_BEFORE_NEW.md`, plus
+updating `claude/FILE_REGISTRY.md` with a new "Live claims" table — all
+inside the claude.ai Project's own internal store. Confirmed again this
+session (repeat Drive search, zero hits for any `claude/`-prefixed path):
+**this is exactly the gap `claude_sync/` on Drive was built to close on
+2026-10-28, and it has recurred** — the Desktop side's new coordination
+files are not in `claude_sync/`, so this CLI session still cannot read them
+on its own. Recommended fix, to pass back to the researcher/Desktop side:
+either mirror `claude/B2B5_COLAB_RETRAIN_RESULTS_2026-11-01.md` and the two
+new protocol/claim files into `claude_sync/` (or have the researcher paste
+them), and add a `claude_sync/ledger/CHAT_2026-11-01.md` entry plus a
+`claude_sync/FILE_REGISTRY.md` update — the same standing rule section 7
+item 5 already established, which the Desktop side has evidently not yet
+applied to its own newest files.
+
 ## History
 
 Written in full by one CLI session, then briefly collapsed into a pointer
