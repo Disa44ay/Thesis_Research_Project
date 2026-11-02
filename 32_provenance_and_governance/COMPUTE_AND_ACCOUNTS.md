@@ -34,3 +34,16 @@ checkpointed to Drive first so GPU sessions only load and run GPU cells.
 
 Deployment constraint unchanged: no recurring paid infrastructure
 ([[01_goals_constraints/constraints/Zero Cost Deployment]]).
+
+## Update 2026-11-02 — researcher-stated total runtime
+
+Researcher-stated, not independently logged or re-derived (REPORTED):
+training used 2 Colab Pro subscriptions, 200 compute-units combined, for an
+approximate total of 40 hours of A100 GPU time; CPU-side work (N1/N2
+preprocessing, diagnostics) totals over 250 hours. Across the main B0–B5
+run (30 fold-runs), the B2–B5 retrain (20 fold-runs), and the ongoing
+diagnostic grid (13+ runs so far), roughly 63 training/evaluation runs
+have been executed in total. Supersedes this session's own derived
+~35–45 hour GPU-time estimate in
+[[THESIS_INSTRUCTOR_SUMMARY_2026-11-01]], which was a lower bound computed
+from a single timed fold, not a measured total.
