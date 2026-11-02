@@ -74,6 +74,11 @@ the workbook's text sheets, and `handout.pdf` lag behind this note.
   so its not defensible"). A diagnostic notebook
   (`N3_B4_Diagnostics_T4.ipynb`) is running to test this.
   [[14_decisions/2026-11-01 - No Defensible Claim On B4-B5 Relations Regression Yet]]
+- **Clarified 2026-11-02**: that diagnostic notebook's experiments test
+  B4's scale-dominance mechanism specifically; they do not address B5's
+  separate, named redundancy-with-state problem, which remains entirely
+  unaddressed. See [[29_results_and_evidence/B2_B5_RETRAIN_2026-11-01]]'s
+  2026-11-02 clarification.
 - **Do not cite RQ2's "no overall gain from relations" finding below as
   now contradicted or confirmed by this retrain** — both the original
   finding and this retrain's correlation stand side by side until the
