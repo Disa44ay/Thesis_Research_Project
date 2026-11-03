@@ -612,6 +612,62 @@ later. So: **one B2–B5 retrain, it ran on Colab Pro A100,
 treated as never having existed** — there was no second, separately-run
 notebook. No remaining contradiction.
 
+## 13. Update 2026-11-03 (scheduled check): `b4_diagnostics_t4` multi-fold validation (n=9) now complete; closable-gap finding does not clearly replicate on spot-check; one contradiction re-opened
+
+[Found by the daily `check-n2-5fps-extraction` scheduled task, diffing
+Drive's `b4_diagnostics_t4/results/` listing against this note's own
+section 9, which checked the same folder (id
+`1wusImMAPQe73VPVgRQbBDVzdnPQ6thKE`) on 2026-11-01 and found it empty.]
+
+The folder now holds 36 `VALIDATE_*` fold-result JSONs: all 9/9 folds
+(leave-one-match-out, fold0–fold8 — split definitions in the sibling
+`expanded_folds_leave_one_match_out.json`) complete for each of
+`VALIDATE_EXP_C_reldrop_p0.4` (the single-fold screening's winning config,
+per `experiment_summary_fold0.csv`: test_map10 0.1497 at fold0, ahead of
+every other screened config) and the three matched architecture-ablation
+controls, `VALIDATE_EXP4_B3_norelations_matched`,
+`VALIDATE_EXP4_B4_flat_matched`, `VALIDATE_EXP4_B5_graph_matched`. Last
+file written 2026-11-02T16:49:48Z
+(`VALIDATE_EXP4_B5_graph_matched_fold8_result.json`); the two summary
+figures in `figures/` (`screening_grid_fold0_summary.png`,
+`expanded_validation_vs_baseline.png`) were last written ~21 minutes
+earlier (16:28–16:30Z), so they may predate that final fold and not
+include it.
+
+This is the n=9 multi-fold validation
+[[INSTRUCTOR_CRITIQUE_2026-11-01]]'s Phase 3 verdict named as the
+project's one closable gap — it has now run to completion end-to-end on
+Drive.
+
+**Spot-check, not a full aggregate** (3 of 9 folds per condition — fold0,
+fold4, fold8 — downloaded and decoded directly by this session):
+
+| fold | EXP_C reldrop p0.4 | B3_norelations | B4_flat | B5_graph |
+|---|---|---|---|---|
+| 0 | 0.1401 | 0.1188 | 0.1131 | 0.1238 |
+| 4 | 0.1147 | 0.1284 | 0.0962 | 0.1407 |
+| 8 | 0.1523 | 0.1299 | 0.1164 | 0.1629 |
+
+(`metrics.map_10class` from each `*_result.json`.) On this sample,
+EXP_C reldrop_p0.4 is **not** the best performer at n=9 —
+`B5_graph_matched` scores higher on 2 of the 3 sampled folds, the
+opposite of the fold0-screening result it was meant to confirm. The full
+9-fold mean per condition was not computed by this automated check (only
+3 of 9 folds per condition were pulled) — flagged for whoever next picks
+this up to compute properly before treating the fold0-screening finding
+as validated; on this sample it looks like it may not survive multi-fold
+scrutiny.
+
+**Unresolved contradiction re-opened**: section 12 above concluded,
+"researcher confirmed directly," that `N3_Train_B2B5_LocalRetrain.ipynb`
+should be "treated as never having existed." This session found a file
+by that exact name directly in `artifacts/` on Drive (id
+`1URm9Ty9IKXg3tjIvfPenrSxz-v-u7jVO`, created 2026-10-30T15:54:18Z,
+modified 15:56:22Z, 66KB) — i.e. it does exist, and predates the Nov-1
+retrain. Not resolved here; flagged plainly rather than silently
+overwriting the prior conclusion, per this task's own anomaly-reporting
+instructions.
+
 ## History
 
 Written in full by one CLI session, then briefly collapsed into a pointer
