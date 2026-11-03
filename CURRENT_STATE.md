@@ -79,6 +79,13 @@ the workbook's text sheets, and `handout.pdf` lag behind this note.
   separate, named redundancy-with-state problem, which remains entirely
   unaddressed. See [[29_results_and_evidence/B2_B5_RETRAIN_2026-11-01]]'s
   2026-11-02 clarification.
+- **Update 2026-11-03**: a separate, larger (n=9 leave-one-match-out),
+  matched-normalization experiment on that same diagnostics notebook found
+  B3-vs-B4 and B4-vs-B5 both statistically significant (B5 0.1410 >
+  B3 0.1347 > B4 0.1229, p<0.02 both pairs) — independently re-verified by
+  this session from all 27 raw result files. B4's regression is now a
+  defensible, significant finding; B5-vs-B3 is still not significant.
+  [[29_results_and_evidence/RQ2_ANSWER]]
 - **Do not cite RQ2's "no overall gain from relations" finding below as
   now contradicted or confirmed by this retrain** — both the original
   finding and this retrain's correlation stand side by side until the
