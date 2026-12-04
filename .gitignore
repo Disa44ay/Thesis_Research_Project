@@ -27,3 +27,8 @@ exports/
 
 # Nested archival repo copy (has its own .git); keep out of this repo
 Release_01_Foundation_and_Scope_Formation/Thesis_Research_Project/
+
+# Local agent tooling and generated packages, kept out of the research record
+.claude/
+*.zip
+Untitled.*
