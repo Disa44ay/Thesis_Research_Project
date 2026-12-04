@@ -35,7 +35,7 @@ matched comparison found both pairs statistically significant. Read the
 |---|---|---|---|
 | B4 flat relations vs B3 | 0.1258 vs 0.1334 (−0.0076) | B4 ahead 1/5 | 0.1875 / 1.0 |
 | B5 relation-aware vs B3 | 0.1285 vs 0.1334 (−0.0049) | B5 ahead 2/5 | 0.3125 / 1.0 |
-| B5 vs B4 (the information-matched pair) | +0.0027 | B5 ahead 2/5 | 1.0 / 1.0 |
+| B5 vs B4 (NOT information-matched — corrected 2026-11-08: B4 has pair features incl. same-team, B5 only raw pos/vel) | +0.0027 | B5 ahead 2/5 | 1.0 / 1.0 |
 
 Official scorer: fold-mean puts B3 (0.1435) above B4 (0.1389) and B5 (0.1411);
 pooled puts B4 (0.1331) above B3 (0.1317). The B3/B4 order depends on the
