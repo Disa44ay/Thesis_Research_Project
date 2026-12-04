@@ -1,7 +1,7 @@
 # Local / editor state
 .DS_Store
 Thumbs.db
-.obsidian/workspace*.json
+**/.obsidian/workspace*.json
 .ipynb_checkpoints/
 __pycache__/
 *.py[cod]
