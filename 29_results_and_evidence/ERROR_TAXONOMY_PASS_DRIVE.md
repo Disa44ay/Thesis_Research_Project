@@ -82,3 +82,7 @@ errors above — not independently proven to be the cause.
 This is a secondary diagnostic at one fixed operating point, not re-verified
 against a tracker-reported aggregate (none was found), and does not supersede
 or contradict any mAP10-based result elsewhere in this vault.
+
+## Decisions that cite this note
+
+- [[14_decisions/2026-11-09 - Results Chapter Structure And Claim Wording]]

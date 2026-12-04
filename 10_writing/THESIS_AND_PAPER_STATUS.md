@@ -43,4 +43,4 @@ The scientific framing has officially pivoted from an apologetic "horse-race ben
 * [`latex/main_edu.tex`](latex/main_edu.tex): Master thesis monograph formatted for East Delta University (US Letter, 1.5" left margin, double-spaced TNR, EDU crests, Board of Examiners signature blocks, AI disclosure, and IEEE bibliography).
 * [`thesis_reader.html`](thesis_reader.html): Standalone browser-based monograph reader with chapter navigation, math, embedded figures, and tables (no LaTeX compiler needed to read).
 * [`ADVISOR_SUBMISSION_MEMO.md`](ADVISOR_SUBMISSION_MEMO.md): Official supervisor submission memo and executive summary.
-* [`EDU_Thesis_Overleaf_Package.zip`](EDU_Thesis_Overleaf_Package.zip): Ready-to-upload ZIP for Overleaf containing the entire thesis manuscript and assets.
+* `EDU_Thesis_Overleaf_Package.zip` (not in this repository): Ready-to-upload ZIP for Overleaf containing the entire thesis manuscript and assets.

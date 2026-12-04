@@ -90,3 +90,7 @@ yet pulled into this vault), **downgrade this note's "ResNet-18 scores
 highest" claim from supportive evidence to an open question** — it may
 still be true, but the method that produced it has since been judged
 unreliable by the same project for a structurally identical comparison.
+
+## Decisions that cite this note
+
+- [[14_decisions/2026-11-09 - Future Work Section And 10fps Feature Facts]]

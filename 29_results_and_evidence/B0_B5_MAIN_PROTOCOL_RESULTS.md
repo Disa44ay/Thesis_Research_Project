@@ -80,3 +80,9 @@ These match the `folds_B_better` column of
 The Excel workbook transcribed the same means; its per-fold sheet covers
 B1–B4 only. B0 and B5 per-fold values appear in the vault for the first time
 here, read from the JSON.
+
+## Decisions that cite this note
+
+- [[14_decisions/2026-11-08 - Research Questions Reframed To Three Diagnostic RQs]]
+- [[14_decisions/2026-11-09 - Abstract Appendix And Acknowledgments]]
+- [[14_decisions/2026-11-09 - Results Chapter Structure And Claim Wording]]

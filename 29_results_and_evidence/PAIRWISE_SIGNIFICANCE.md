@@ -63,3 +63,7 @@ citing significance; this note's per-fold mAP10 values remain valid data.
 The Excel workbook carries only three of these rows (B3–B4, B3–B5, B4–B5). On
 2026-10-06 a chat with Drive access confirmed the full 10-row file exists; this
 release reads it directly and records all ten.
+
+## Decisions that cite this note
+
+- [[14_decisions/2026-09-30 - Five Fold Grouped Cross Validation]]

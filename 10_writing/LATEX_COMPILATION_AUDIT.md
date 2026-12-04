@@ -60,7 +60,7 @@
 
 ## 5. Overleaf Deployment Instructions
 
-1. Download or locate [`EDU_Thesis_Overleaf_Package.zip`](EDU_Thesis_Overleaf_Package.zip).
+1. Download or locate `EDU_Thesis_Overleaf_Package.zip` (not in this repository).
 2. Log into **[Overleaf](https://www.overleaf.com)**.
 3. Click **New Project** &rarr; **Upload Project**.
 4. Drag and drop `EDU_Thesis_Overleaf_Package.zip`.

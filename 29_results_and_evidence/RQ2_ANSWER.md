@@ -71,7 +71,7 @@ model (B4 has the most parameters, 1,587,535, and the weakest mean).
 Causal ablation probes discovered during a Drive inventory pass
 ([[29_results_and_evidence/CAUSAL_ABLATION_PROBES]]) give a mechanistic
 explanation for why B4 barely reacts to perturbing *either* modality
-(−0.3% zeroing visual, −4.7% zeroing state, vs. B3's −15.6%/−7.5%): a
+(−0.4% zeroing visual, −4.7% zeroing state, vs. B3's −15.6%/−7.5%): a
 fusion-mechanism capacity check shows B4's gap between gated and MLP fusion
 (0.0009) is far smaller than B3's (0.0057), consistent with B4's relation
 branch dominating its fused representation regardless of fusion architecture

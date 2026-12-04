@@ -169,3 +169,7 @@ None of this overturns the vault's existing "supports, does not establish"
 verdict; it is flagged as a concrete open item — specifically, reconciling
 why the YOLO-IoU match rate is only ~41% when the overlay and pixel checks
 look clean — for the next reconciliation pass.
+
+## Decisions that cite this note
+
+- [[14_decisions/2026-11-08 - Final Title And Research Questions]]
