@@ -60,3 +60,9 @@ general quarantine-mechanism design).
 Release 06 reserved "N1–N5" for a separate release; this is that release. N5
 was never scoped on its own; its intended parts ran as N4 and standalone
 notebooks. See [[VERSION_BRIEF]] and [[START_HERE]].
+
+## Releases after Release 07 (added 2026-12-04)
+
+| Public release | Version | Historical basis | Milestone |
+|---|---|---|---|
+| Release 07 corrections | v0.7.1 | 2026-10-14 package plus the 2026-10-27/28 vault reconciliation | Release 07 Corrections |

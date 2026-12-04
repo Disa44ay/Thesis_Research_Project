@@ -150,3 +150,7 @@ repositories are checked out as siblings" does not hold in Obsidian, which does
 not follow links outside a vault. Those links are now plain text.
 
 Validation status: PASS with the 9 known exceptions.
+
+# Graph Audit — v0.7.1 packaging note (2026-12-04)
+
+Tracked files at packaging: 426. Original commits attached since the previous release: 0. Wikilinks were not re-audited during packaging.

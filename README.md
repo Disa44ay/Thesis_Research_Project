@@ -1,5 +1,22 @@
 # Thesis Research Project — Release 07
 
+Latest version in this snapshot: `v0.7.1`, Release 07 Corrections.
+
+The notes below are cumulative since Release 07. The text after them is the Release 07 overview, kept as written; its results are the Release 07 results.
+
+## Release 07 corrections - Release 07 Corrections (`v0.7.1`)
+
+Period: 2026-10-14 package plus the 2026-10-27/28 vault reconciliation. Notes written 2026-12-04.
+
+- Brings `main` up to Release 07. Before this, `main` stopped at Release 06.
+- `v0.7.0` is not moved. It points to the 2026-10-28 state, after reconciliation, while the Release 07 brief describes the 2026-10-14 state. Read `v0.7.0` as Release 07 plus that reconciliation.
+- Stops tracking `.claude/` agent tooling and the empty `Untitled.base` and `Untitled.canvas` files.
+- Adds the `release-07` alias tag.
+
+---
+
+# Release 07 overview
+
 ## 1. Project Overview
 
 Evaluating Game-State Fusion for Short-Horizon Ball Action Anticipation in

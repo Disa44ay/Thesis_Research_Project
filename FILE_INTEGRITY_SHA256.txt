@@ -2,47 +2,13 @@ SHA-256 file integrity manifest
 
 Project: Thesis Research Project
 
-Public release: Release 07 — Implementation and B0–B5 Results (regenerated 2026-10-27
-during vault reconciliation; no new release cut)
+Public release: v0.7.1 — Release 07 Corrections
 
-Generated: 2026-10-27
+Generated: 2026-12-04
 
 The integrity file itself is excluded from hashing. Nested Release_* snapshot folders and the volatile .obsidian/workspace*.json (git-ignored) are excluded. Hashes are of the files as committed to git (LF line endings); a Windows checkout with core.autocrlf=true holds CRLF copies of text files whose bytes differ while their committed content is identical.
 
-6b8e1e8bd274995f3949691731f4334820c061d3054eaea3be2ce163386d1f24  ./.claude/agents/architect.md
-5018d3a0bf740d2263fd4b7a92412d53a62d4be151a71221d6549cacba62d72c  ./.claude/agents/doc-updater.md
-11560171e4535419e7917158d0de3bc7bbbf0408f83f61f0f3558b356802419e  ./.claude/agents/docs-lookup.md
-63aba865206bac9cb5887542fb01b97656e7701faff98e091aa77057ba9860bc  ./.claude/agents/planner.md
-325d176fb134451e8e7ef4c126b355648a5ba09ac890b462dcd7fb564cad4f6b  ./.claude/agents/vault-decider.md
-322ed18c5d4554f6b8fac9b393f31089676fba85478d68ae5a1db5ecea8262b6  ./.claude/agents/vault-drive.md
-02f102238ae5ce12998583a7ad42db4a452ca62b36a35bc565a605bcdd107a18  ./.claude/agents/vault-fetcher.md
-d551b09c84b2388c2bdcc3445354212eb6a5d0623c261f415b8587ef695e06d4  ./.claude/agents/vault-qa.md
-32549e34933feca61450c5e0c052b94cd9397cc75580ecfeaae45ee52e0a3554  ./.claude/hooks/linkedin_guard.py
-34ef0b8278c86088401072b786fd23105285c5051119bda9ccc393180bd18e37  ./.claude/hooks/quarantine_guard.py
-7932301508828013911e01b54dfc57e8c65e81dbdbee2bd709c0e42d8d4dbb0f  ./.claude/memory/project-vault.md
-982677549bae1245914816fde2fc922358c0374eadb003f59ff66dee603ed930  ./.claude/rules/INDEX.md
-b80c3e686d998593a2ee861d767c5d860d105503d147e7b75cf820253ce80ca9  ./.claude/rules/PROPOSED_CURRENT_STATE_ADDITIONS.md
-e7dbc1b70c375d141998b2715cfa6fba31b6b70392b0cfd8682ce287cab7b181  ./.claude/rules/PROPOSED_IMPROVEMENTS.md
-f40c3acae59af0e9e017a8781490a3337f4e3c59b376fd85318dd6386c9ab08d  ./.claude/settings.json
-c2db797295500b9c2b31d9dd2451ef28727346c739b5d1d3366f0f9ea2e823dc  ./.claude/skills/autonomous-loops/SKILL.md
-ddad12451a0d582c6ef1b197b7be193bef613cbc74eba4117fcb74fc7a4ecd00  ./.claude/skills/continuous-learning-v2/SKILL.md
-a6d119252c8ff2eda7aa7b345c2254fd6bdaf14056f6b5bf54835a2738ff310d  ./.claude/skills/continuous-learning-v2/agents/observer-loop.sh
-320d50ff2965efeabd6f07c2be134e11da160293e958c1bc27c309d613839ad2  ./.claude/skills/continuous-learning-v2/agents/observer.md
-ee6e4c0990f8d538cae1c85aa194e01e9ca2336e5d993ef68eb608b96cb0d82c  ./.claude/skills/continuous-learning-v2/agents/session-guardian.sh
-1f9a22da11e23d3551b8f8d0951a656150a532b326818627d9914ffd484a86e6  ./.claude/skills/continuous-learning-v2/agents/start-observer.sh
-6f17e7a99aafe252ecd0b9212fb5f606be50b8ce1685f5a6435e46e87ffeb970  ./.claude/skills/continuous-learning-v2/config.json
-90575005307d1df31166a2da239cf8c362608524f6aeaa849df3d0b4e3e35f79  ./.claude/skills/continuous-learning-v2/hooks/observe.sh
-43215ad15ce0c6585c13b1c45cbba6bf8df0dc459b663ddca77c0b86c459c283  ./.claude/skills/continuous-learning-v2/scripts/detect-project.sh
-a2e90e34ee589827592248dbc801bee90f1d5db6d2330e2d5004e4694b8e06f9  ./.claude/skills/continuous-learning-v2/scripts/instinct-cli.py
-99dfa99ae0f7c6e2e15ed5b5bf3c46e91a5f089f4060ba93d5da5e85e04fd308  ./.claude/skills/continuous-learning-v2/scripts/lib/homunculus-dir.sh
-34f121c143a676d330f06209618aae8cb08f8155298cb5fa70c893314bf9b303  ./.claude/skills/continuous-learning-v2/scripts/migrate-homunculus.sh
-acf556e8a8023347b35988bb490927a4e9f65f2579b03f26cad610687656605b  ./.claude/skills/continuous-learning-v2/scripts/test_parse_instinct.py
-6a8fae5d958ff9b6bdf97c7d9217fdf0b2ec9196f61d125bac0a71468f7d44d0  ./.claude/skills/eval-harness/SKILL.md
-b453b16d3e36174b8487c05ab807d0321a66c2d058812b2ae129d82824183725  ./.claude/skills/iterative-retrieval/SKILL.md
-d66d744228b9cf860acf35f8a90cbbe8195e61367860da9d3632f9fc65706733  ./.claude/skills/search-first/SKILL.md
-c42e96155783a44a50f13ab63e9d7f33c9d03b7a1f30777ef434401469c1630a  ./.claude/skills/unified-memory/SKILL.md
-f0d56107f79e607d4de6c5543b8edfb1b58ab9ae4019b39831689cd91116543e  ./.claude/skills/verification-loop/SKILL.md
-712f43f1a67764504d0921d1d54e5f40fcef4c31e8e10f8daca09d32bf7c6085  ./.gitignore
+641355d7de514f8c61aad69a58983aa09df9f5fe5763d22b6d869231ba98578e  ./.gitignore
 87d4f2cbc18705840faab4a6d27a9c4a63dd5a886e11f099eddfbacfefc8e8f5  ./.obsidian/app.json
 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a  ./.obsidian/appearance.json
 763cf20a921fd9955735b278006820b90b207b2fc04d9e79ca648279c7c14276  ./.obsidian/core-plugins.json
@@ -181,7 +147,7 @@ a978fff728c77a77e69204083bb05b01faa0301512bd6c26b3669bd028c3bd44  ./17_migration
 308151f5c1d7bb5bc82300b395a3706de882022560122843a0b3b0af107388cf  ./17_migration/V01_CONTEXT_RECONSTRUCTION_NOTE.md
 9437a7877bb54c3f51ad0bcbac6c935e97cd2205a1ba0cc3fce36e4c9cb1be42  ./18_version_history/PUBLIC_RELEASE_RECONSTRUCTION_NOTE.md
 f7090cb653afebbfe4c74cbac7838b354593df4d6c77414c2a7f5be2741a4d49  ./18_version_history/README_BEFORE_RELEASE_RECONSTRUCTION.md
-83f922b372bd433be5e8bc10a6492f3fc04ec76f7491ffc69b4ee87e7a00e68c  ./18_version_history/VERSION_HISTORY.md
+8c80674c48f8b2683c5780a7896326ead9a6cec30b39f855e70e6b4752af4aab  ./18_version_history/VERSION_HISTORY.md
 23e3feeb160f706478dbe707d5731b56b067229c09634ef8c5df441b618c9fef  ./19_verification/FULL_EVIDENCE_REVERIFICATION_2026-08-14.md
 b513c18026b30e689f44348b6ad9f5369846479bbbaeb0aa98f263b09c0fa474  ./19_verification/PHASE_1_RELATED_WORK_LOCK.md
 9aed19c8913e8a901d50d8b88b63491b608bc28d245a99ebb2cf053139e27cbc  ./19_verification/PHASE_3_NOVELTY_LOCK.md
@@ -288,16 +254,14 @@ e13da398342ed581ef98beaa7735997c09ed44c1593d13e16c4edc6d1d435179  ./32_provenanc
 09a19bc8d1972f63500d62afa80f0022325f63e5f290cf6a27565b47d869732a  ./ARCHITECTURE.md
 c20fa4f135b6f4613bfe4ebbc61ae0bd154e7cb909f928e436639ecb3560901f  ./AUDIT_FIX_LOG.md
 4cc70d43d55b5b1080bab28cb3454d6aeecda0aa13feb76a1e36ab904df74edc  ./CURRENT_STATE.md
-8eade3f792061ddb85906287b4ff8ea7ac76e68156a1cb5a90f14d0c032e8990  ./GRAPH_AUDIT.md
+8f83ccd03af3c13e9350abfc642cf10c5a673cc6ada0162a20ec50557979c374  ./GRAPH_AUDIT.md
 6a81171cefeb1120f9ffe0270c9cee23c9321d9fe972b74e442dce6a7c78927e  ./KNOWLEDGE_GRAPH.md
 fee1f31096867a7ac43844ac1fa82f40f53c9c9de1a69227eede53e48053b543  ./PUBLICATION_FEASIBILITY_CRITIQUE_2026-09-13.md
-85d9d88af59ffee4d045e853bd140f64f35ba7fa5bf20faeaa344446ddc3e865  ./README.md
-9baca99c3a07cc8c167941d35f76de21e0252410b7fbc7d6e11478a32bd6bfcd  ./RELEASE_HISTORY.md
+66951339190a6b91add1f2b6e1d1302ea2563a33c5937ab34ddca5325a4d8458  ./README.md
+cfe59d9b1c446d2f3ea1dfd85028b686bb1868afbaa421d85cd626cee7bcd9d8  ./RELEASE_HISTORY.md
 3912e8496f92b193d8dbd45459a6145602410b4fc7e9b1c82f470316fc356875  ./START_HERE.md
-fc1d1bab190c39498bf9c35376a8477a9f980eb8baa43e78217176e0d41f012a  ./Untitled.base
-44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a  ./Untitled.canvas
 3199bec686115759478eb0f153e346889cb5dec35cf4297bae2c876c7067eddc  ./VAULT_BUILD_PROMPT.md
-fe0b1e5dbb8bdea8d41b6e3ebc9f1cc376aacf0d8ead6d9d92ed5bafab10595e  ./VERSION_BRIEF.md
+f5ab3982908b381cca6656baec2f6d8d72ce931a02cd6f81b1535785d51dbee6  ./VERSION_BRIEF.md
 f19ba38ef51573f93d8b9cd395ab1b116af3cba592acf47822214414ffb7b154  ./_meta/audit_report.md
 c5f704a8b879c71f4aef72ed8c8afc25d106c292c4b534a541480dd8ca0ab9a9  ./_meta/conflicts.md
 db4898fb606c62c56f7bece7e2619779b936680a1b9672fb004cff1b6ac90ec8  ./_meta/progress.json

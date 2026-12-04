@@ -101,3 +101,9 @@ Continues v1 → v2 → v3 → v4 → v5 → v6 → v7, in step with the Reusabl
 Research OS Release 07. Release 06's reserved "N1–N5 release" is this one; N5
 was never separately scoped, and its parts (aggregation, data-efficiency,
 alignment check) ran as N4 and standalone notebooks.
+
+# Version History — Additions through v0.7.1 (written 2026-12-04)
+
+| Public release | Version | Historical basis | Milestone |
+|---|---|---|---|
+| Release 07 corrections | v0.7.1 | 2026-10-14 package plus the 2026-10-27/28 vault reconciliation | Release 07 Corrections |
