@@ -26,14 +26,12 @@ In previous releases (October 2026), the work was framed as an engineering horse
 On **2026-11-06**, the work was formally reframed around a diagnostic and causal contribution:
 *"State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football."*
 
-Under this reframing, the project possesses two major empirical discoveries and one algorithmic fix:
+Under this reframing, the project reports two findings and one follow-up experiment:
 
-1. **Modality Dominance Asymmetry (Causal Shuffling Discovery):**
-   - Video temporal shuffling induces near-zero degradation ($-0.8\%$), whereas player coordinate shuffling induces immediate collapse ($-14.3\%$).
-   - Video serves as a static spatial anchor; coordinate kinematics drive $>95\%$ of predictive momentum.
-2. **The Relational Scale-Dominance Trap (Statistically Confirmed):**
-   - Under $n=9$ leave-one-out testing, dense pairwise relations ($B_4$) regress significantly below non-relational state ($B_3$): paired $t$-test $p = 0.0191$, Wilcoxon $p = 0.0195$.
-   - Diagnosed root cause: 462 pairwise dyads ($1,848$ dimensions) swamp the 88 coordinate dimensions.
+1. **Modality use:**
+   - Removing the video costs 15.6% mAP10, but replacing it with a nearby window's video costs only 0.8%; replacing the game state costs 14.3%. Video works as general scene context; the moment-specific information comes from the game state.
+2. **Relation encoding:**
+   - The 5-fold ceiling is p = 0.0625; in a separate 9-fold leave-one-match-out experiment with matched normalization, B4 is significantly worse than B3 (t-test p = 0.0191) and than B5 (p = 0.0119); B3 vs B5 is not significant. The mechanism is not isolated.
 3. **Relation-Branch Dropout:**
    - Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.
 
@@ -46,7 +44,7 @@ Under this reframing, the project possesses two major empirical discoveries and 
 | **Integrity & Clean Data** | Locked (Pinned SHA `325bd4c5`, Rule R4 bounds, GSR sync verified) | Validated across 9 matches (9,928 instances) |
 | **Baseline Spectrum ($B_0$–$B_5$)** | Controlled (identical hyperparameters, receptive fields, loss weights) | Standardized architecture ablation |
 | **Statistical Rigor** | Pre-registered $n=5$ Wilcoxon ceiling ($p=0.0625$); $n=9$ Bootstrap 95% CIs | Statistically significant regression ($B_4 < B_3, p=0.0191$) |
-| **Causal Controls** | Zeroing vs. Shuffling ablations + Gaussian coordinate dose-response knee curve | Figure 1 and Figure 2 vector evidence |
+| **Causal Controls** | Remove vs. replace probes + Gaussian coordinate dose-response knee curve | Figure 1 and Figure 2 vector evidence |
 | **Relation-Branch Dropout** | Improves $B_4$ on 8 of 9 held-out matches ($0.1229 \to 0.1374$, paired $t$ $p=0.028$, exact Wilcoxon $p=0.055$), to the level of $B_3$ and $B_5$, not above | Figure 3 vector evidence |
 | **Formatting Compliance** | Matches East Delta University (EDU) official CSE template | Overleaf package generated (`EDU_Thesis_Overleaf_Package.zip`) |
 

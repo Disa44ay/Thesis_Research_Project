@@ -187,7 +187,7 @@
     <header>
       <div class="poster-title">
         <h1>State Over Pixels</h1>
-        <h2>Diagnosing Multimodal Redundancy and Relational Inductive Biases in Ball Action Anticipation</h2>
+        <h2>Data Pitfalls, Modality Use and Relation Encoding in Ball Action Anticipation</h2>
         <div class="poster-meta">
           <strong>[Your Name]</strong> &bull; Advisor: [Supervisor Name] &bull; Department of Computer Science & Engineering
         </div>
@@ -230,27 +230,27 @@
             <li><strong>$B_1$ (Visual):</strong> Frozen ResNet-18 temporal pool ($0.1270 \pm 0.0102$).</li>
             <li><strong>$B_2$ (State-Only):</strong> 22-Player Kinematics ($\mathbf{0.1350} \pm 0.0129$).</li>
             <li><strong>$B_3$ (Fusion):</strong> Visual + State bottleneck ($0.1334 \pm 0.0059$).</li>
-            <li><strong>$B_4$ (Flat Rel):</strong> 462 Pairwise dyads ($0.1258 \pm 0.0107$).</li>
-            <li><strong>$B_5$ (GNN):</strong> 2-Layer Relational GCN ($0.1285 \pm 0.0060$).</li>
+            <li><strong>$B_4$ (Flat Rel):</strong> 595 pairs &times; 3 values ($0.1258 \pm 0.0107$).</li>
+            <li><strong>$B_5$ (Attention):</strong> positions and velocities ($0.1285 \pm 0.0060$).</li>
           </ul>
         </div>
 
         <div class="panel panel-accent">
-          <h3>The Benchmark Paradox</h3>
-          <p>Unimodal state ($B_2: 0.1350$) beats multimodal fusion ($B_3: 0.1334$). Flat relations ($B_4: 0.1258$) drops below visual baseline. <em>Why does structure hurt?</em></p>
+          <h3>Main Benchmark</h3>
+          <p>State-only ($B_2: 0.1350$) is level with fusion ($B_3: 0.1334$). The advantage of state over video is consistent in direction but not statistically confirmed.</p>
         </div>
       </div>
 
       <!-- COLUMN 2: Causal Findings & Figures -->
       <div class="column">
         <div class="panel">
-          <h3>Discovery 1: Modality Perturbation Asymmetry</h3>
-          <p>Temporal shuffling vs. zeroing ablations isolate functional utility:</p>
+          <h3>What the Model Uses From Each Input</h3>
+          <p>Removing an input vs. replacing it with a nearby window's:</p>
           <div class="fig-box">
             <img src="../10_writing/figures/fig1_modality_perturbation.svg" alt="Modality Perturbation">
-            <div class="fig-caption">Fig 1: Shuffling video frames induces $-0.8\%$ drop vs. $-14.3\%$ drop for coordinates.</div>
+            <div class="fig-caption">Fig 1: Replacing the video costs $-0.8\%$; replacing the game state costs $-14.3\%$.</div>
           </div>
-          <p style="margin-top: 8px;"><strong>Takeaway:</strong> Video serves as a static spatial anchor; $>95\%$ of predictive momentum is carried solely by coordinate physics.</p>
+          <p style="margin-top: 8px;">Removing the video costs 15.6% mAP10, but replacing it with a nearby window's video costs only 0.8%; replacing the game state costs 14.3%. Video works as general scene context; the moment-specific information comes from the game state.</p>
         </div>
 
         <div class="panel">
@@ -259,26 +259,16 @@
             <img src="../10_writing/figures/fig2_dose_response.svg" alt="Dose Response Curve">
             <div class="fig-caption">Fig 2: Coordinate noise injection knee curve at $\sigma \approx 0.35$.</div>
           </div>
-          <p style="margin-top: 8px;">Visual control ($B_1$) is completely flat, confirming zero leakage and genuine physical trajectory learning.</p>
+          <p style="margin-top: 8px;">Visual control ($B_1$) is completely flat, as expected for a model with no state input.</p>
         </div>
       </div>
 
-      <!-- COLUMN 3: Scale Dominance, Fix & Guidelines -->
+      <!-- COLUMN 3: Relations, dropout and limits -->
       <div class="column">
         <div class="panel">
-          <h3>Discovery 2: Relational Scale Dominance</h3>
-          <p>In $n=9$ leave-one-out testing, flat relations regresses significantly below non-relational state ($B_4 < B_3$, paired $t$-test <strong style="color: var(--accent);">$p = 0.0191$</strong>).</p>
-          <div class="stat-callout">
-            <div class="stat-box">
-              <div class="num" style="color: var(--danger);">1,848</div>
-              <div class="lbl">Dyad Dims</div>
-            </div>
-            <div class="stat-box">
-              <div class="num" style="color: var(--highlight);">88</div>
-              <div class="lbl">State Dims</div>
-            </div>
-          </div>
-          <p>High-frequency oscillations between distant off-ball players overwhelm gradient updates, drowning out the localized ball duel.</p>
+          <h3>Relation Encoding</h3>
+          <p>The 5-fold ceiling is p = 0.0625; in a separate 9-fold leave-one-match-out experiment with matched normalization, B4 is significantly worse than B3 (t-test p = 0.0191) and than B5 (p = 0.0119); B3 vs B5 is not significant. The mechanism is not isolated.</p>
+          <p>Relational scale (595 pairs × 3 = 1,785 values) is a candidate explanation only.</p>
         </div>
 
         <div class="panel panel-accent">
@@ -291,19 +281,21 @@
         </div>
 
         <div class="panel">
-          <h3>Community Guidelines</h3>
+          <h3>Limits of the Evidence</h3>
           <ol style="font-size: 0.9rem;">
-            <li><strong>Kinematics First:</strong> Coordinates drive $>95\%$ of anticipatory momentum in broadcast sports.</li>
-            <li><strong>Prune Dense Graphs:</strong> Enforce branch dropout ($p \ge 0.4$) or dynamic ball-centric radius sparsity.</li>
-            <li><strong>Mandate Temporal Shuffling:</strong> Always audit multimodal fusion claims via frame shuffling.</li>
+            <li>9 university-level matches of one dataset; accuracy was still rising at 100% of the training matches.</li>
+            <li>One frozen ResNet-18 backbone, and each model was trained once per fold.</li>
+            <li>The removal and replacement probes were run on models trained before input normalization was added.</li>
+            <li>B4 and B5 differ in both input and encoder; the cause of B4's weaker result is not isolated.</li>
+            <li>The dropout rate was chosen on a fold that shares two matches with the nine validation folds.</li>
           </ol>
         </div>
       </div>
     </div>
 
     <footer>
-      <div>SoccerTrack v2 Checksum: <code>325bd4c5</code> &bull; Rule R4 Pitch Clamped &bull; GSR Zero-Offset Verified</div>
-      <div>East Delta University &bull; Master's Thesis Defense &bull; November 2026</div>
+      <div>SoccerTrack v2 Checksum: <code>325bd4c5</code> &bull; Rule R4 Pitch Clamped &bull; Zero GSR offset checked on the two test halves</div>
+      <div>East Delta University &bull; B.Sc. Thesis Defense &bull; November 2026</div>
     </footer>
   </div>
 

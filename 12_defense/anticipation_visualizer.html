@@ -236,13 +236,13 @@
 
         <div style="display: flex; gap: 6px;">
           <button class="btn" id="btnSparse" onclick="setMode('sparse')" style="font-size: 0.8rem;">Ball Radius Graph</button>
-          <button class="btn" id="btnDense" onclick="setMode('dense')" style="font-size: 0.8rem;">Dense Dyads (462)</button>
+          <button class="btn" id="btnDense" onclick="setMode('dense')" style="font-size: 0.8rem;">All-Pair Graph</button>
         </div>
       </div>
 
       <!-- Mode explanation callout -->
       <div id="modeExplanation" style="margin-top: 14px; padding: 12px 16px; background: rgba(255,255,255,0.03); border-radius: 8px; font-size: 0.85rem; color: #d1d5db; border-left: 3px solid var(--accent);">
-        <strong>Current Graph Mode:</strong> Ball-Centric Radius Graph (Sparse). Shows local tactical interactions between the ball carrier and immediate defenders without distant off-ball noise.
+        <strong>Current Graph Mode:</strong> Ball-Centric Radius Graph (Sparse). Illustrative drawing, not model output.
       </div>
     </div>
 
@@ -298,8 +298,8 @@
           Notice the difference between <strong>B4 Unregularized</strong> and <strong>B4 with Branch Dropout ($p=0.4$)</strong>:
         </p>
         <ul style="font-size: 0.82rem; margin-left: 18px; margin-top: 8px; color: var(--text-muted);">
-          <li><strong>Dense Mode:</strong> 462 pairwise lines connect all 22 players. Distance oscillations across 50m swamp gradients.</li>
-          <li><strong>Dropout / Sparse Mode:</strong> Suppresses off-ball noise, boosting anticipation confidence from 0.48 to 0.82.</li>
+          <li><strong>All-pair mode:</strong> lines connect every pair of players.</li>
+          <li><strong>Note:</strong> the confidence bars and numbers on this page are made up for illustration. They are not results of any model.</li>
         </ul>
       </div>
 
@@ -402,7 +402,7 @@
 
       // Draw Relational Graph Edges
       if (graphMode === 'dense') {
-        // Draw all 462 pairwise dyads (sample for clarity)
+        // Draw all player pairs (sample for clarity)
         ctx.strokeStyle = 'rgba(239, 68, 68, 0.12)';
         ctx.lineWidth = 0.8;
         for (let i = 0; i < allPlayers.length; i++) {
@@ -539,11 +539,11 @@
       if (mode === 'dense') {
         document.getElementById('btnDense').classList.add('btn-active');
         document.getElementById('btnSparse').classList.remove('btn-active');
-        exp.innerHTML = '<strong>Current Graph Mode:</strong> <span style=\"color: #ef4444;\">Dense Pairwise Dyads (462 pairs, 1,848 dims)</span>. High-frequency distance oscillations between distant players swamp the gradient signal, degrading anticipation.';
+        exp.innerHTML = '<strong>Current Graph Mode:</strong> <span style=\"color: #ef4444;\">All-Pair Graph</span>. Illustrative drawing, not model output.';
       } else {
         document.getElementById('btnSparse').classList.add('btn-active');
         document.getElementById('btnDense').classList.remove('btn-active');
-        exp.innerHTML = '<strong>Current Graph Mode:</strong> <span style=\"color: #38bdf8;\">Ball-Centric Radius Graph (Sparse)</span>. Isolates local tactical interactions between the ball carrier and defenders, suppressing off-ball noise.';
+        exp.innerHTML = '<strong>Current Graph Mode:</strong> <span style=\"color: #38bdf8;\">Ball-Centric Radius Graph (Sparse)</span>. Illustrative drawing, not model output.';
       }
       render();
     }

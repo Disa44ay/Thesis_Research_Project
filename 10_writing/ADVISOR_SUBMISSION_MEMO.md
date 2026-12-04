@@ -1,9 +1,9 @@
-# Master's Thesis Submission Memo & Executive Summary
+# B.Sc. Thesis Submission Memo & Executive Summary
 
 **To:** Thesis Supervisor & Department Evaluation Committee  
 **From:** [Your Name] (ID: [Your Student ID])  
 **Date:** November 6, 2026  
-**Subject:** Final Submission of Master's Thesis & Publication Strategy  
+**Subject:** Final Submission of B.Sc. Thesis & Publication Strategy  
 **Thesis Title:** *State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football*
 
 ---
@@ -12,15 +12,14 @@
 
 In recent sports analytics and computer vision literature, it is widely assumed that combining high-dimensional broadcast video, 2D player tracking coordinates, and dense relational Graph Neural Networks (GNNs) produces strictly monotonic performance improvements.
 
-Rather than presenting a defensive write-up of negative results, this thesis provides a **systematic diagnostic and causal study** explaining *why* complex multimodal and relational graph neural networks fail to improve over simple unimodal tracking in multi-agent sports anticipation. Across 9,928 multi-camera instances from SoccerTrack v2, this research reveals two fundamental representational phenomena:
+This study checks which data problems must be fixed, what a fused anticipation model uses from each input, and whether the way player relations are encoded matters, on SoccerTrack v2. It covers 9,928 windows.
 
-1. **Modality Asymmetry and Visual Redundancy (RQ1):**
-   - Through causal temporal shuffling experiments, we show that permuting visual frames across the anticipation window induces near-zero performance degradation ($-0.8\%$), whereas permuting tracking coordinates destroys model performance ($-14.3\%$).
-   - High-dimensional broadcast video acts as a static pitch-context anchor; $>95\%$ of dynamic anticipatory momentum is governed solely by 2D player tracking kinematics.
-2. **The Relational Scale-Dominance Trap (RQ2):**
-   - We prove that naive all-to-all pairwise interaction modeling ($B_4$) regresses significantly below non-relational state ($B_3$): paired $t$-test $p = 0.0191$, Wilcoxon $p = 0.0195$.
-   - Root cause diagnosed: 462 pairwise interaction vectors ($1,848$ dimensions) overwhelm the 88-dimensional coordinate state.
-3. **Methodological Resolution (Regularization):**
+1. **Modality use (RQ2):**
+   - Removing the video costs 15.6% mAP10, but replacing it with a nearby window's video costs only 0.8%; replacing the game state costs 14.3%. Video works as general scene context; the moment-specific information comes from the game state.
+2. **Relation encoding (RQ3):**
+   - The 5-fold ceiling is p = 0.0625; in a separate 9-fold leave-one-match-out experiment with matched normalization, B4 is significantly worse than B3 (t-test p = 0.0191) and than B5 (p = 0.0119); B3 vs B5 is not significant. The mechanism is not isolated.
+   - Relational scale (595 pairs × 3 = 1,785 values) is a candidate explanation only.
+3. **Relation-branch dropout:**
    - Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.
 
 ---
@@ -42,4 +41,4 @@ The thesis manuscript has been fully adapted to the **East Delta University (EDU
 ---
 
 ## 4. Requested Action
-I request approval of the current manuscript draft for official printing, distribution to the Board of Examiners, and scheduling of the Master's defense examination.
+I request approval of the current manuscript draft for official printing, distribution to the Board of Examiners, and scheduling of the B.Sc. defense examination.

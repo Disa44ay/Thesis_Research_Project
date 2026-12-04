@@ -19,7 +19,7 @@
 \begin{abstract}
 Anticipating high-speed, multi-agent actions in broadcast sports is a fundamental challenge at the intersection of computer vision and spatio-temporal modeling. While recent literature widely presumes that multimodal fusion---combining high-capacity visual backbones with geometric player tracking and relational graph neural networks (GNNs)---is strictly advantageous, the actual functional contributions of these modalities remain poorly understood. In this work, we present a systematic empirical and causal diagnosis of multimodal fusion for short-horizon Ball Action Anticipation (BAA) on the benchmark SoccerTrack v2 dataset.
 
-Through a controlled spectrum of baseline architectures ($B_0$--$B_5$) evaluated across 9,928 multi-camera instances, our findings reveal two critical structural phenomena: (1) \textbf{Modality Asymmetry and Visual Redundancy}: Causal perturbation and dose-response probes demonstrate that models develop an overwhelming functional reliance on coordinate tracking physics; shuffling player state induces a catastrophic $-14.3\%$ performance collapse, whereas shuffling visual features results in negligible ($-0.8\%$) degradation, showing that visual representations serve primarily as static spatial anchors rather than dynamic drivers. (2) \textbf{The Relational Inductive Bias Trap}: Naive pairwise relational encoding ($B_4$) actively degrades anticipation relative to flat state ($p = 0.019$, paired $t$-test / Wilcoxon), suffering from gradient scale-dominance and latent redundancy. Relation-branch dropout at rate 0.4 improves $B_4$ on 8 of 9 held-out matches ($0.1229 \to 0.1374$ $\text{mAP}_{10}$, paired $t$ $p = 0.028$, exact Wilcoxon $p = 0.055$) and brings it to the level of $B_3$ and $B_5$, not above. Furthermore, per-class decomposition reveals a sharp divergence: field-wide actions (\texttt{PASS}) suffer from dense relational noise, while local convergence actions (\texttt{DRIVE}, \texttt{TACKLE}) selectively benefit from explicit interaction modeling. Our results provide an empirical blueprint and cautionary guidelines for designing multimodal anticipation architectures in multi-agent environments.
+We compare a controlled spectrum of baseline architectures ($B_0$--$B_5$) on 9,928 windows. Removing the video costs 15.6\% mAP10, but replacing it with a nearby window's video costs only 0.8\%; replacing the game state costs 14.3\%. Video works as general scene context; the moment-specific information comes from the game state. The 5-fold ceiling is p = 0.0625; in a separate 9-fold leave-one-match-out experiment with matched normalization, $B_4$ is significantly worse than $B_3$ (t-test p = 0.0191) and than $B_5$ (p = 0.0119); $B_3$ vs $B_5$ is not significant. The mechanism is not isolated. Relation-branch dropout at rate 0.4 improves $B_4$ on 8 of 9 held-out matches (0.1229 $\to$ 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of $B_3$ and $B_5$, not above. No overall gain at this model scale ($\sim$1.5M parameters); DRIVE and TACKLE gain under both scorers.
 \end{abstract}
 
 \tableofcontents
@@ -36,7 +36,7 @@ Through a controlled spectrum of baseline architectures ($B_0$--$B_5$) evaluated
 \chapter{Empirical Results and Diagnostic Analysis}
 \input{sections/04_results_diagnostics}
 
-\chapter{Discussion, Guidelines and Conclusion}
+\chapter{Discussion and Conclusion}
 \input{sections/05_discussion_conclusion}
 
 \appendix

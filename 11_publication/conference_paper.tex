@@ -24,7 +24,7 @@ Institution Details Withheld for Blind Review
 \maketitle
 
 \begin{abstract}
-Anticipating multi-agent actions in broadcast sports is a foundational challenge in computer vision and spatio-temporal modeling. Current literature widely presumes that multimodal fusion---combining visual backbones with player tracking coordinates and relational Graph Neural Networks (GNNs)---is strictly advantageous. In this work, we present an empirical and causal diagnostic study of multimodal fusion for short-horizon Ball Action Anticipation (BAA) on SoccerTrack v2 across 9,928 instances. We report two primary findings: (1) \textbf{Modality Dominance Asymmetry}: Temporal shuffling of player coordinates causes a catastrophic $-14.3\%$ performance collapse, whereas shuffling visual frames induces a negligible $-0.8\%$ drop, showing that visual representations serve primarily as static spatial anchors rather than dynamic drivers. (2) \textbf{The Relational Scale-Dominance Trap}: Naive pairwise relational encoding ($B_4$) regresses significantly below non-relational fusion ($B_3$, $p = 0.019$), caused by 462 dyads ($1,848$ dimensions) overwhelming the 88-dimensional coordinate state. Relation-branch dropout at rate 0.4 improves $B_4$ on 8 of 9 held-out matches ($0.1229 \to 0.1374$ $\text{mAP}_{10}$, paired $t$ $p = 0.028$, exact Wilcoxon $p = 0.055$) and brings it to the level of $B_3$ and $B_5$, not above. Our results provide actionable guidelines for designing multi-agent anticipation architectures.
+Anticipating multi-agent actions in broadcast sports is a foundational challenge in computer vision and spatio-temporal modeling. Current literature widely presumes that multimodal fusion---combining visual backbones with player tracking coordinates and relational Graph Neural Networks (GNNs)---is strictly advantageous. In this work, we present an empirical and causal diagnostic study of multimodal fusion for short-horizon Ball Action Anticipation (BAA) on SoccerTrack v2 across 9,928 instances. Removing the video costs 15.6\% mAP10, but replacing it with a nearby window's video costs only 0.8\%; replacing the game state costs 14.3\%. Video works as general scene context; the moment-specific information comes from the game state. The 5-fold ceiling is p = 0.0625; in a separate 9-fold leave-one-match-out experiment with matched normalization, $B_4$ is significantly worse than $B_3$ (t-test p = 0.0191) and than $B_5$ (p = 0.0119); $B_3$ vs $B_5$ is not significant. The mechanism is not isolated. Relation-branch dropout at rate 0.4 improves $B_4$ on 8 of 9 held-out matches (0.1229 $\to$ 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of $B_3$ and $B_5$, not above.
 \end{abstract}
 
 \section{Introduction}
@@ -34,8 +34,8 @@ Modern literature predominantly operates under the assumption that fusing multi-
 
 In this work, we formulate a controlled benchmark of baseline architectures ($B_0$--$B_5$) evaluated on the SoccerTrack v2 dataset under rigorous pre-flight data hygiene protocols. We address two fundamental research questions:
 \begin{itemize}
-    \item \textbf{RQ1 (Modality Value):} Does broadcast video provide authentic temporal predictive momentum, or does it merely mirror tracking physics?
-    \item \textbf{RQ2 (Relational Inductive Biases):} Do dense pairwise relational graphs inject structured game context, or do they drown out kinematic signals with off-ball noise?
+    \item \textbf{RQ2 (Modality use):} What does a model that combines video and game state actually use from each input: information about the current moment, or only general context?
+    \item \textbf{RQ3 (Relation encoding):} Does adding player-to-player relations help, and does the answer depend on how they are encoded?
 \end{itemize}
 
 \section{Related Work}
@@ -43,7 +43,7 @@ In this work, we formulate a controlled benchmark of baseline architectures ($B_
 
 \textbf{Multimodal Integration in Sports}: Existing approaches fuse RGB appearance with tracking coordinates or optical flow. However, prior evaluations frequently rely solely on zeroing ablations, which can conflate representational shock with active temporal utilization.
 
-\textbf{Relational Inductive Biases and GNNs}: Graph neural networks model multi-agent interactions via permutation-equivariant message passing. While dense complete graphs are standard in team sports, their vulnerability to relational scale dominance in wide-field settings has not been previously characterized.
+\textbf{Relational Inductive Biases and GNNs}: Graph neural networks model multi-agent interactions via permutation-equivariant message passing. While dense complete graphs are standard in team sports, we test whether the way relations are encoded matters.
 
 \section{Methodology}
 \subsection{Task Formulation and Baselines}
@@ -53,8 +53,8 @@ Given an observation window of $T=16$ frames ($1.06\text{s}$) prior to action on
     \item \textbf{$B_1$ (Visual)}: Frozen ResNet-18 temporal pooling ($512$ dims).
     \item \textbf{$B_2$ (State-Only)}: 22-player coordinates and velocities ($88$ dims).
     \item \textbf{$B_3$ (Multimodal)}: Bottleneck fusion of visual and state embeddings.
-    \item \textbf{$B_4$ (Flat Relations)}: Concatenation of all 462 pairwise displacement vectors ($1,848$ dims).
-    \item \textbf{$B_5$ (Graph Relations)}: 2-Layer Relational GNN with spatial edge features.
+    \item \textbf{$B_4$ (Flat Relations)}: flat pair features (distance, same team, relative speed), 595 pairs $\times$ 3 = 1,785 values.
+    \item \textbf{$B_5$ (Attention Relations)}: attention over player positions and velocities.
 \end{itemize}
 
 \subsection{Data Hygiene and Synchronization}
@@ -76,32 +76,31 @@ $B_1$ & Visual-Only & $0.1270 \pm 0.0102$ & Ref \\
 $B_2$ & State-Only & $\mathbf{0.1350} \pm 0.0129$ & 4 / 5 \\
 $B_3$ & Multimodal & $0.1334 \pm 0.0059$ & 4 / 5 \\
 $B_4$ & Flat Relations & $0.1258 \pm 0.0107$ & 2 / 5 \\
-$B_5$ & Graph (GNN) & $0.1285 \pm 0.0060$ & 2 / 5 \\
+$B_5$ & Attention & $0.1285 \pm 0.0060$ & 2 / 5 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Benchmark Anomaly: Kinematic Sufficiency}
-As detailed in Table~\ref{tab:benchmark}, all informed models operate at nearly $2\times$ the empirical floor. However, $B_2$ (State-Only: $0.1350$) matches or exceeds multimodal fusion ($B_3: 0.1334$) and graph architectures ($B_5: 0.1285$). Furthermore, $B_4$ ($0.1258$) drops below the visual baseline.
+\subsection{Main Benchmark}
+As detailed in Table~\ref{tab:benchmark}, all informed models operate at nearly $2\times$ the empirical floor. However, $B_2$ (State-Only: $0.1350$) is level with multimodal fusion ($B_3: 0.1334$) and above the attention model ($B_5: 0.1285$). Furthermore, $B_4$ ($0.1258$) drops below the visual baseline.
 
-\subsection{Causal Modality Perturbation: Isolating Redundancy}
-To uncover why video failed to provide an additive boost, we performed causal zeroing and temporal frame shuffling:
-\begin{itemize}
-    \item \textbf{Visual Shuffling}: Randomly permuting video frames across the window causes only a $-0.8\%$ drop in $B_3$ and $-0.1\%$ in $B_4$.
-    \item \textbf{State Shuffling}: Randomly permuting coordinate frames causes a catastrophic $-14.3\%$ drop.
-\end{itemize}
-This establishes that the multimodal network treats video as a static spatial anchor; over $95\%$ of predictive momentum is governed solely by coordinate kinematics.
+\subsection{What the Model Uses From Each Input}
+Removing the video costs 15.6\% mAP10, but replacing it with a nearby window's video costs only 0.8\%; replacing the game state costs 14.3\%. Video works as general scene context; the moment-specific information comes from the game state.
 
-\subsection{The Relational Scale-Dominance Trap}
-In an expanded $n=9$ leave-one-match-out evaluation, $B_4$ ($0.1229$) regresses significantly below non-relational $B_3$ ($0.1347$, paired $t$-test $p = 0.0191$, Wilcoxon $p = 0.0195$).
-
-This failure is driven by scale dominance: 462 pairwise dyads generate $1,848$ latent dimensions, swamping the 88 coordinate dimensions. High-frequency distance fluctuations between distant off-ball players overwhelm gradient updates.
+\subsection{Relation Encoding}
+In the nine-match test $B_5$ reaches $0.1409$, $B_3$ $0.1347$ and $B_4$ $0.1229$. The 5-fold ceiling is p = 0.0625; in a separate 9-fold leave-one-match-out experiment with matched normalization, $B_4$ is significantly worse than $B_3$ (t-test p = 0.0191) and than $B_5$ (p = 0.0119); $B_3$ vs $B_5$ is not significant. The mechanism is not isolated. Relational scale (595 pairs $\times$ 3 = 1,785 values) is a candidate explanation only.
 
 \subsection{Relation-Branch Dropout}
 Relation-branch dropout at rate 0.4 improves $B_4$ on 8 of 9 held-out matches ($0.1229 \to 0.1374$ $\text{mAP}_{10}$, paired $t$ $p = 0.028$, exact Wilcoxon $p = 0.055$) and brings it to the level of $B_3$ and $B_5$, not above. The mechanism is not isolated.
 
-\section{Conclusion and Community Guidelines}
-We present three actionable guidelines for sports AI: (1) Prioritize tracking kinematics over heavy video backbones; (2) Avoid unregularized complete graphs in multi-agent sports; and (3) Mandate causal frame shuffling to audit multimodal fusion claims.
+\section{Limitations}
+\begin{itemize}
+    \item 9 university-level matches of one dataset; accuracy was still rising at 100\% of the training matches.
+    \item One frozen ResNet-18 backbone, and each model was trained once per fold.
+    \item The removal and replacement probes were run on models trained before input normalization was added.
+    \item $B_4$ and $B_5$ differ in both input and encoder; the cause of $B_4$'s weaker result is not isolated.
+    \item The dropout rate was chosen on a fold that shares two matches with the nine validation folds.
+\end{itemize}
 
 {\small
 \bibliographystyle{ieee_fullname}

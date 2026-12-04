@@ -23,7 +23,7 @@ The scientific framing has officially pivoted from an apologetic "horse-race ben
 
 ### B. Figure & Script Generation (`Thesis_Project/10_writing/`)
 * [`scripts/generate_thesis_figures.py`](scripts/generate_thesis_figures.py): Standalone Python script that generates publication-quality vector PDF plots:
-  * `fig1_modality_perturbation.pdf`: Zeroing vs. Shuffling Modality Asymmetry.
+  * `fig1_modality_perturbation.pdf`: Remove vs. replace probes.
   * `fig2_dose_response.pdf`: State Perturbation Knee-Curve.
   * `fig3_relational_regularization.pdf`: Relational Regression ($p=0.019$) and Dropout Recovery ($p=0.4$).
 
@@ -33,14 +33,14 @@ The scientific framing has officially pivoted from an apologetic "horse-race ben
 * **Chapter 1 (Introduction):** Motivation, multi-agent anticipation challenge, formal problem formulation, and research questions.
 * **Chapter 2 (Related Work):** Action spotting vs. anticipation, multimodal sports fusion, and relational inductive biases.
 * **Chapter 3 (Methodology):** Data pipeline (N1–N4), Rule R4 cleaning, GSR zero-offset alignment verification, and mathematical formulation of baselines $B0$–$B5$.
-* **Chapter 4 (Results & Diagnostics):** Benchmark performance, causal zeroing vs. shuffling ablations, dose-response curves, and resolving the relational regression ($B4 < B3$) via branch dropout ($p=0.4$).
-* **Chapter 5 (Discussion & Conclusion):** Why vision is redundant at short horizons, why dense graphs fail, concrete design guidelines for the community, and honest limitations.
+* **Chapter 4 (Results & Diagnostics):** Benchmark performance, remove and replace probes, dose-response curves, the relation comparison ($B4 < B3$) and relation-branch dropout (rate 0.4).
+* **Chapter 5 (Discussion & Conclusion):** What video adds at short horizons, the relation results, and limitations.
 * **Chapter 6 (Appendix):** Model parameter counts, training hyperparameters, match census, and homography formulation.
 
 ---
 
 ## 4. Submission & Reader Deliverables
-* [`latex/main_edu.tex`](latex/main_edu.tex): Master thesis monograph formatted for East Delta University (US Letter, 1.5" left margin, double-spaced TNR, EDU crests, Board of Examiners signature blocks, AI disclosure, and IEEE bibliography).
+* [`latex/main_edu.tex`](latex/main_edu.tex): Thesis monograph formatted for East Delta University (US Letter, 1.5" left margin, double-spaced TNR, EDU crests, Board of Examiners signature blocks, AI disclosure, and IEEE bibliography).
 * [`thesis_reader.html`](thesis_reader.html): Standalone browser-based monograph reader with chapter navigation, math, embedded figures, and tables (no LaTeX compiler needed to read).
 * [`ADVISOR_SUBMISSION_MEMO.md`](ADVISOR_SUBMISSION_MEMO.md): Official supervisor submission memo and executive summary.
 * `EDU_Thesis_Overleaf_Package.zip` (not in this repository): Ready-to-upload ZIP for Overleaf containing the entire thesis manuscript and assets.

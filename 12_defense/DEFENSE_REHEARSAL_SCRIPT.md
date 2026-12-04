@@ -1,4 +1,4 @@
-# 20-Minute Master's Thesis Defense: Spoken Presentation Script
+# 20-Minute B.Sc. Thesis Defense: Spoken Presentation Script
 
 **Title:** State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football  
 **Pacing:** Exactly 20 Minutes (100–130 words per minute)  
@@ -11,7 +11,7 @@
 > 
 > *In applied machine learning, the default intuition is often 'more is better'—more modalities, heavier backbones, and dense graph neural networks. When architectures fail to outperform simple baselines, researchers often apologize or reach for larger models.*
 > 
-> *This thesis takes the exact opposite approach. Rather than chasing incremental leaderboard scores, we systematically diagnose why complex multimodal and graph architectures fail in multi-agent sports anticipation. Across 9,928 instances, we identify two critical structural mechanisms: visual temporal redundancy and the relational scale-dominance trap."*
+> *This study checks which data problems must be fixed, what a fused anticipation model uses from each input, and whether the way player relations are encoded matters, on SoccerTrack v2. Across 9,928 instances."*
 
 ---
 
@@ -20,13 +20,11 @@
 > 
 > *Action spotting is retrospective: detecting an event at time $t_0$, after the ball has already been struck or the referee has blown the whistle. Here, salient visual cues like contact or ball deformation make the task relatively tractable.*
 > 
-> *In contrast, Ball Action Anticipation forecasts the action $\tau = 0.5$ to $1.5$ seconds into the future, before the action occurs. The ball is still in transit or at a player's feet; the network must infer intent from pre-action trajectory momentum and spatial configuration.*
+> *In contrast, Ball Action Anticipation forecasts the action $\tau = 0.5$ to $1.5$ seconds into the future, before the action occurs. The ball is still in transit or at a player's feet; the network must infer intent from pre-action movement and spatial configuration.*
 > 
-> *The contemporary literature assumes that fusing 4K broadcast video with tracking coordinates and complete relational GNNs yields strictly superior anticipation.*
-> 
-> *However, this assumption has rarely been causally audited. This leads to our two core research questions:*
-> * *RQ1: Does broadcast video contribute true temporal predictive momentum, or does it merely mirror tracking coordinates?*
-> * *RQ2: Do complete pairwise graphs inject true spatial context, or do they drown out kinematic signals with quadratic noise?"*
+> *This leads to our research questions:*
+> * *RQ2: What does a model that combines video and game state actually use from each input: information about the current moment, or only general context?*
+> * *RQ3: Does adding player-to-player relations help, and does the answer depend on how they are encoded?"*
 
 ---
 
@@ -51,8 +49,8 @@
 > * $B_1$ is the visual-only baseline, processing video clips through a frozen ResNet-18 temporal pooling backbone.*
 > * $B_2$ is the state-only baseline, consuming 22-player coordinates and instantaneous velocities ($88$ dimensions).*
 > * $B_3$ is multimodal fusion, combining visual features and coordinates through an intermediate bottleneck.*
-> * $B_4$ adds flat pairwise relations—concatenating all 462 player-to-player displacement vectors ($1,848$ dimensions).*
-> * And $B_5$ is a relational Graph Neural Network, encoding spatial interactions through a 2-layer message-passing architecture.*
+> * $B_4$ adds flat pair features (distance, same team, relative speed), 595 pairs × 3 = 1,785 values.*
+> * And $B_5$ adds attention over player positions and velocities."*
 > 
 > *This structure allows us to pinpoint exactly where performance gains or penalties originate."*
 
@@ -62,27 +60,21 @@
 > *"Looking at the main 5-fold grouped cross-validation benchmark, all informed models comfortably beat the $0.0677$ prior floor by nearly two-fold.*
 > 
 > *However, the results immediately expose a counter-intuitive paradox:*
-> *First, the unimodal state-only model, $B_2$, achieves the highest overall $\text{mAP}_{10}$ at $0.1350$, outperforming both multimodal fusion ($B_3: 0.1334$) and the relational graph ($B_5: 0.1285$).*
+> *First, the unimodal state-only model, $B_2$, achieves the highest overall $\text{mAP}_{10}$ at $0.1350$, ahead of both multimodal fusion ($B_3: 0.1334$) and the relational graph ($B_5: 0.1285$).*
 > *Second, adding flat pairwise interactions in $B_4$ actively degrades performance to $0.1258$, falling below even the visual baseline ($B_1: 0.1270$).*
 > 
 > *At this point, a committee member might ask about statistical significance. In a 5-fold cross-validation scheme, the minimum possible two-tailed Wilcoxon $p$-value is $(0.5)^4 = 0.0625$, which mathematically cannot drop below $\alpha = 0.05$. We disclose this limitation openly.*
 > 
-> *To establish statistical rigor, we scaled to an $n=9$ match-level bootstrap protocol across 10,000 resamples. Under this protocol, the 95% bootstrap confidence intervals for $(B_2 - B_1)$ and $(B_3 - B_1)$ strictly exclude zero, validating the superiority of coordinate tracking over visual-only modeling.*
+> *To establish statistical rigor, we scaled to an $n=9$ match-level bootstrap protocol across 10,000 resamples. Under this protocol, the 95% bootstrap confidence intervals for $(B_2 - B_1)$ and $(B_3 - B_1)$ strictly exclude zero. The advantage of state over video is consistent in direction but not statistically confirmed.*
 > 
 > *This benchmark raises two vital diagnostic questions that occupy the rest of this defense: Why didn't video provide an additive boost, and why did pairwise relations degrade performance?"*
 
 ---
 
-### Slide 6: Discovery 1: Modality Asymmetry & Redundancy (Target Time: 7:30 - 9:30 | ~230 words)
-> *"To answer why multimodal fusion failed to beat unimodal tracking, we conducted causal perturbation experiments: zeroing and temporal frame shuffling.*
+### Slide 6: What the Model Uses From Each Input (Target Time: 7:30 - 9:30)
+> *"We ran two probes on the trained models: removing an input, and replacing it with the input of a nearby window.*
 > 
-> *As shown in Figure 1, the perturbation results reveal a dramatic asymmetry:*
-> *When we zero out the visual branch, performance drops by $-15.6\%$. A superficial reading would claim this proves visual features are critical.*
-> *However, when we perform temporal shuffling—randomly permuting the order of video frames across the anticipation window while preserving their spatial distributions—performance drops by only $-0.8\%$ in $B_3$ and $-0.1\%$ in $B_4$. That is virtually zero effect.*
-> 
-> *In stark contrast, permuting the temporal sequence of player coordinates causes a catastrophic $-14.3\%$ collapse.*
-> 
-> *This is our first major discovery: The multimodal network does not use the video stream for dynamic anticipatory cues. Instead, the video features act as a static spatial presence anchor—confirming that the pitch and cameras are active. Over 95% of the dynamic predictive signal driving anticipation is derived entirely from player coordinate kinematics."*
+> *Removing the video costs 15.6% mAP10, but replacing it with a nearby window's video costs only 0.8%; replacing the game state costs 14.3%. Video works as general scene context; the moment-specific information comes from the game state."*
 
 ---
 
@@ -99,20 +91,10 @@
 
 ---
 
-### Slide 8: Discovery 2: The Relational Scale-Dominance Trap (Target Time: 11:30 - 13:30 | ~220 words)
-> *"Now we turn to our second core question: Why did pairwise relational modeling in $B_4$ regress below non-relational fusion?*
+### Slide 8: Relation Encoding (Target Time: 11:30 - 13:30)
+> *"The 5-fold ceiling is p = 0.0625; in a separate 9-fold leave-one-match-out experiment with matched normalization, B4 is significantly worse than B3 (t-test p = 0.0191) and than B5 (p = 0.0119); B3 vs B5 is not significant. The mechanism is not isolated.*
 > 
-> *To test this rigorously, we conducted an $n=9$ leave-one-match-out matched normalization diagnostic. Under this expanded evaluation:*
-> * $B_5$ GNN achieves $0.1410$,*
-> * $B_3$ non-relational fusion achieves $0.1347$,*
-> * and $B_4$ flat relations drops to $0.1229$.*
-> 
-> *Paired statistical testing confirms that this degradation is statistically significant: $B_4$ regresses below $B_3$ with $p = 0.0191$ on paired $t$-test and $p = 0.0195$ on Wilcoxon signed-rank test.*
-> 
-> *Why does this happen? We identify the cause as 'relational scale dominance.'*
-> *In a 22-player match, an all-to-all interaction matrix generates 462 pairwise dyads, producing $1,848$ latent dimensions. This dwarfs the 88 dimensions of the actual player coordinates.*
-> 
-> *During backpropagation, gradient updates become overwhelmed by high-frequency distance fluctuations between distant, uninvolved players across the pitch. The network effectively drowns the critical local duel around the ball carrier in off-ball spatial noise."*
+> *In the nine-match test B5 reaches 0.1409, B3 0.1347 and B4 0.1229. Relational scale (595 pairs × 3 = 1,785 values) is a candidate explanation only."*
 
 ---
 
@@ -123,34 +105,25 @@
 
 ---
 
-### Slide 10: Action-Specific Divergence (Target Time: 15:00 - 16:30 | ~180 words)
-> *"A critical question remains: Is relational structure equally beneficial across all soccer actions?*
-> 
-> *When we decompose performance by event type, a sharp divergence emerges:*
-> *For open-pitch actions, such as `PASS` and `HEADER`, dense relations actively harm performance (a $-0.018$ metric drop). Passing events span 30 to 50 meters of open pitch; fully connected graphs connect dozens of irrelevant players, injecting massive uncorrelated noise.*
-> *In contrast, for localized convergence actions, such as `DRIVE` and `TACKLE`, relational modeling provides consistent positive gains under both evaluation scorers.*
-> 
-> *Tackles and dribble challenges occur within compact, high-density 5-meter clusters where relative displacement vectors directly capture closing speed and containment angles.*
-> 
-> *The takeaway for architecture design is unequivocal: complete, all-to-all graphs are physically mismatched to pitch-wide sports. Future architectures must employ dynamic radius or ball-centric $k$-NN graphs."*
+### Slide 10: Class-Level Differences (Target Time: 15:00 - 16:30)
+> *"No overall gain at this model scale (~1.5M parameters); DRIVE and TACKLE gain under both scorers.*
+> *PASS falls under the main protocol; B4 rises under the official scorer."*
 
 ---
 
-### Slide 11: Prescriptive Guidelines for Sports AI (Target Time: 16:30 - 18:30 | ~200 words)
-> *"Based on our empirical and diagnostic findings, we offer three clear guidelines for the multi-agent sports AI community:*
-> 
-> *1. Prioritize Kinematics Over Video: In broadcast sports where player tracking is available, coordinate trajectories carry $>95\%$ of anticipatory momentum. Spending large compute budgets on heavy 3D video backbones without validating coordinate baselines is inefficient.*
-> 
-> *2. Prune and Regularize Complete Graphs: Deploying dense $O(N^2)$ graphs across 22 players creates severe scale dominance. Researchers must apply aggressive branch dropout ($p \ge 0.4$) or enforce ball-centric spatial sparsity.*
-> 
-> *3. Mandate Causal Shuffling for Multimodal Claims: Standard ablation via zeroing can mislead researchers by inducing structural shock. Multimodal claims must be verified through temporal shuffling to confirm that representations are genuinely used as dynamic drivers."*
+### Slide 11: Limits of the Evidence (Target Time: 16:30 - 18:30)
+> * 9 university-level matches of one dataset; accuracy was still rising at 100% of the training matches.
+> * One frozen ResNet-18 backbone, and each model was trained once per fold.
+> * The removal and replacement probes were run on models trained before input normalization was added.
+> * B4 and B5 differ in both input and encoder; the cause of B4's weaker result is not isolated.
+> * The dropout rate was chosen on a fold that shares two matches with the nine validation folds.
 
 ---
 
 ### Slide 12: Conclusion & Q&A (Target Time: 18:30 - 20:00 | ~150 words)
 > *"In conclusion, this thesis has provided:*
-> *An empirical discovery: showing that broadcast video provides static presence context rather than anticipatory dynamics;*
-> *A structural diagnosis: statistically confirming the relational scale-dominance trap ($p = 0.019$);*
+> *A finding on inputs: Removing the video costs 15.6% mAP10, but replacing it with a nearby window's video costs only 0.8%; replacing the game state costs 14.3%. Video works as general scene context; the moment-specific information comes from the game state.*
+> *A finding on relations: The 5-fold ceiling is p = 0.0625; in a separate 9-fold leave-one-match-out experiment with matched normalization, B4 is significantly worse than B3 (t-test p = 0.0191) and than B5 (p = 0.0119); B3 vs B5 is not significant. The mechanism is not isolated.*
 > *A follow-up experiment: Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.*
 > *And an open-source, fully reproducible experimental benchmark pinned to verified dataset checksums.*
 > 

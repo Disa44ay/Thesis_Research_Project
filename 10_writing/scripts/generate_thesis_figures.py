@@ -27,10 +27,10 @@ plt.rcParams.update({
 })
 
 def plot_figure_1():
-    """FIGURE 1: Modality Perturbation Response (Zeroing vs Shuffling)"""
+    """FIGURE 1: Modality Perturbation Response (Remove vs Replace)"""
     fig, ax = plt.subplots(figsize=(7, 4.2), dpi=300)
     
-    models = ['B1 (Visual)', 'B2 (State)', 'B3 (Fusion)', 'B4 (+Flat Rel)', 'B5 (+GNN Rel)']
+    models = ['B1 (Visual)', 'B2 (State)', 'B3 (Fusion)', 'B4 (+Flat Rel)', 'B5 (+Attention)']
     zero_state = [0.0, -9.8, -7.5, -4.7, -5.5]
     zero_visual = [-4.5, 0.0, -15.6, -0.4, -9.4]
     shuffle_state = [0.0, 0.0, -14.3, -10.7, -12.8]
@@ -39,14 +39,14 @@ def plot_figure_1():
     x = np.arange(len(models))
     width = 0.2
     
-    ax.bar(x - 1.5*width, zero_state, width, label='Zero State', color='#2b5c8f')
-    ax.bar(x - 0.5*width, shuffle_state, width, label='Shuffle State (Permuted)', color='#4682b4')
-    ax.bar(x + 0.5*width, zero_visual, width, label='Zero Visual', color='#d95f02')
-    ax.bar(x + 1.5*width, shuffle_visual, width, label='Shuffle Visual (Permuted)', color='#fdae61')
+    ax.bar(x - 1.5*width, zero_state, width, label='Remove State', color='#2b5c8f')
+    ax.bar(x - 0.5*width, shuffle_state, width, label='Replace State', color='#4682b4')
+    ax.bar(x + 0.5*width, zero_visual, width, label='Remove Video', color='#d95f02')
+    ax.bar(x + 1.5*width, shuffle_visual, width, label='Replace Video', color='#fdae61')
     
     ax.axhline(0, color='black', linewidth=0.8)
     ax.set_ylabel('% Delta in mAP10 from Baseline')
-    ax.set_title('Causal Modality Perturbation: Visual vs. State Sensitivity')
+    ax.set_title('Remove vs. Replace Probes')
     ax.set_xticks(x)
     ax.set_xticklabels(models)
     ax.legend(frameon=True, loc='lower left')
@@ -54,12 +54,12 @@ def plot_figure_1():
     ax.set_ylim(-18, 5)
     
     # Annotate the key asymmetry
-    ax.annotate('Visual Shuffle: -0.8%\n(Near zero sensitivity)', 
+    ax.annotate('Replace video: -0.8%\n(nearby window)', 
                 xy=(2 + 1.5*width, -0.8), xytext=(2.2, 2.5),
                 arrowprops=dict(facecolor='black', arrowstyle='->', lw=0.8),
                 fontsize=9, fontweight='bold', bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="gray", lw=0.5))
     
-    ax.annotate('State Shuffle: -14.3%\n(Severe collapse)', 
+    ax.annotate('Replace state: -14.3%\n(nearby window)', 
                 xy=(2 - 0.5*width, -14.3), xytext=(0.8, -16.5),
                 arrowprops=dict(facecolor='black', arrowstyle='->', lw=0.8),
                 fontsize=9, fontweight='bold', bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="gray", lw=0.5))

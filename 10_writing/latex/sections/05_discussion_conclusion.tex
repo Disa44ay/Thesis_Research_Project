@@ -1,32 +1,17 @@
 \section{Re-evaluating the Role of Vision in Multi-Agent Sports Anticipation}
 
-The central empirical finding of Chapter 4---that frozen visual features act largely as static contextual anchors rather than dynamic drivers---has significant implications for computational sports analytics.
+The central empirical finding of Chapter 4---that video works as general scene context while the moment-specific information comes from the game state---has significant implications for computational sports analytics.
 
-In contemporary computer vision, it is widely assumed that video contains temporal signals (such as player body posture and foot placement) that 2D point trajectories lack. Why, then, did shuffling video features produce an almost undetectable $-0.8\%$ change in $\text{mAP}_{10}$?
+In contemporary computer vision, it is widely assumed that video contains temporal signals (such as player body posture and foot placement) that 2D point trajectories lack. Why, then, did replacing the video with a nearby window's video produce only a $-0.8\%$ change in $\text{mAP}_{10}$?
 
 \begin{enumerate}
-    \item \textbf{Small players in wide video (hypothesis)}: SoccerTrack v2 video shows the whole pitch, so each player covers only a small part of the frame. A frozen ImageNet backbone (ResNet-18 \cite{he2016deep}) applied to the full frame is therefore more likely to encode scene-level context, such as pitch appearance and overall player layout, than fine body cues. This explanation fits the zeroing and shuffling results but was not tested directly; the backbone was not ablated in the main matrix.
+    \item \textbf{Small players in wide video (hypothesis)}: SoccerTrack v2 video shows the whole pitch, so each player covers only a small part of the frame. A frozen ImageNet backbone (ResNet-18 \cite{he2016deep}) applied to the full frame is therefore more likely to encode scene-level context, such as pitch appearance and overall player layout, than fine body cues. This explanation fits the removal and replacement results but was not tested directly; the backbone was not ablated in the main matrix.
     \item \textbf{Structured state is easier to use (hypothesis)}: Game state gives the model positions and velocities that are already organized per player, while the visual branch has to learn that structure from pixels through a frozen backbone and a small model trained on 9,928 windows. With this little data, the cleaner input may simply be easier to exploit. Jointly trained multimodal networks can underperform their best single-modality counterpart because different modalities overfit and generalize at different rates \cite{wang2020multimodal}, but this thesis did not measure branch-wise training behaviour.
 \end{enumerate}
 
-\section{The Relational Paradox: Why Dense Graphs Fail}
+\section{Relation Encoding}
 
-Our investigation into RQ2 established that flat relational modeling ($B_4$) is significantly worse than non-relational fusion ($B_3$) in the 9-match test, but not yet why:
-\begin{equation}
-    \text{Naive Relational Inductive Bias} \neq \text{Effective Inductive Bias}
-\end{equation}
-
-The flat encoder treats all $595$ slot pairs equally and concatenates them into one $1{,}785$-dimensional vector, although most of those pairs are probably far from the ball and irrelevant to the next action. One plausible reading of the dropout probe is that randomly removing relation features at rate 0.4 acts as a regularizer, pushing the model to rely more on the state branch and to use relation features only as extra context. This reading is a hypothesis. The probe covers one fold, and the competing explanations (encoder design, per-branch learning rates, scale effects that survive normalization) have not been separated. The graph encoder ($B_5$) receives the same information without this penalty, which suggests that how relations are structured matters more than whether they are present.
-
-\section{Methodological Guidelines for the Community}
-
-Based on the failures, bug catches, and diagnostic audits documented in this thesis, we propose three fundamental guidelines for future research in multi-agent multimodal learning:
-
-\begin{itemize}
-    \item \textbf{Guideline 1: Always Execute Temporal Permutation Ablations}: Never conclude that a multimodal model ``successfully fuses vision and physics'' simply because a fusion architecture trains cleanly. Researchers must report temporal shuffle ablations on each constituent stream.
-    \item \textbf{Guideline 2: Avoid Dense All-to-All Graphs in Broad-Area Sports}: Future relational architectures on datasets like SoccerTrack should incorporate dynamic $k$-NN graphs or ball-centric bipartite graphs rather than dense all-to-all connectivity.
-    \item \textbf{Guideline 3: Pre-Register Statistical Floor Limits}: In sports analytics, evaluation cohorts are naturally constrained by match counts ($n=9$). Researchers must pre-compute and disclose exact rank-sum ceilings (e.g., $p = 0.0625$ for $n=5$ folds) and report bootstrap confidence intervals \cite{efron1994introduction, holm1979simple}.
-\end{itemize}
+The flat encoder $B_4$ is significantly worse than both the no-relation model and the attention encoder in the nine-match test. This holds even though $B_4$ receives more information than $B_5$, namely team membership. The attention encoder does not differ significantly from using no relations at all. The mechanism is not isolated. Relational scale (595 pairs $\times$ 3 = 1,785 values) is a candidate explanation only.
 
 \section{The \texorpdfstring{10\,fps}{10 fps} Video Features}
 \label{sec:future_10fps}
@@ -132,9 +117,9 @@ More data & Accuracy was still rising at 100\% of the training matches & More ma
 
 This thesis investigated the empirical foundations of multimodal fusion and relational inductive biases for short-horizon Ball Action Anticipation. Through rigorous benchmarking on SoccerTrack v2, causal perturbation probing, and architectural diagnostics, we demonstrated that:
 \begin{enumerate}
-    \item Player game state is the main driver of anticipation in the fused model. Frozen video features help through their content, but their frame order adds almost nothing. The advantage of state over video is consistent in direction but not statistically confirmed.
-    \item Flat pairwise relation modeling is significantly worse than both no relations and a graph relation encoder in a 9-match test. Relation-branch dropout recovered it on one screening fold, which is a promising lead, not yet a confirmed fix.
+    \item Player game state is the main driver of anticipation in the fused model. Video works as general scene context; the moment-specific information comes from the game state. The advantage of state over video is consistent in direction but not statistically confirmed.
+    \item Flat pairwise relation modeling is significantly worse than both no relations and an attention relation encoder in a 9-match test. Relation-branch dropout at rate 0.4 improves $B_4$ on 8 of 9 held-out matches (0.1229 $\to$ 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of $B_3$ and $B_5$, not above.
     \item Relation effects differ by class: under both scorers, DRIVE and PLAYER SUCCESSFUL TACKLE gain from relation modeling, while PASS falls under the main protocol.
     \item Data and metric integrity checks change what can be concluded: a 1-second video start offset in 14 of 20 halves and missing tail video in 10 of 20 halves had to be handled before training, and the order of $B_2$ and $B_3$ flips when the 27 HEADER events are excluded.
 \end{enumerate}
-By focusing on controlled diagnosis rather than leaderboard results, this work gives a tested account of what each input contributes at this data and model scale, and concrete cautions for designing future multi-agent sports anticipation systems.
+By focusing on controlled diagnosis rather than leaderboard results, this work gives a tested account of what each input contributes at this data and model scale.
