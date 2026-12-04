@@ -360,8 +360,8 @@
           <tbody>
             <tr><td>$B_0$</td><td>Prior Floor</td><td>Empirical Action Prior Distribution</td><td>---</td></tr>
             <tr><td>$B_1$</td><td>Broadcast Video</td><td>Frozen ResNet-18 + Temporal Average Pool</td><td>512</td></tr>
-            <tr><td>$B_2$</td><td>22-Player Kinematics</td><td>State MLP ($[x, y, v_x, v_y]$)</td><td>88</td></tr>
-            <tr><td>$B_3$</td><td>Video + State</td><td>Multimodal Fusion Bottleneck</td><td>600</td></tr>
+            <tr><td>$B_2$</td><td>Game State</td><td>Per-player network on $[x, y, v_x, v_y]$, averaged over players present</td><td>4 per player slot (up to 35)</td></tr>
+            <tr><td>$B_3$</td><td>Video + State</td><td>Multimodal Fusion Bottleneck</td><td>Video + state</td></tr>
             <tr><td>$B_4$</td><td>Video + State + Dyads</td><td>Flat pair features (distance, same team, relative speed), 595 pairs</td><td>1,785</td></tr>
             <tr><td>$B_5$</td><td>Video + State + Attention</td><td>Attention over player positions and velocities</td><td>---</td></tr>
           </tbody>

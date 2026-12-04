@@ -36,7 +36,7 @@
 * **Unified Modular Codebase (Identical Hyperparameters):**
   * $B0$ (Prior Floor): Uninformative statistical class distribution ($0.0677$).
   * $B1$ (Visual Only): Frozen ResNet-18 temporal pool ($0.1270$).
-  * $B2$ (State Only): 22-player coordinates + velocities ($0.1350$).
+  * $B2$ (State Only): player positions + velocities ($0.1350$).
   * $B3$ (Multimodal Fusion): Intermediate concatenation bottleneck ($0.1334$).
   * $B4$ (Flat Relational): flat pair features (distance, same team, relative speed), 595 pairs × 3 = 1,785 values ($0.1258$).
   * $B5$ (Attention Relational): attention over player positions and velocities ($0.1285$).

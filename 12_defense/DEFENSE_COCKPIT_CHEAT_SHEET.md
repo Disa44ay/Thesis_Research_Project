@@ -21,7 +21,7 @@ This study checks which data problems must be fixed, what a fused anticipation m
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | **B0** | Prior Statistical Floor | $0.0677 \pm 0.0041$ | $0.0752 \pm 0.0045$ | 0 / 5 | Uninformative class distribution baseline |
 | **B1** | Visual-Only (ResNet-18) | $0.1270 \pm 0.0102$ | $0.1395 \pm 0.0110$ | Baseline | Frozen visual baseline |
-| **B2** | State-Only (22-Player Kinematics) | $\mathbf{0.1350} \pm 0.0129$ | $0.1429 \pm 0.0067$ | 4 / 5 | Highest mAP10 mean, level with B3 |
+| **B2** | State-Only (positions and velocities) | $\mathbf{0.1350} \pm 0.0129$ | $0.1429 \pm 0.0067$ | 4 / 5 | Highest mAP10 mean, level with B3 |
 | **B3** | Multimodal Fusion (Vis + State) | $0.1334 \pm 0.0059$ | $\mathbf{0.1439} \pm 0.0062$ | 4 / 5 | Video and state fused; level with B2 |
 | **B4** | Flat Relations (Pairwise vectors) | $0.1258 \pm 0.0107$ | $0.1364 \pm 0.0110$ | 2 / 5 | Below B3 in the 5-fold means, not significant |
 | **B5** | Attention Relations (positions and velocities) | $0.1285 \pm 0.0060$ | $0.1402 \pm 0.0065$ | 2 / 5 | No gain over B3 |

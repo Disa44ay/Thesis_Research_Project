@@ -20,7 +20,7 @@ related:
 
 ## Decision
 
-1. Wording that the claim rules retire is removed from the live drafts and replaced with claim-rule sentences or text from the thesis report: scale dominance as an established cause, "462 dyads" and "1,848", frame-order or temporal "shuffle", "more than 95%", "2-layer GNN" (B5 is described as attention), "visual redundancy", and the Wilcoxon p = 0.0195 value, which the report does not give.
+1. Wording that the claim rules retire is removed from the live drafts and replaced with claim-rule sentences or text from the thesis report: scale dominance as an established cause, "462 dyads" and "1,848", frame-order or temporal "shuffle", "more than 95%", "2-layer GNN" (B5 is described as attention), the 22-player and 88-dimension game-state description (the report uses four values per player slot, up to 35 slots), "visual redundancy", and the Wilcoxon p = 0.0195 value, which the report does not give.
 2. Design guidelines and recommendations are replaced by the report's five limitations, or deleted. The report makes no recommendations.
 3. The B5 nine-match mean is 0.1409 in the live drafts (table mean 0.14094). The researcher confirmed this, which settles the 0.1409 vs 0.1410 difference left open in the v0.11.2 note.
 4. Related corrections made on the way:
@@ -37,7 +37,7 @@ related:
 
 The thesis report in `10_writing/overleaf_report/` is not changed.
 
-This closes the "Known open issues" list of [[14_decisions/2026-12-04 - Dropout Claim Corrected In Drafts And v0.11.2]].
+This supersedes the "Known open issues" list of [[14_decisions/2026-12-04 - Dropout Claim Corrected In Drafts And v0.11.2]].
 
 ## Left unchanged
 
@@ -56,4 +56,5 @@ Do not use the defence or publication drafts as they stand.
 - **Unsupported engineering claims** in the defence drafts and thesis reader: 4K video, latency and bandwidth figures, "teleportation" spikes, match quarantine, and deployment claims in the examiner playbook.
 - **Peer review simulation:** says the video features were "released officially with SoccerTrack v2", which the report does not support, and has checklist items ticked that were not checked.
 - The visualizer's numbers are made up and are now labelled so.
+- **Video branch.** Some drafts say ResNet-18 features are temporally average-pooled. The report says the video branch is one linear layer per time step.
 - The edited LaTeX drafts were not compiled. The local MiKTeX lacks `subcaption.sty` and `setspace.sty`, and nothing was installed.

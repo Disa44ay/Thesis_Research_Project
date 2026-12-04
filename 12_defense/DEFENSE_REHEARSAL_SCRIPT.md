@@ -47,7 +47,7 @@
 > 
 > * $B_0$ represents the empirical statistical floor—the prior distribution of action classes.*
 > * $B_1$ is the visual-only baseline, processing video clips through a frozen ResNet-18 temporal pooling backbone.*
-> * $B_2$ is the state-only baseline, consuming 22-player coordinates and instantaneous velocities ($88$ dimensions).*
+> * $B_2$ is the state-only baseline, consuming each player's position and velocity.*
 > * $B_3$ is multimodal fusion, combining visual features and coordinates through an intermediate bottleneck.*
 > * $B_4$ adds flat pair features (distance, same team, relative speed), 595 pairs × 3 = 1,785 values.*
 > * And $B_5$ adds attention over player positions and velocities."*

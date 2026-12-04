@@ -51,7 +51,7 @@ Given an observation window of $T=16$ frames ($1.06\text{s}$) prior to action on
 \begin{itemize}
     \item \textbf{$B_0$ (Floor)}: Statistical class prior distribution ($\text{mAP}_{10} = 0.0677$).
     \item \textbf{$B_1$ (Visual)}: Frozen ResNet-18 temporal pooling ($512$ dims).
-    \item \textbf{$B_2$ (State-Only)}: 22-player coordinates and velocities ($88$ dims).
+    \item \textbf{$B_2$ (State-Only)}: positions and velocities, four values per player slot, up to 35 slots.
     \item \textbf{$B_3$ (Multimodal)}: Bottleneck fusion of visual and state embeddings.
     \item \textbf{$B_4$ (Flat Relations)}: flat pair features (distance, same team, relative speed), 595 pairs $\times$ 3 = 1,785 values.
     \item \textbf{$B_5$ (Attention Relations)}: attention over player positions and velocities.

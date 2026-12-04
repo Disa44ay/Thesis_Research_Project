@@ -362,7 +362,7 @@
     </div>
 
     <!-- Slide 4: Controlled Spectrum B0 to B5 -->
-    <div class="slide" data-slide="4" data-notes="Explain the baseline spectrum. Same optimizer, same learning rate, same temporal window length. B0 is prior floor. B1 is frozen ResNet-18. B2 is 22-player tracking. B3 is multimodal fusion. B4 is flat relational. B5 is attention over player positions and velocities.">
+    <div class="slide" data-slide="4" data-notes="Explain the baseline spectrum. Same optimizer, same learning rate, same temporal window length. B0 is prior floor. B1 is frozen ResNet-18. B2 is game state only. B3 is multimodal fusion. B4 is flat relational. B5 is attention over player positions and velocities.">
       <span class="slide-tag">Slide 04 &bull; 04:00 - 05:30</span>
       <h2>Controlled Spectrum: Baselines $B_0$ to $B_5$</h2>
       <p style="margin-bottom: 20px;">Strict controlled evaluation: All models share identical temporal receptive fields ($T=16$), AdamW optimizers, and cross-entropy loss weights.</p>
@@ -378,7 +378,7 @@
         <tbody>
           <tr><td><strong>$B_0$</strong></td><td>Prior Floor</td><td>Empirical Class Distribution</td></tr>
           <tr><td><strong>$B_1$</strong></td><td>Broadcast Video</td><td>ResNet-18 + Temporal Avg Pool</td></tr>
-          <tr><td><strong>$B_2$</strong></td><td>22-Player Coordinates</td><td>Kinematic MLP ($[x, y, v_x, v_y]$)</td></tr>
+          <tr><td><strong>$B_2$</strong></td><td>Player Coordinates</td><td>Kinematic MLP ($[x, y, v_x, v_y]$)</td></tr>
           <tr><td><strong>$B_3$</strong></td><td>Video + Kinematics</td><td>Multimodal Fusion Bottleneck</td></tr>
           <tr><td><strong>$B_4$</strong></td><td>Video + State + Pairs</td><td>flat pair features (distance, same team, relative speed), 595 pairs × 3 = 1,785 values</td></tr>
           <tr><td><strong>$B_5$</strong></td><td>Video + State + Relations</td><td>Attention over player positions and velocities</td></tr>
