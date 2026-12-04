@@ -90,3 +90,8 @@ State helping action *recognition* is not new (e.g. SoccerNet-GAR, per the
 2026-10-06 literature note). The contribution is the controlled comparison for
 *anticipation* on SoccerTrack v2.
 [[31_defensibility_and_positioning/LITERATURE_GAP_2026-10]].
+
+## Decisions that cite this note
+
+- [[14_decisions/2026-10-01 - Build Order Follows RQ Dependency]]
+- [[14_decisions/2026-11-08 - Final Title And Research Questions]]

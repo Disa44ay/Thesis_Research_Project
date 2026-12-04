@@ -55,3 +55,8 @@ not architecture-conclusive. State this in the limitations
 
 Files: Drive `artifacts/n3_train/data_efficiency/` (manifest, logs, 20 result
 JSONs; a short `run_20261003_205114.log` looks like an aborted first attempt).
+
+## Decisions that cite this note
+
+- [[14_decisions/2026-11-09 - Abstract Appendix And Acknowledgments]]
+- [[14_decisions/2026-11-09 - Results Chapter Structure And Claim Wording]]

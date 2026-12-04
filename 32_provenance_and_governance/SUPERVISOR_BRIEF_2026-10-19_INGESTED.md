@@ -6,7 +6,7 @@ evidence: "document content REPORTED (researcher-supplied PDF, not independently
 sources:
   - "Supervisor_Brief_2026-10-19.pdf, supplied directly by the researcher 2026-11-01 (author line: 'WH-52 :: JP')"
 related:
-  - "[[WALKTHROUGH_2026-11-01]]"
+  - "[[WALKTHROUGH_2026-11-01.docx]]"
   - "[[AUDIT_TIMELINE_2026-11-01]]"
   - "[[29_results_and_evidence/MATCH_LEVEL_SIGNIFICANCE_N9]]"
   - "[[30_failures_and_fixes/BUG_NO_NORMALIZATION_STATE_RELATION_SCALE]]"

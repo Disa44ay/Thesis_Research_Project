@@ -303,11 +303,11 @@ The final thesis monograph is structured strictly to match the **East Delta Univ
 
 ### Cross-Workspace Master Links
 
--   Master Plain Walkthrough: [`Work/WALKTHROUGH_REVISED_SIMPLIFIED.md`](../Work/WALKTHROUGH_REVISED_SIMPLIFIED.md)
--   Interactive Master Guide: [`Work/MASTER_THESIS_RESEARCH_GUIDE_AND_WALKTHROUGH.html`](../Work/MASTER_THESIS_RESEARCH_GUIDE_AND_WALKTHROUGH.html)
--   Publication-Ready PDF: [`Work/MASTER_THESIS_RESEARCH_GUIDE_AND_WALKTHROUGH.pdf`](../Work/MASTER_THESIS_RESEARCH_GUIDE_AND_WALKTHROUGH.pdf)
--   Academic Framing & Defense Blueprint: [`Work/RESEARCH_FRAMING_CRITIQUE_AND_DEFENSE.md`](../Work/RESEARCH_FRAMING_CRITIQUE_AND_DEFENSE.md)
--   Venue Ranking & Acceptance Verdict: [`Work/publication/possibilieties_ranking_and_verdict.md`](../Work/publication/possibilieties_ranking_and_verdict.md)
+-   Master Plain Walkthrough: `Work/WALKTHROUGH_REVISED_SIMPLIFIED.md` (not in this repository)
+-   Interactive Master Guide: `Work/MASTER_THESIS_RESEARCH_GUIDE_AND_WALKTHROUGH.html` (not in this repository)
+-   Publication-Ready PDF: `Work/MASTER_THESIS_RESEARCH_GUIDE_AND_WALKTHROUGH.pdf` (not in this repository)
+-   Academic Framing & Defense Blueprint: `Work/RESEARCH_FRAMING_CRITIQUE_AND_DEFENSE.md` (not in this repository)
+-   Venue Ranking & Acceptance Verdict: `Work/publication/possibilieties_ranking_and_verdict.md` (not in this repository)
 
 ------------------------------------------------------------------------
 
@@ -317,4 +317,6 @@ The final thesis monograph is structured strictly to match the **East Delta Univ
         R07[Release 07 tag v0.7.0] --> R071[v0.7.1 corrections]
         R071 --> R08[v0.8.0] --> R09[v0.9.0] --> R10[v0.10.0] --> R11[v0.11.0]
         R11 --> D[[14_decisions/2026-12-04 - Public Release Structure v0.7.1 To v0.11.0]]
+        D --> D2[[14_decisions/2026-12-04 - Dead Links Marked And Result Notes Backlinked]]
+        R11 --> R111[v0.11.1 corrections] --> D3[[14_decisions/2026-12-04 - B4 Remove Video Probe Corrected And v0.11.1]]
         R11 --> R100[v1.0.0 planned]

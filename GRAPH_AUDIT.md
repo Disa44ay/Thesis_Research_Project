@@ -223,3 +223,7 @@ Validation status: **100% PASS (0 broken links).**
 # Graph Audit — v0.11.0 packaging note (2026-12-04)
 
 Tracked files at packaging: 590. Original commits attached since the previous release: 11. Wikilinks were not re-audited during packaging.
+
+# Graph Audit — v0.11.1 packaging note (2026-12-04)
+
+Tracked files at packaging: 592. Wikilinks and relative links were re-checked: see the v0.11.1 notes in [[VERSION_BRIEF]].

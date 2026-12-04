@@ -32,7 +32,7 @@ def plot_figure_1():
     
     models = ['B1 (Visual)', 'B2 (State)', 'B3 (Fusion)', 'B4 (+Flat Rel)', 'B5 (+GNN Rel)']
     zero_state = [0.0, -9.8, -7.5, -4.7, -5.5]
-    zero_visual = [-4.5, 0.0, -15.6, -0.3, -9.4]
+    zero_visual = [-4.5, 0.0, -15.6, -0.4, -9.4]
     shuffle_state = [0.0, 0.0, -14.3, -10.7, -12.8]
     shuffle_visual = [0.0, 0.0, -0.8, -0.1, 1.6]
     

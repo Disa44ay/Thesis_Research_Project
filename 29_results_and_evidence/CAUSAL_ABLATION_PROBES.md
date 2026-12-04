@@ -37,7 +37,7 @@ change from that baseline, averaged over the 5 folds:
 | B1 (visual-only) | — | −4.5% | — | — |
 | B2 (state-only) | −9.8% | — | — | — |
 | B3 (fusion) | −7.5% | −15.6% | −14.3% | −0.8% |
-| B4 (+flat relations) | −4.7% | −0.3% | −10.7% | −0.1% |
+| B4 (+flat relations) | −4.7% | −0.4% | −10.7% | −0.1% |
 | B5 (+graph relations) | −5.5% | −9.4% | −12.8% | +1.6% |
 
 **Re-derived independently 2026-10-28** from the raw per-fold CSV: all values
@@ -61,7 +61,7 @@ this correction.
   "information," a wrong state description actively misleads it.
 - Visual sensitivity is the opposite pattern: shuffling visual costs almost
   nothing in B3 (−0.8%) and B4 (−0.1%), while zeroing it costs much more
-  (B3 −15.6%). B4 barely reacts to perturbing visual *or* state (−0.3%,
+  (B3 −15.6%). B4 barely reacts to perturbing visual *or* state (−0.4%,
   −4.7%) — see the fusion-capacity note below for why.
 
 ## 2. Multiseed shuffle-ablation robustness (B4, B5; seeds 101–105)
@@ -145,3 +145,10 @@ re-derived)** — the underlying per-half sample CSVs and the `score_shift`
 statistic's exact definition were not pulled into this reconciliation pass.
 See [[29_results_and_evidence/GSR_ZERO_OFFSET_PIXEL_CHECK]] for the original,
 unrelated zero-offset check this extends.
+
+## Decisions that cite this note
+
+- [[14_decisions/2026-11-08 - Final Title And Research Questions]]
+- [[14_decisions/2026-11-08 - Research Questions Reframed To Three Diagnostic RQs]]
+- [[14_decisions/2026-11-09 - Abstract Appendix And Acknowledgments]]
+- [[14_decisions/2026-11-09 - Results Chapter Structure And Claim Wording]]

@@ -45,7 +45,7 @@ run (30 fold-runs), the B2–B5 retrain (20 fold-runs), and the ongoing
 diagnostic grid (13+ runs so far), roughly 63 training/evaluation runs
 have been executed in total. Supersedes this session's own derived
 ~35–45 hour GPU-time estimate in
-[[THESIS_INSTRUCTOR_SUMMARY_2026-11-01]], which was a lower bound computed
+[[THESIS_INSTRUCTOR_SUMMARY_2026-11-01.docx]], which was a lower bound computed
 from a single timed fold, not a measured total.
 
 ## Update 2026-11-09 — researcher-stated totals (supersede the 2026-11-02 CPU figure)

@@ -13,7 +13,7 @@ related:
   - "[[29_results_and_evidence/RESULTS_INDEX]]"
 ---
 
-# Version Brief — v0.11.0
+# Version Brief — v0.11.1
 
 ## Release 07 corrections - Release 07 Corrections (`v0.7.1`)
 
@@ -63,6 +63,16 @@ Period: 2026-11-03 to 2026-11-16. Notes written 2026-12-04.
 - Publication drafts in `11_publication/` and defense materials in `12_defense/`.
 - Not included: work after 2026-11-16 and generated `.zip` packages.
 - Entry points: `14_decisions/`, `29_results_and_evidence/RQ2_ANSWER.md`, `29_results_and_evidence/LOMO9_FULL_TABLE_AND_DROPOUT_PAIRED_2026-11-08.md`, the Release 11 spine in `KNOWLEDGE_GRAPH.md`.
+
+## Release 11 corrections (`v0.11.1`)
+
+Period: 2026-12-04.
+
+- Dead links are removed. Files that are not in the repository are marked "(not in this repository)".
+- Result notes now list the decision notes that cite them.
+- B4 "remove video" probe corrected from -0.3% to -0.4%. The conclusion is unchanged.
+- Known open issues, including unsupported figures in `MASTER_PORTAL.html`, are listed in `14_decisions/2026-12-04 - B4 Remove Video Probe Corrected And v0.11.1.md`.
+- Wikilinks resolve in Obsidian. GitHub shows them as plain text.
 
 ---
 

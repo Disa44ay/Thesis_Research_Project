@@ -70,3 +70,4 @@ notebooks. See [[VERSION_BRIEF]] and [[START_HERE]].
 | Release 09 | v0.9.0 | 2026-11-01 | B2-B5 Retrain on Normalized Inputs |
 | Release 10 | v0.10.0 | 2026-11-01 to 2026-11-02 | Full-History Audit and Instructor Deliverables |
 | Release 11 | v0.11.0 | 2026-11-03 to 2026-11-16 | Diagnostic Reframing, Thesis Report and Defense |
+| Release 11 corrections | v0.11.1 | 2026-12-04 | Link, Decision Trace and Probe Value Corrections |

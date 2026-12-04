@@ -88,3 +88,10 @@ zero (B1 vs B2, B1 vs B3) and which seven do not.
 
 n = 9 is still small; this is suggestive, not confirmatory, evidence for
 RQ1's direction and continues to show no support for RQ2.
+
+## Decisions that cite this note
+
+- [[14_decisions/2026-11-08 - Final Title And Research Questions]]
+- [[14_decisions/2026-11-08 - Research Questions Reframed To Three Diagnostic RQs]]
+- [[14_decisions/2026-11-09 - Abstract Appendix And Acknowledgments]]
+- [[14_decisions/2026-11-09 - Results Chapter Structure And Claim Wording]]

@@ -103,3 +103,7 @@ is meant.
 27 events in the whole dataset; 3 to 7 per test fold. Its AP is near zero for
 every variant under the official scorer (0.010 to 0.023). mAP9 is reported for
 this reason.
+
+## Decisions that cite this note
+
+- [[14_decisions/2026-11-09 - Results Chapter Structure And Claim Wording]]
