@@ -169,3 +169,42 @@ for state/relation channels), and — explicitly — what is *not* yet
 answered (whether relation-aware modelling's apparent regression after the
 fix means anything, which stays open pending a running diagnostic
 notebook).
+
+------------------------------------------------------------------------
+
+## Release 10 spine (added 2026-11-01/02) — full-history audit and instructor deliverables
+
+    flowchart TD
+        RT[[29_results_and_evidence/B2_B5_RETRAIN_2026-11-01]] --> AT[[AUDIT_TIMELINE_2026-11-01]]
+        AT --> IC[[INSTRUCTOR_CRITIQUE_2026-11-01]]
+        IC --> PVR[[PUBLISHER_VALUE_REVIEW_2026-11-01]]
+        IC --> TDP[[TWO_DAY_PLAN_2026-11-01]]
+        AT --> WT[WALKTHROUGH_2026-11-01.docx]
+        AT --> IS[THESIS_INSTRUCTOR_SUMMARY_2026-11-01.docx]
+        SB[[32_provenance_and_governance/SUPERVISOR_BRIEF_2026-10-19_INGESTED]] --> WT
+
+Release 10 hubs
+
+-   [[AUDIT_TIMELINE_2026-11-01]] — full sourced chronology, topic selection
+    (2026-08-10) through the fold-0 diagnostics screening grid (2026-11-01)
+-   [[INSTRUCTOR_CRITIQUE_2026-11-01]] — supervisor-style critique per major
+    decision, plus the closable-gap verdict (multi-fold confirmation of the
+    EXP_C relation-dropout finding)
+-   [[PUBLISHER_VALUE_REVIEW_2026-11-01]] — peer-reviewer-style assessment
+-   [[TWO_DAY_PLAN_2026-11-01]] — feasibility-filtered next-action plan
+-   `WALKTHROUGH_2026-11-01.docx` / `THESIS_INSTRUCTOR_SUMMARY_2026-11-01.docx`
+    — instructor-facing documents built from the above (not vault markdown,
+    not wikilink-resolvable; delivered to the researcher directly)
+-   [[32_provenance_and_governance/SUPERVISOR_BRIEF_2026-10-19_INGESTED]] —
+    cross-check of the researcher's own 2026-10-19 supervisor brief against
+    this vault's VERIFIED record; surfaces the B5 relation-branch redundancy
+    detail and the still-unresolved GSR 18-half alignment discrepancy
+
+What this spine answers that Release 09's didn't: the full defensible
+history in one chronological document, an instructor-grade critique of
+every major decision with a named closable gap, whether the project's
+current results carry any publisher/reviewer value as-is, and a concrete
+next two days of work — plus independent confirmation that the 2026-10-19
+supervisor brief's own plan (re-test at n=9, normalize the inputs, re-run
+borderline multiseed checks) was in fact executed, item for item, over the
+following two weeks.

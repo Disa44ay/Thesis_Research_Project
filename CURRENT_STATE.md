@@ -8,6 +8,8 @@ related:
   - "[[31_defensibility_and_positioning/OPEN_ITEMS]]"
   - "[[29_results_and_evidence/RESULTS_INDEX]]"
   - "[[29_results_and_evidence/B2_B5_RETRAIN_2026-11-01]]"
+  - "[[AUDIT_TIMELINE_2026-11-01]]"
+  - "[[32_provenance_and_governance/SUPERVISOR_BRIEF_2026-10-19_INGESTED]]"
 ---
 
 # Current State (Release 07, as of 2026-10-14)
@@ -72,12 +74,48 @@ the workbook's text sheets, and `handout.pdf` lag behind this note.
   so its not defensible"). A diagnostic notebook
   (`N3_B4_Diagnostics_T4.ipynb`) is running to test this.
   [[14_decisions/2026-11-01 - No Defensible Claim On B4-B5 Relations Regression Yet]]
+- **Clarified 2026-11-02**: that diagnostic notebook's experiments test
+  B4's scale-dominance mechanism specifically; they do not address B5's
+  separate, named redundancy-with-state problem, which remains entirely
+  unaddressed. See [[29_results_and_evidence/B2_B5_RETRAIN_2026-11-01]]'s
+  2026-11-02 clarification.
 - **Do not cite RQ2's "no overall gain from relations" finding below as
   now contradicted or confirmed by this retrain** — both the original
   finding and this retrain's correlation stand side by side until the
   diagnostic resolves either way.
 - One infra incident during the run (a fold's files lost on Drive sync,
   caught and re-run) — [[30_failures_and_fixes/BUG_COLAB_DRIVE_FUSE_WRITE_VERIFICATION]].
+
+## Update 2026-11-01/02 (Release 10 — full-history audit & instructor deliverables)
+
+- Full sourced chronology, instructor-style critique, publisher/reviewer
+  value review, and a feasibility-filtered 2-day plan were produced from
+  the vault's own record: [[AUDIT_TIMELINE_2026-11-01]],
+  [[INSTRUCTOR_CRITIQUE_2026-11-01]], [[PUBLISHER_VALUE_REVIEW_2026-11-01]],
+  [[TWO_DAY_PLAN_2026-11-01]].
+- Two instructor-facing documents delivered to the researcher:
+  `THESIS_INSTRUCTOR_SUMMARY_2026-11-01.docx` (one-pager, revised to state
+  what's currently proven vs. novel) and `WALKTHROUGH_2026-11-01.docx` (5–10
+  page internal reference, full project history, architecture, and an
+  explicit before/tested/now progression against the researcher's own
+  2026-10-19 supervisor brief).
+- **Closable gap named**: multi-fold confirmation of the EXP_C
+  relation-dropout finding (p=0.4 raises B4 fold-0 test mAP10 from 0.1121
+  to 0.1497 while *shrinking* the train/test gap) is the single
+  highest-leverage, lowest-cost next step — not yet run.
+- The researcher's 2026-10-19 supervisor brief was ingested and
+  cross-checked: everything it claimed as findings matches this vault's
+  VERIFIED notes exactly, and its own plan (re-test at n=9, normalize the
+  inputs, re-run borderline multiseed checks) is independently confirmed
+  executed over the following two weeks. One new detail it supplied, not
+  previously in this vault: B5's relation branch is redundant with the
+  state branch (a different failure mode from B4's scale-dominance).
+  [[32_provenance_and_governance/SUPERVISOR_BRIEF_2026-10-19_INGESTED]]
+- **Not resolved, flagged for the researcher**: the brief claims complete
+  18-half GSR alignment confirmation; this vault's own
+  [[29_results_and_evidence/GSR_ZERO_OFFSET_PIXEL_CHECK]] is more hedged
+  (9/18 halves supportive, two documented counterexample halves). Does not
+  change the Confirmed section above pending that clarification.
 
 ## Previous state
 

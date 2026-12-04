@@ -198,6 +198,6 @@ Duplicate-stem check: unchanged (`CURRENT_STATE`, pre-existing).
 
 Validation status: PASS with the 9 known exceptions (`04_literature/RELATED_WORK_MATRIX.md`, carried over unchanged from Release 05 and Release 07).
 
-# Graph Audit — v0.9.0 packaging note (2026-12-04)
+# Graph Audit — v0.10.0 packaging note (2026-12-04)
 
-Tracked files at packaging: 431. Original commits attached since the previous release: 11. Wikilinks were not re-audited during packaging.
+Tracked files at packaging: 438. Original commits attached since the previous release: 28. Wikilinks were not re-audited during packaging.

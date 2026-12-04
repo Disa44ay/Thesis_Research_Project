@@ -13,7 +13,7 @@ related:
   - "[[29_results_and_evidence/RESULTS_INDEX]]"
 ---
 
-# Version Brief — v0.9.0
+# Version Brief — v0.10.0
 
 ## Release 07 corrections - Release 07 Corrections (`v0.7.1`)
 
@@ -42,6 +42,15 @@ Period: 2026-11-01. Notes written 2026-12-04.
 - The vault records the same model ranking, with every change inside the original run's noise.
 - No claim yet on the B4/B5 relations result at this point.
 - Entry points: `29_results_and_evidence/B2_B5_RETRAIN_2026-11-01.md`, `30_failures_and_fixes/`, the Release 09 spine in `KNOWLEDGE_GRAPH.md`.
+
+## Release 10 - Full-History Audit and Instructor Deliverables (`v0.10.0`)
+
+Period: 2026-11-01 to 2026-11-02. Notes written 2026-12-04.
+
+- Full chronological audit, instructor-style critique, publisher value review and two-day plan.
+- Supervisor brief of 2026-10-19 cross-checked against the vault.
+- B5 redundancy recorded as a limitation.
+- Entry points: `AUDIT_TIMELINE_2026-11-01.md`, `INSTRUCTOR_CRITIQUE_2026-11-01.md`, the Release 10 spine in `KNOWLEDGE_GRAPH.md`.
 
 ---
 

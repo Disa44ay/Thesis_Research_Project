@@ -102,10 +102,11 @@ Research OS Release 07. Release 06's reserved "N1–N5 release" is this one; N5
 was never separately scoped, and its parts (aggregation, data-efficiency,
 alignment check) ran as N4 and standalone notebooks.
 
-# Version History — Additions through v0.9.0 (written 2026-12-04)
+# Version History — Additions through v0.10.0 (written 2026-12-04)
 
 | Public release | Version | Historical basis | Milestone |
 |---|---|---|---|
 | Release 07 corrections | v0.7.1 | 2026-10-14 package plus the 2026-10-27/28 vault reconciliation | Release 07 Corrections |
 | Release 08 | v0.8.0 | 2026-10-28 to 2026-11-01 | Post-Release Verification |
 | Release 09 | v0.9.0 | 2026-11-01 | B2-B5 Retrain on Normalized Inputs |
+| Release 10 | v0.10.0 | 2026-11-01 to 2026-11-02 | Full-History Audit and Instructor Deliverables |
