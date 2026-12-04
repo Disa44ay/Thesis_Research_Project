@@ -39,6 +39,8 @@
 | 3 | 118578, 128057 |
 | 4 | 117093 |
 
+Source: [report table `tab:matches`](../archive/vault/10_writing/overleaf_report/chapters/03_methodology.tex).
+
 ## Code
 
 - [N2_visual_features](../notebooks/2_video_features/N2_visual_features.ipynb), [N2_v12_132877_extract](../notebooks/2_video_features/N2_v12_132877_extract.ipynb) with [n2_v12.py](../code/pipeline/n2_v12.py)

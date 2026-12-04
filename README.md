@@ -12,6 +12,8 @@ Read this page top to bottom for the short version. Each section links to a long
 | What does the fused model use from each input? | Video as general context. The information about the current moment comes from player positions. | Remove, replace and player-removal probes |
 | Do player-to-player relations help? | It depends on the encoder. A flat pair-feature encoder is significantly worse than no relations; dropout brings it back to their level. Learned attention is not different from no relations. | 9-match test, p < 0.02; dropout p = 0.028 |
 
+Source: [report table `tab:res_summary`](archive/vault/10_writing/overleaf_report/chapters/04_results.tex).
+
 These findings hold for one dataset of 9 matches, at about 1.5M parameters, with one training seed.
 
 ## The journey
@@ -87,6 +89,8 @@ Release v1.2 changed what a frame index means. We [started a separate track](arc
 | Ball track | Interpolated between events, so it points at the next one | [Never a model input](archive/vault/14_decisions/2026-09-24%20-%20D4%20Ball%20Track%20Excluded%20From%20Inputs.md) |
 | Bad player cells | Far off the pitch, or a surplus player outside it | Masked by rule |
 
+Source: [report table `tab:audit`](archive/vault/10_writing/overleaf_report/chapters/03_methodology.tex).
+
 One decision we reversed: match 132877 was [quarantined](archive/vault/14_decisions/2026-09-22%20-%20Match%20132877%20Quarantined%20In%20N1.md) on the old release, then [released](archive/vault/14_decisions/2026-09-29%20-%20Held%20Matches%20Option%20B.md) on v1.2. That was a judgment on evidence after a test was corrected, and one 12-frame residual is still unexplained.
 
 The cleaning code, [`preprocess_v12.py` lines 60 to 65](code/pipeline/preprocess_v12.py#L60-L65):
@@ -154,6 +158,8 @@ More: [inputs and folds](docs/04-inputs-and-folds.md).
 | B4 | B3 and flat pair features | 0.1258 ± 0.0107 | 0.1364 ± 0.0110 |
 | B5 | B3 and player attention | 0.1285 ± 0.0060 | 0.1402 ± 0.0065 |
 
+Source: [report table `tab:res_main`](archive/vault/10_writing/overleaf_report/chapters/04_results.tex).
+
 Main protocol, mean and standard deviation over 5 folds.
 
 <picture>
@@ -189,6 +195,8 @@ More: [six models and the first run](docs/05-models-and-first-run.md).
 | B4 | 0.1258 | 0.1204 |
 | B5 | 0.1285 | 0.1268 |
 
+Source: [report table `tab:res_retrain`](archive/vault/10_writing/overleaf_report/chapters/04_results.tex).
+
 The order stayed B2, B3, B5, B4. We [claim nothing about why](archive/vault/14_decisions/2026-11-01%20-%20No%20Defensible%20Claim%20On%20B4-B5%20Relations%20Regression%20Yet.md) B4 and B5 did not improve.
 
 More: [the missing normalization](docs/06-normalization-and-second-run.md).
@@ -203,6 +211,8 @@ Fused model B3, change in mAP10 at test time:
 |---|---|---|
 | Video | -15.6% | -0.8% |
 | Game state | -7.5% | -14.3% |
+
+Source: [report table `tab:res_probes`](archive/vault/10_writing/overleaf_report/chapters/04_results.tex).
 
 - The model needs video to be there, but barely notices when it comes from another moment.
 - A wrong game state hurts almost as much as having no video.
@@ -222,6 +232,8 @@ Relations, nine leave-one-match-out folds, normalized inputs:
 | B4, flat | 0.1229 |
 | B4 with dropout 0.4 | 0.1374 |
 | B5, attention | 0.1409 |
+
+Source: [report tables `tab:res_lomo` and `tab:res_lomo_tests`](archive/vault/10_writing/overleaf_report/chapters/04_results.tex).
 
 - B4 is significantly worse than B3 and B5. B5 and B3 do not differ significantly.
 - Dropout improves B4 on 8 of 9 matches (t test p = 0.028, exact Wilcoxon p = 0.055).
@@ -243,6 +255,8 @@ The first two research questions asked whether state helps over video and whethe
 | The flat encoder is significantly worse in the 9-match test | Relations hurt |
 | The cause of that weakness is not isolated | Input scale caused it |
 
+Source: [claim wording rules](archive/vault/31_defensibility_and_positioning/CLAIM_WORDING_RULES.md).
+
 Limits: 9 matches from one dataset; tracking data never audited for accuracy; one frozen backbone; one seed per fold (a repeat of B3 moved by up to 0.009 on a fold).
 
 More: [claims, limits and open work](docs/08-claims-and-open-work.md).
@@ -260,6 +274,8 @@ About 40 hours of A100 GPU, 80 hours of T4 GPU and 220 hours of CPU, for about 6
 | Equal inputs for B4 and B5 | B4 gets team membership, B5 does not |
 | Several seeds | One training per model per fold |
 | More data | Score still rising at 100% of training matches |
+
+Source: [report table `tab:future_work`](archive/vault/10_writing/overleaf_report/chapters/05_conclusion.tex).
 
 [Back to contents](#contents)
 

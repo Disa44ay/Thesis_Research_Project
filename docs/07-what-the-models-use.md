@@ -11,9 +11,11 @@ Fused model B3, change in mAP10 at test time:
 | Video | -15.6% | -0.8% |
 | Game state | -7.5% | -14.3% |
 
+Source: [report table `tab:res_probes`](../archive/vault/10_writing/overleaf_report/chapters/04_results.tex).
+
 - The model needs video to be there, but barely notices when it comes from another moment.
 - A wrong game state hurts almost as much as having no video.
-- One cell was later [corrected from -0.3% to -0.4%](../archive/vault/14_decisions/2026-12-04%20-%20B4%20Remove%20Video%20Probe%20Corrected%20And%20v0.11.1.md).
+- A cell outside this table, B4's remove-video change, was later [corrected from -0.3% to -0.4%](../archive/vault/14_decisions/2026-12-04%20-%20B4%20Remove%20Video%20Probe%20Corrected%20And%20v0.11.1.md).
 
 ## Removing players
 
@@ -26,6 +28,8 @@ Fused model B3, change in mAP10 at test time:
 - B1 never reads the game state and stays flat, so the probe changes only the game state.
 - These probes ran on the first-run models.
 
+Source: [report table `tab:app_dose`](../archive/vault/10_writing/overleaf_report/back_matter/02_appendix.tex).
+
 ## Relations
 
 Nine leave-one-match-out folds, normalized inputs:
@@ -37,12 +41,16 @@ Nine leave-one-match-out folds, normalized inputs:
 | B4 with dropout 0.4 | 0.1374 |
 | B5, attention | 0.1409 |
 
+Source: [report tables `tab:res_lomo` and `tab:res_lomo_tests`](../archive/vault/10_writing/overleaf_report/chapters/04_results.tex).
+
 | Comparison | Mean difference | Matches ahead | t test p | Wilcoxon p |
 |---|---|---|---|---|
 | B3 minus B4 | +0.0118 | 7 of 9 | 0.019 | 0.020 |
 | B5 minus B4 | +0.0181 | 8 of 9 | 0.012 | 0.008 |
 | B5 minus B3 | +0.0062 | 6 of 9 | 0.216 | 0.203 |
 | B4 with dropout minus B4 | +0.0145 | 8 of 9 | 0.028 | 0.055 |
+
+Source: [report tables `tab:res_lomo` and `tab:res_lomo_tests`](../archive/vault/10_writing/overleaf_report/chapters/04_results.tex).
 
 - B4 is significantly worse than B3 and B5. B5 and B3 do not differ significantly.
 - The dropout rate was chosen on a fold that shares two of these matches.

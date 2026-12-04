@@ -19,11 +19,14 @@ The first two questions asked whether state helps over video and whether relatio
 | The flat encoder is significantly worse in the 9-match test | Relations hurt |
 | The cause of that weakness is not isolated | Input scale caused it |
 
+Source: [claim wording rules](../archive/vault/31_defensibility_and_positioning/CLAIM_WORDING_RULES.md).
+
 ## Limits
 
 - 9 matches from one dataset.
 - Tracking data never audited for accuracy.
-- One frozen video backbone, about 1.5M parameters.
+- One frozen video backbone.
+- One model size, about 1.5M parameters.
 - One seed per fold. A repeat of B3 moved by up to 0.009 on a single fold.
 
 ## Open work
@@ -40,9 +43,13 @@ The first two questions asked whether state helps over video and whether relatio
 | Safe use of the ball | A leak-free version was not tested |
 | Game-state accuracy | Visual checks only |
 
+Source: [report table `tab:future_work`](../archive/vault/10_writing/overleaf_report/chapters/05_conclusion.tex).
+
 ## Compute
 
 About 40 hours of A100 GPU, 80 hours of T4 GPU and 220 hours of CPU.
+
+Source: [report table `tab:app_code`](../archive/vault/10_writing/overleaf_report/back_matter/02_appendix.tex).
 
 ## Closing the report
 

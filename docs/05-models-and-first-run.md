@@ -25,6 +25,8 @@
 | Width | 128, 4 attention heads |
 | Encoder and decoder layers | 4 and 2 |
 
+Source: [report table `tab:hyper`](../archive/vault/10_writing/overleaf_report/chapters/03_methodology.tex).
+
 ## First run
 
 <picture>
@@ -41,6 +43,8 @@
 | B4, flat relations | 1,587,535 | 0.1258 ± 0.0107 | 0.1364 ± 0.0110 |
 | B5, attention | 1,531,855 | 0.1285 ± 0.0060 | 0.1402 ± 0.0065 |
 
+Source: [report table `tab:ladder`](../archive/vault/10_writing/overleaf_report/chapters/03_methodology.tex), [report table `tab:res_main`](../archive/vault/10_writing/overleaf_report/chapters/04_results.tex).
+
 The official SoccerNet scorer was run [as a labelled reference](../archive/vault/14_decisions/2026-10-01%20-%20Official%20Scorer%20As%20Labelled%20Reference%20Only.md):
 
 | Model | Main protocol | Official, fold mean | Official, pooled |
@@ -50,6 +54,8 @@ The official SoccerNet scorer was run [as a labelled reference](../archive/vault
 | B3 | 0.1334 | 0.1435 | 0.1317 |
 | B4 | 0.1258 | 0.1389 | 0.1331 |
 | B5 | 0.1285 | 0.1411 | 0.1293 |
+
+Source: [report table `tab:res_official`](../archive/vault/10_writing/overleaf_report/chapters/04_results.tex).
 
 Both scorers put B2 first. Below that the order changes with the scorer, so no ranking among the others is stable.
 

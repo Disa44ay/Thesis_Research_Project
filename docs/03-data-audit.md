@@ -26,6 +26,8 @@
 | Players far off the pitch | Cells just outside the lines are real players, so only extreme ones are treated | [Masked by rule](../archive/vault/14_decisions/2026-09-24%20-%20D5%20Off-Pitch%20Rule%20R4.md) |
 | Boxes from the new `mot/` folder | Same detections the game state was built from | [Not used](../archive/vault/14_decisions/2026-09-23%20-%20MOT%20Boxes%20Not%20Used%20As%20Input.md) |
 
+Source: [report table `tab:audit`](../archive/vault/10_writing/overleaf_report/chapters/03_methodology.tex).
+
 ## One decision we reversed
 
 - Match 132877 was [quarantined](../archive/vault/14_decisions/2026-09-22%20-%20Match%20132877%20Quarantined%20In%20N1.md) on the old release.

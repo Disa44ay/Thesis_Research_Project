@@ -28,9 +28,11 @@
 | B4 | 0.1258 | 0.1204 |
 | B5 | 0.1285 | 0.1268 |
 
+Source: [report table `tab:res_retrain`](../archive/vault/10_writing/overleaf_report/chapters/04_results.tex).
+
 The order stayed B2, B3, B5, B4.
 
-We [claim nothing about why](../archive/vault/14_decisions/2026-11-01%20-%20No%20Defensible%20Claim%20On%20B4-B5%20Relations%20Regression%20Yet.md) B4 and B5 did not improve. A correlation is not an isolated test.
+We [claim nothing about why](../archive/vault/14_decisions/2026-11-01%20-%20No%20Defensible%20Claim%20On%20B4-B5%20Relations%20Regression%20Yet.md) B4 and B5 did not improve, because no isolated test separated the possible causes.
 
 ## What broke
 

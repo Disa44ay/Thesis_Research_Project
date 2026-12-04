@@ -2,7 +2,7 @@
 
 [Roadmap](../README.md) | [Previous: Claims, limits and open work](08-claims-and-open-work.md)
 
-The code segments that decided something. Each is copied from the file named above it.
+Code segments tied to a decision or a bug. Each is copied from the file named above it.
 
 ## 1. A file is used only if it matches the lock
 
