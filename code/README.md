@@ -19,7 +19,7 @@ The shared Python modules. The notebooks that import them are in [notebooks/](..
 |---|---|
 | [common.py](pipeline_v1_0/common.py) | Shared module for the first acquisition and feature notebooks |
 
-The v1.0 track was replaced after the dataset changed under it. See
+The dataset changed from v1.0 to v1.2, so a separate v1.2 track was started and the v1.0 track was left as it was. See
 [D1 Separate v1.2 Track](<../archive/vault/14_decisions/2026-09-24 - D1 Separate v1.2 Track.md>).
 
 ## Are these the files that ran
