@@ -246,7 +246,7 @@
         </div>
       </div>
       <div class="q-text">
-        "You used a frozen ResNet-18 with temporal average pooling as your visual backbone. Isn't your video result simply an artifact of using a weak, outdated 2D backbone rather than an end-to-end 3D ConvNet or a Video Swin Transformer?"
+        "You used a frozen ResNet-18 as your visual backbone. Isn't your video result simply an artifact of using a weak, outdated 2D backbone rather than an end-to-end 3D ConvNet or a Video Swin Transformer?"
       </div>
       <textarea class="answer-box" placeholder="Draft your spoken defense answer here..."></textarea>
       <div class="q-actions">
@@ -309,10 +309,10 @@
       </div>
       <div class="model-answer" id="model-4">
         <h4>Model Defense Rebuttal</h4>
-        <p><em>"We implemented two strict pre-flight integrity audits:"</em></p>
+        <p><em>"What we checked:"</em></p>
         <ul>
-          <li><strong>GSR Homography Projection Audit:</strong> We cross-projected tracking coordinates back into the camera video frame space using the calibrated camera homography matrices. We confirmed sub-second alignment with an exact <strong>0.0s offset across 14 of 18 match halves</strong>.</li>
-          <li><strong>Formal Quarantine:</strong> For the uncalibrated Match 132877 Half 1 (which showed an unexplained residual offset), we quarantined the data to guarantee that synchronization drift could not contaminate our baseline evaluations.</li>
+          <li><strong>Alignment:</strong> The video start offset is about 1 s in 14 of 20 halves and absent in 6, so each half is aligned on the video's own frame clock. On two halves, image sharpness inside the game-state player boxes peaks at zero shift. Two night halves still look misaligned.</li>
+          <li><strong>Cleaning and exclusion:</strong> A player cell is masked if it lies more than 5 m outside the pitch or its team has more than 11 players present. Windows with a flagged frame are dropped (44 of 9,972); frames are never deleted. Match 132831 is excluded because two of its calibration keypoints are swapped.</li>
         </ul>
         <div class="score-buttons">
           <span class="score-label">Self-Assessment:</span>

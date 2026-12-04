@@ -59,5 +59,5 @@ This study checks which data problems must be fixed, what a fused anticipation m
 ## 5. Dataset & Pipeline Provenance
 * **Dataset:** SoccerTrack v2 (Pinned commit `325bd4c5`, Lock SHA `12384556...0767ab`).
 * **Instances:** 9 matches, 18 halves, 9,928 clean windows.
-* **Rule R4:** Clamped pitch boundaries ($[0, 105]\text{m} \times [0, 68]\text{m}$) eliminating false tracking spikes.
-* **GSR Calibration:** Camera homography cross-projection confirmed sub-second temporal alignment ($0.0\text{s}$ peak offset across 14/18 halves).
+* **Off-pitch rule:** A player cell is masked if it lies more than 5 m outside the pitch or its team has more than 11 players present. Windows with a flagged frame are dropped (44 of 9,972); frames are never deleted.
+* **Alignment:** The video start offset is about 1 s in 14 of 20 halves and absent in 6, so each half is aligned on the video's own frame clock. On two halves, image sharpness inside the game-state player boxes peaks at zero shift. Two night halves still look misaligned. Match 132831 is excluded because two of its calibration keypoints are swapped.

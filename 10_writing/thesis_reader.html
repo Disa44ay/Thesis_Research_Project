@@ -269,9 +269,9 @@
 
       <!-- Header / Title -->
       <header class="thesis-meta">
-        <h1 class="thesis-title">State Over Pixels</h1>
+        <h1 class="thesis-title">Positions Over Pixels?</h1>
         <div style="font-size: 1.3rem; font-weight: 600; color: #94a3b8; margin-bottom: 16px;">
-          Data Pitfalls, Modality Use and Relation Encoding in Ball Action Anticipation
+          What a Fused Model Uses to Anticipate Football Actions
         </div>
         <div class="thesis-author">Candidate: [Your Name] &bull; Supervisor: [Supervisor Name]</div>
         <div class="thesis-inst">Department of Computer Science & Engineering &bull; East Delta University</div>
@@ -281,7 +281,7 @@
       <section id="abstract" class="abstract-box">
         <h3>Abstract</h3>
         <p>
-          Anticipating high-speed, multi-agent actions in broadcast sports is a foundational challenge at the intersection of computer vision and spatio-temporal modeling. While recent literature widely presumes that multimodal fusion—combining high-capacity visual backbones with geometric player tracking and relational Graph Neural Networks (GNNs)—is strictly advantageous, the actual functional contributions of these modalities remain poorly understood. In this work, we present a systematic empirical and causal diagnosis of multimodal fusion for short-horizon Ball Action Anticipation (BAA) on the benchmark SoccerTrack v2 dataset across 9,928 multi-camera instances.
+          Anticipating high-speed, multi-agent actions in broadcast sports is a foundational challenge at the intersection of computer vision and spatio-temporal modeling. While recent literature widely presumes that multimodal fusion—combining high-capacity visual backbones with geometric player tracking and relational Graph Neural Networks (GNNs)—is strictly advantageous, the actual functional contributions of these modalities remain poorly understood. In this work, we present a systematic empirical and causal diagnosis of multimodal fusion for short-horizon Ball Action Anticipation (BAA) on the benchmark SoccerTrack v2 dataset across 9,928 windows.
         </p>
         <p>
           We compare a controlled spectrum of baseline architectures ($B_0$–$B_5$). Removing the video costs 15.6% mAP10, but replacing it with a nearby window's video costs only 0.8%; replacing the game state costs 14.3%. Video works as general scene context; the moment-specific information comes from the game state. The 5-fold ceiling is p = 0.0625; in a separate 9-fold leave-one-match-out experiment with matched normalization, B4 is significantly worse than B3 (t-test p = 0.0191) and than B5 (p = 0.0119); B3 vs B5 is not significant. The mechanism is not isolated. Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above. No overall gain at this model scale (~1.5M parameters); DRIVE and TACKLE gain under both scorers.
@@ -295,7 +295,7 @@
       <section id="ch1">
         <h2 class="chapter-heading">Chapter 1 &mdash; Introduction & Problem Formulation</h2>
         <p>
-          Anticipating actions before their physical onset is fundamental to autonomous systems operating in dynamic, adversarial, multi-agent environments. In team sports analytics, forecasting actions—such as a pass, tackle, or shot—within a short anticipatory window ($\tau \in [0.5\text{s}, 1.5\text{s}]$) enables automated tactical profiling, player decision evaluation, and live predictive broadcasting.
+          Anticipating actions before they happen is useful in team sports analytics. From the last 30 seconds of a match, the model predicts every ball action in the next 5 seconds.
         </p>
         <p>
           Unlike retrospective action spotting, which identifies an event at the instant of physical execution ($t = t_0$) when high-salience visual cues are readily observable, action anticipation operates under significant uncertainty. The model must forecast future intent strictly from subtle spatio-temporal precursors.
@@ -340,18 +340,18 @@
       <section id="ch3">
         <h2 class="chapter-heading">Chapter 3 &mdash; Methodology & Experimental Rigor</h2>
         <p>
-          To isolate representation and architecture effects, all experiments are conducted on SoccerTrack v2 across 9,928 multi-camera anticipation windows pinned under commit SHA <code>325bd4c5</code>.
+          To isolate representation and architecture effects, all experiments are conducted on SoccerTrack v2 across 9,928 anticipation windows, pinned at commit SHA <code>325bd4c5</code>.
         </p>
         <h3 class="section-heading">3.1 Pre-Flight Data Hygiene Protocols</h3>
         <ul>
-          <li><strong>Rule R4 Boundary Clamping:</strong> Coordinates are bounded to pitch dimensions $[0, 105]\text{m} \times [0, 68]\text{m}$, eliminating non-physical tracking teleportation spikes at camera edges.</li>
-          <li><strong>GSR Temporal Cross-Projection:</strong> Homography projection verifies exact sub-second temporal alignment ($0.0\text{s}$ offset across 14/18 halves).</li>
-          <li><strong>Formal Quarantine:</strong> Uncalibrated Match 132877 Half 1 is quarantined from evaluation.</li>
+          <li><strong>Off-pitch rule:</strong> A player cell is masked if it lies more than 5 m outside the pitch or its team has more than 11 players present. Windows with a flagged frame are dropped (44 of 9,972); frames are never deleted.</li>
+          <li><strong>Alignment:</strong> The video start offset is about 1 s in 14 of 20 halves and absent in 6, so each half is aligned on the video's own frame clock. On two halves, image sharpness inside the game-state player boxes peaks at zero shift. Two night halves still look misaligned.</li>
+          <li><strong>Excluded match:</strong> Match 132831 is excluded because two of its calibration keypoints are swapped.</li>
         </ul>
 
         <h3 class="section-heading">3.2 The Controlled Baseline Spectrum ($B_0$ to $B_5$)</h3>
         <p>
-          All models share identical temporal receptive fields ($T=16$ frames, $1.06\text{s}$), AdamW optimizers, and loss weighting:
+          All learned models use the same 150-step window, AdamW (learning rate $10^{-4}$) and loss.
         </p>
         <table>
           <thead>
@@ -359,7 +359,7 @@
           </thead>
           <tbody>
             <tr><td>$B_0$</td><td>Prior Floor</td><td>Empirical Action Prior Distribution</td><td>---</td></tr>
-            <tr><td>$B_1$</td><td>Broadcast Video</td><td>Frozen ResNet-18 + Temporal Average Pool</td><td>512</td></tr>
+            <tr><td>$B_1$</td><td>Broadcast Video</td><td>Frozen ResNet-18 features, then one linear layer per time step</td><td>512</td></tr>
             <tr><td>$B_2$</td><td>Game State</td><td>Per-player network on $[x, y, v_x, v_y]$, averaged over players present</td><td>4 per player slot (up to 35)</td></tr>
             <tr><td>$B_3$</td><td>Video + State</td><td>Multimodal Fusion Bottleneck</td><td>Video + state</td></tr>
             <tr><td>$B_4$</td><td>Video + State + Dyads</td><td>Flat pair features (distance, same team, relative speed), 595 pairs</td><td>1,785</td></tr>
@@ -408,9 +408,9 @@
         </p>
 
         <div class="figure-block">
-          <img src="figures/fig2_dose_response.svg" alt="Dose Response Curve">
+          <img src="figures/fig2_dose_response.svg" alt="Player removal curve">
           <div class="figure-caption">
-            <strong>Figure 4.2 &mdash; Coordinate Noise Dose-Response Knee Curve.</strong> Adding Gaussian noise $\mathcal{N}(0, \sigma^2)$ to player tracking coordinates reveals a distinct knee at $\sigma \approx 0.35$. The visual control ($B_1$) remains completely flat, as expected for a model with no state input.
+            <strong>Figure 4.2 &mdash; Removing Players Step by Step.</strong> B2 and B3 stay roughly level up to half of the players and then fall. B1, which never reads the game state, stays flat, which confirms that the test changes only the game state. The models use the content of the game state, not only whether it is present.
           </div>
         </div>
 
@@ -457,7 +457,7 @@
       <section id="ch6">
         <h2 class="chapter-heading">Chapter 6 &mdash; Technical Appendix</h2>
         <p>
-          Detailed layer-by-layer parameter counts, match censuses, and homography projection re-projection formulations are documented in Section 6 of the monograph.
+          Parameter counts, training settings and the match list are in the thesis report.
         </p>
       </section>
 

@@ -61,11 +61,11 @@ This playbook prepares you for the exact questions defense committee members and
 *"How can you be certain that your tracking logs (GSR) and video frames were accurately aligned in time? A small sub-second phase shift would invalidate your fusion results."*
 
 ### Model Answer:
-> "Data synchronization was our primary concern during Phase 0 feasibility testing. In pilot data, we detected that raw tracking timestamps exhibited a temporal offset. 
->
-> Rather than assuming alignment, we implemented a dedicated homography cross-projection check: we projected player 2D pitch coordinates through camera calibration matrices onto the image plane, comparing projected centroids against YOLO-v8 bounding box centers across a sliding temporal offset grid ($\Delta t \in [-2.0\text{s}, +2.0\text{s}]$). 
->
-> Across 14 of the 18 halves, spatial overlap peaked at exactly $\Delta t = 0.0\text{s}$, verifying sub-second alignment. For the two night halves where tracking noise was detected, we documented them in our project limitations register. Furthermore, our pitch boundary Rule R4 clamped coordinates to $[0, 105]\text{m} \times [0, 68]\text{m}$, eliminating tracking spikes."
+> "The video start offset is about 1 s in 14 of 20 halves and absent in 6, so each half is aligned on the video's own frame clock.
+> 
+> On two halves, image sharpness inside the game-state player boxes peaks at zero shift. Two night halves still look misaligned. The check covers those two halves only; it does not establish alignment for every half.
+> 
+> A player cell is masked if it lies more than 5 m outside the pitch or its team has more than 11 players present. Windows with a flagged frame are dropped (44 of 9,972); frames are never deleted. Match 132831 is excluded because two of its calibration keypoints are swapped."
 
 ---
 
@@ -75,8 +75,6 @@ This playbook prepares you for the exact questions defense committee members and
 *"If state-only ($B2: 0.1350$) matches or beats fusion ($B3: 0.1334$), what is the real-world takeaway for clubs and broadcasters?"*
 
 ### Model Answer:
-> "The takeaway is transformative for edge deployment: **you don't need expensive multi-camera 4K video streaming to do real-time anticipation.**
->
-> Transmitting, decoding, and processing multi-camera 4K video feeds requires high-power GPU clusters and high-bandwidth fiber connections, introducing network latency that defeats sub-second anticipation. In contrast, 22-player 2D tracking coordinates can be streamed over standard telemetry at less than $50 \text{ KB/s}$ and processed on lightweight stadium-side CPUs or mobile edge devices in under 5 milliseconds.
->
-> Our results prove that club analytics departments can deploy high-speed anticipation models at a fraction of the computational and financial cost of video-centric architectures."
+> "We did not measure latency, bandwidth or deployment cost, so we make no deployment claim.
+> 
+> In our results the state-only model and the fused model are level (0.1350 and 0.1334). The advantage of state over video is consistent in direction but not statistically confirmed."

@@ -14,7 +14,7 @@
 
 \begin{document}
 
-\title{State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football}
+\title{Positions Over Pixels? What a Fused Model Uses to Anticipate Football Actions}
 
 \author{
 Anonymous Authors\\
@@ -28,7 +28,7 @@ Anticipating multi-agent actions in broadcast sports is a foundational challenge
 \end{abstract}
 
 \section{Introduction}
-Action anticipation in multi-agent sports requires forecasting player actions $\tau \in [0.5\text{s}, 1.5\text{s}]$ before physical onset. Unlike retrospective action spotting at event completion ($t_0$), anticipation must predict intent from subtle pre-action kinematic and visual precursors.
+Action anticipation asks a model to predict ball actions before they happen. Unlike retrospective action spotting at event completion ($t_0$), the action lies after the observed window.
 
 Modern literature predominantly operates under the assumption that fusing multi-view video with geometric player tracking and dense relational Graph Neural Networks (GNNs) yields strictly monotonically increasing performance. However, because multi-agent sports involve both continuous visual streams and structured 2D coordinate kinematics, the true functional utility of each modality has remained unexamined.
 
@@ -47,10 +47,10 @@ In this work, we formulate a controlled benchmark of baseline architectures ($B_
 
 \section{Methodology}
 \subsection{Task Formulation and Baselines}
-Given an observation window of $T=16$ frames ($1.06\text{s}$) prior to action onset, the objective is to predict multi-label action indicators $\mathbf{y} \in \{0, 1\}^C$ ($C=10$ action categories). We construct six baselines:
+Given the last 30~seconds of a match (150 time steps at 5~Hz), the task is to predict every ball action of $C=10$ classes in the next 5~seconds. We construct six baselines:
 \begin{itemize}
     \item \textbf{$B_0$ (Floor)}: Statistical class prior distribution ($\text{mAP}_{10} = 0.0677$).
-    \item \textbf{$B_1$ (Visual)}: Frozen ResNet-18 temporal pooling ($512$ dims).
+    \item \textbf{$B_1$ (Visual)}: Frozen ResNet-18 features, then one linear layer per time step (512 values in).
     \item \textbf{$B_2$ (State-Only)}: positions and velocities, four values per player slot, up to 35 slots.
     \item \textbf{$B_3$ (Multimodal)}: Bottleneck fusion of visual and state embeddings.
     \item \textbf{$B_4$ (Flat Relations)}: flat pair features (distance, same team, relative speed), 595 pairs $\times$ 3 = 1,785 values.
@@ -58,7 +58,7 @@ Given an observation window of $T=16$ frames ($1.06\text{s}$) prior to action on
 \end{itemize}
 
 \subsection{Data Hygiene and Synchronization}
-All experiments are executed on SoccerTrack v2 (9 matches, 18 halves, 9,928 cleaned anticipation windows pinned to SHA \texttt{325bd4c5}). We enforce Rule R4 boundary clamping ($[0, 105]\text{m} \times [0, 68]\text{m}$) and verify sub-second temporal cross-modal alignment via homography projection ($0.0\text{s}$ offset across 14/18 halves).
+All experiments use SoccerTrack v2 (9 matches, 18 halves, 9,928 cleaned windows, commit \texttt{325bd4c5}). Match 132831 is excluded because two of its calibration keypoints are swapped. The video start offset is about 1 s in 14 of 20 halves and absent in 6, so each half is aligned on the video's own frame clock. On two halves, image sharpness inside the game-state player boxes peaks at zero shift. Two night halves still look misaligned. A player cell is masked if it lies more than 5 m outside the pitch or its team has more than 11 players present. Windows with a flagged frame are dropped (44 of 9,972); frames are never deleted.
 
 \section{Diagnostic Experiments and Results}
 

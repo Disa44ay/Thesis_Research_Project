@@ -4,7 +4,7 @@
 **From:** [Your Name] (ID: [Your Student ID])  
 **Date:** November 6, 2026  
 **Subject:** Final Submission of B.Sc. Thesis & Publication Strategy  
-**Thesis Title:** *State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football*
+**Thesis Title:** *Positions Over Pixels? What a Fused Model Uses to Anticipate Football Actions*
 
 ---
 

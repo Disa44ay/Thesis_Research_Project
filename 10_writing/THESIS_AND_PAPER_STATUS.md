@@ -8,7 +8,7 @@
 
 ## 1. Project Framing Update
 The scientific framing has officially pivoted from an apologetic "horse-race benchmark" (where $B4/B5$ failed to beat $B2$, and $n=5$ folds lacked statistical power) to a **rigorous empirical & diagnostic contribution**:
-* **Final Paper & Thesis Title:** State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football
+* **Final Paper & Thesis Title:** Positions Over Pixels? What a Fused Model Uses to Anticipate Football Actions
 * **Target Venues:** CVsports (CVPR Workshop), MMSports (ACM Multimedia), IEEE/Springer Sports Analytics journals.
 
 ---
@@ -24,18 +24,18 @@ The scientific framing has officially pivoted from an apologetic "horse-race ben
 ### B. Figure & Script Generation (`Thesis_Project/10_writing/`)
 * [`scripts/generate_thesis_figures.py`](scripts/generate_thesis_figures.py): Standalone Python script that generates publication-quality vector PDF plots:
   * `fig1_modality_perturbation.pdf`: Remove vs. replace probes.
-  * `fig2_dose_response.pdf`: State Perturbation Knee-Curve.
-  * `fig3_relational_regularization.pdf`: Relational Regression ($p=0.019$) and Dropout Recovery ($p=0.4$).
+  * `fig2_dose_response.pdf`: Removing players step by step.
+  * `fig3_relational_regularization.pdf`: Relational Regression ($p=0.019$) and Dropout Recovery (rate 0.4).
 
 ---
 
 ## 3. Manuscript Outline & Drafting Map
 * **Chapter 1 (Introduction):** Motivation, multi-agent anticipation challenge, formal problem formulation, and research questions.
 * **Chapter 2 (Related Work):** Action spotting vs. anticipation, multimodal sports fusion, and relational inductive biases.
-* **Chapter 3 (Methodology):** Data pipeline (N1–N4), Rule R4 cleaning, GSR zero-offset alignment verification, and mathematical formulation of baselines $B0$–$B5$.
-* **Chapter 4 (Results & Diagnostics):** Benchmark performance, remove and replace probes, dose-response curves, the relation comparison ($B4 < B3$) and relation-branch dropout (rate 0.4).
+* **Chapter 3 (Methodology):** Data pipeline (N1–N4), off-pitch masking rule, alignment check, and mathematical formulation of baselines $B0$–$B5$.
+* **Chapter 4 (Results & Diagnostics):** Benchmark performance, remove and replace probes, player-removal test, the relation comparison ($B4 < B3$) and relation-branch dropout (rate 0.4).
 * **Chapter 5 (Discussion & Conclusion):** What video adds at short horizons, the relation results, and limitations.
-* **Chapter 6 (Appendix):** Model parameter counts, training hyperparameters, match census, and homography formulation.
+* **Chapter 6 (Appendix):** Model parameter counts, training hyperparameters, and match census.
 
 ---
 

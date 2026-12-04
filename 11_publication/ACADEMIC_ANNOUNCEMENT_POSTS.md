@@ -17,7 +17,7 @@ Rewritten 2026-11-08 against [[14_decisions/2026-11-08 - Final Title And Researc
 
 ## 1. LinkedIn post
 
-**Headline:** Our B.Sc. thesis: *State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football*
+**Headline:** Our B.Sc. thesis: *Positions Over Pixels? What a Fused Model Uses to Anticipate Football Actions*
 
 We have [completed and defended] our B.Sc. thesis in Computer Science & Engineering at **East Delta University (EDU)**, supervised by **Sabbir Al Ahsan**. The team: Abdullah Abu Sayeed, Lazima Anwar Mishfa and Tanvir Haider Tamim.
 
@@ -61,7 +61,7 @@ Thanks to our supervisor Sabbir Al Ahsan and the CSE faculty at EDU. [Add the Bo
 
 ## 3. ResearchGate summary
 
-**Title:** State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football
+**Title:** Positions Over Pixels? What a Fused Model Uses to Anticipate Football Actions
 **Authors:** Abdullah Abu Sayeed, Lazima Anwar Mishfa, Tanvir Haider Tamim; supervisor Sabbir Al Ahsan
 **Institution:** Department of Computer Science & Engineering, East Delta University
 

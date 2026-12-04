@@ -1,13 +1,13 @@
 # 12-Slide Thesis Defense Presentation Blueprint
 
-**Title:** State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football  
+**Title:** Positions Over Pixels? What a Fused Model Uses to Anticipate Football Actions  
 **Duration:** 20 Minutes Presentation + 15 Minutes Q&A  
 **Style:** High Academic Rigor, Diagnostic Focus, Evidence-Backed
 
 ---
 
 ### Slide 1: Title & Framing (0:00 - 1:00)
-* **Title:** State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football
+* **Title:** Positions Over Pixels? What a Fused Model Uses to Anticipate Football Actions
 * **Presenter:** [Your Name] | Advisor: [Advisor Name] | Date: November 2026
 * **Core Thesis Statement:** "This study checks which data problems must be fixed, what a fused anticipation model uses from each input, and whether the way player relations are encoded matters, on SoccerTrack v2."
 
@@ -16,7 +16,7 @@
 ### Slide 2: The Multi-Agent Anticipation Challenge (1:00 - 2:30)
 * **Action Spotting vs. Anticipation:**
   * *Spotting ($t = t_0$):* Retrospective detection of completed visual cues (ball hitting net, referee whistle).
-  * *Anticipation ($\tau \in [0.5\text{s}, 1.5\text{s}]$):* Forecasting intent from subtle pre-action kinematic and visual precursors.
+  * *Anticipation:* From the last 30 seconds of a match, the model predicts every ball action in the next 5 seconds.
 * **The Architectural Assumption:** Modern literature assumes that fusing 4K video + 2D tracking + dense GNNs is strictly optimal.
 * **Research questions:** What does a model that combines video and game state actually use from each input: information about the current moment, or only general context? Does adding player-to-player relations help, and does the answer depend on how they are encoded?
 
@@ -25,17 +25,17 @@
 ### Slide 3: Dataset Integrity & Pre-Flight Protocols (2:30 - 4:00)
 * **Benchmark:** SoccerTrack v2 (9 matches, 18 halves, 9,928 window instances).
 * **Pinned Checksum:** Commit `325bd4c5`, Lock SHA `12384556...0767ab`.
-* **Cleaning Rigor:**
-  * Enforced Boundary Rule R4: Clamped $[0, 105]\text{m} \times [0, 68]\text{m}$ to remove synthetic boundary spikes.
-  * GSR Temporal Synchronization: Camera homography projection verified sub-second alignment ($0.0\text{s}$ offset across 14/18 halves).
-  * Quarantined uncalibrated instances (Match 132877 H1).
+* **Data audit:**
+  * Timing: The video start offset is about 1 s in 14 of 20 halves and absent in 6, so each half is aligned on the video's own frame clock. On two halves, image sharpness inside the game-state player boxes peaks at zero shift. Two night halves still look misaligned.
+  * Cleaning: A player cell is masked if it lies more than 5 m outside the pitch or its team has more than 11 players present. Windows with a flagged frame are dropped (44 of 9,972); frames are never deleted.
+  * Exclusion: Match 132831 is excluded because two of its calibration keypoints are swapped.
 
 ---
 
 ### Slide 4: The Controlled Spectrum: Baselines B0 to B5 (4:00 - 5:30)
 * **Unified Modular Codebase (Identical Hyperparameters):**
   * $B0$ (Prior Floor): Uninformative statistical class distribution ($0.0677$).
-  * $B1$ (Visual Only): Frozen ResNet-18 temporal pool ($0.1270$).
+  * $B1$ (Visual Only): Frozen ResNet-18 features, then one linear layer per time step ($0.1270$).
   * $B2$ (State Only): player positions + velocities ($0.1350$).
   * $B3$ (Multimodal Fusion): Intermediate concatenation bottleneck ($0.1334$).
   * $B4$ (Flat Relational): flat pair features (distance, same team, relative speed), 595 pairs × 3 = 1,785 values ($0.1258$).
@@ -46,12 +46,12 @@
 ### Slide 5: Benchmark Results: The Fusion Paradox (5:30 - 7:30)
 * **[Show Main Results Table]:**
   * All informed models operate at $\sim 1.9\times$ the statistical floor.
-  * $B2$ (State-only: $0.1350$) beats or matches $B3$ (Fusion: $0.1334$) and $B5$ (Graph: $0.1285$).
-  * $B4$ (Flat Relations: $0.1258$) drops below the visual baseline!
+  * $B2$ (State-only: $0.1350$) beats or matches $B3$ (Fusion: $0.1334$) and $B5$ (Attention: $0.1285$).
+  * $B4$ (Flat Relations: $0.1258$) scores just below the visual baseline.
 * **Statistical Integrity Disclosure:**
   * Pre-registered $n=5$ fold Wilcoxon ceiling: $p_{\min} = 2 \cdot (0.5)^5 = 0.0625$. No model could reach $p < 0.05$.
   * Expanded $n=9$ Match-Level Bootstrap: 95% CIs for $(B2-B1)$ and $(B3-B1)$ stay above zero. The advantage of state over video is consistent in direction but not statistically confirmed.
-* **Transition Question:** "Why did flat relations degrade performance, and how much did the network actually rely on the video branch?"
+* **Transition Question:** "Why did flat relations not help, and how much did the network actually rely on the video branch?"
 
 ---
 
@@ -63,12 +63,11 @@
 
 ---
 
-### Slide 7: Causal Verification: State-Perturbation Dose Response (9:30 - 11:30)
-* **[Show Figure 2: Dose-Response Knee Curve]:**
-  * Injected Gaussian noise into state coordinates at fractions $0\%, 25\%, 50\%, 75\%, 100\%$.
-  * $B1$ (Visual control) is completely flat.
-  * $B2$ and $B3$ exhibit smooth, monotonic, knee-shaped decay.
-* **The Defense Point:** Proves the model learned real physical trajectory dependencies rather than exploiting opportunistic data artifacts.
+### Slide 7: Removing Players Step by Step (9:30 - 11:30)
+* **[Show Figure 2: player removal]:**
+  * Players removed at test time: $0\%, 25\%, 50\%, 75\%, 100\%$.
+  * B2 and B3 stay roughly level up to half of the players and then fall. B1, which never reads the game state, stays flat, which confirms that the test changes only the game state.
+* **The Defense Point:** The models use the content of the game state, not only whether it is present.
 
 ---
 

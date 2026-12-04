@@ -13,7 +13,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 
-\title[State Over Pixels]{\textbf{State Over Pixels?}\Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football}
+\title[Positions Over Pixels]{\textbf{Positions Over Pixels?}\\What a Fused Model Uses to Anticipate Football Actions}
 \subtitle{B.Sc. Thesis Defense}
 \author{Candidate: [Your Name] \and Advisor: [Advisor Name]}
 \institute{Department of Computer Science}
@@ -33,7 +33,7 @@
       \textbf{Action Spotting vs. Anticipation:}
       \begin{itemize}
         \item \textbf{Spotting ($t = t_0$):} Retrospective detection. High-salience visual cues (foot contact, whistle).
-        \item \textbf{Anticipation ($\tau \in [0.5\text{s}, 1.5\text{s}]$):} Forecasting future action from subtle pre-action kinematic and visual precursors.
+        \item \textbf{Anticipation:} From the last 30~seconds, predict every ball action in the next 5~seconds.
       \end{itemize}
       \vspace{0.3cm}
     \end{column}
@@ -56,23 +56,23 @@
         \begin{itemize}
           \item SoccerTrack v2: 9 matches, 18 halves, 9,928 clean windows.
           \item Pinned to commit SHA \texttt{325bd4c5}.
-          \item Zero test leakage.
+          \item No match is in both training and test.
         \end{itemize}
       \end{block}
     \end{column}
     \begin{column}{0.33\textwidth}
-      \begin{block}{Protocol 2: Rule R4}
+      \begin{block}{Protocol 2: Off-pitch rule}
         \begin{itemize}
-          \item Bounded coordinates $[0, 105]\text{m} \times [0, 68]\text{m}$.
-          \item Clamped non-physical teleportation spikes from camera edge tracking errors.
+          \item Masked: more than 5\,m off the pitch, or a team with more than 11 players.
+          \item Flagged windows dropped; frames never deleted.
         \end{itemize}
       \end{block}
     \end{column}
     \begin{column}{0.33\textwidth}
-      \begin{block}{Protocol 3: GSR Sync}
+      \begin{block}{Protocol 3: Alignment}
         \begin{itemize}
-          \item Verified sub-second temporal cross-modal alignment ($0.0\text{s}$ offset across 14/18 halves).
-          \item Quarantined uncalibrated instances (Match 132877 H1).
+          \item Start offset about 1\,s in 14 of 20 halves, aligned per half; box-sharpness check on two halves.
+          \item Match 132831 excluded (swapped calibration keypoints).
         \end{itemize}
       \end{block}
     \end{column}
@@ -81,7 +81,7 @@
 
 % Slide 4
 \begin{frame}{The Controlled Baseline Spectrum: $B_0$ to $B_5$}
-  Strict controlled comparison: Identical receptive fields ($T=16$), AdamW optimizers, and loss weighting across all models.
+  All learned models use the same 150-step window, AdamW (learning rate $10^{-4}$) and loss.
   \vspace{0.3cm}
   \begin{table}[h]
     \centering
@@ -91,7 +91,7 @@
       \textbf{Model} & \textbf{Input Modality} & \textbf{Architecture} \\
       \midrule
       $B_0$ & Empirical Floor & Class Prior Distribution \\
-      $B_1$ & Broadcast Video & Frozen ResNet-18 + Temporal Pool \\
+      $B_1$ & Broadcast Video & Frozen ResNet-18 + one linear layer \\
       $B_2$ & Game State & Kinematic MLP ($[x, y, v_x, v_y]$) \\
       $B_3$ & Video + Tracking & Multimodal Fusion Bottleneck \\
       $B_4$ & Video + State + Pairs & flat pair features (distance, same team, relative speed), 595 pairs $\times$ 3 = 1,785 values \\
@@ -147,22 +147,12 @@
 \end{frame}
 
 % Slide 7
-\begin{frame}{Causal Verification: Coordinate Dose-Response}
-  \begin{columns}
-    \begin{column}{0.5\textwidth}
-      \textbf{Injecting Gaussian Noise into State Coordinates:}
-      \begin{itemize}
-        \item Injected $\mathcal{N}(0, \sigma^2)$ into player coordinates ($\sigma \in [0.0, 1.0]$).
-        \item \textbf{Visual Control ($B_1$):} Completely flat across all $\sigma$, confirming zero cross-modal leakage in the evaluation pipeline.
-        \item \textbf{Kinematic Models ($B_2, B_3$):} Display smooth, monotonic degradation with a sharp inflection knee at $\sigma \approx 0.35$.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.5\textwidth}
-      \begin{block}{Physical Trajectory Dependency}
-        Confirms the networks learned authentic physical trajectories rather than exploiting opportunistic dataset shortcuts or label artifacts.
-      \end{block}
-    \end{column}
-  \end{columns}
+\begin{frame}{Removing Players Step by Step}
+  \begin{itemize}
+    \item Players removed at test time: 0\%, 25\%, 50\%, 75\%, 100\%.
+    \item $B_2$ and $B_3$ stay roughly level up to half of the players and then fall. $B_1$, which never reads the game state, stays flat, which confirms that the test changes only the game state.
+    \item The models use the content of the game state, not only whether it is present.
+  \end{itemize}
 \end{frame}
 
 % Slide 8

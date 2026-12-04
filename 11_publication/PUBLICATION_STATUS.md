@@ -2,7 +2,7 @@
 
 **Status:** Locked Framing & Target Venue Portfolio  
 **Updated:** 2026-11-06  
-**Manuscript Title:** *State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football*
+**Manuscript Title:** *Positions Over Pixels? What a Fused Model Uses to Anticipate Football Actions*
 
 ---
 
@@ -45,8 +45,8 @@ The research has transitioned from a defensive negative result into a high-impac
 ## 3. Submission Readiness Checklist
 - [x] Full experimental protocol evaluated on 9,928 instances ($B_0$--$B_5$).
 - [x] Remove and replace probe results logged.
-- [x] Gaussian noise dose-response knee curve documented.
-- [x] Statistical validation: $n=9$ bootstrap 95% CIs + paired Wilcoxon tests ($p=0.0191$).
+- [x] Player-removal test documented.
+- [x] Statistical validation: $n=9$ bootstrap 95% CIs + paired $t$-test ($p=0.0191$).
 - [x] Relation-branch dropout evaluated: Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.
 - [x] LaTeX thesis draft written in `Thesis_Project/10_writing/latex/`.
 - [x] Camera-ready 8-page conference draft written in [`conference_paper.tex`](conference_paper.tex).

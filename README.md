@@ -1,6 +1,6 @@
 # Thesis Research Project — Release 11
 
-Latest version in this snapshot: `v0.11.3`, corrections to Release 11.
+Latest version in this snapshot: `v0.11.4`, corrections to Release 11.
 
 The notes below are cumulative since Release 07. The text after them is the Release 07 overview, kept as written; its results are the Release 07 results.
 
@@ -79,6 +79,14 @@ Period: 2026-12-05.
 - The B5 nine-match mean is 0.1409 in the live drafts.
 - The thesis report is unchanged. The edited LaTeX drafts were not compiled.
 - The drafts still hold the previous title and other unsupported statements. They are listed in `14_decisions/2026-12-05 - Retired Wording Removed From Drafts And v0.11.3.md`. Do not use the drafts as they stand.
+
+## Release 11 corrections (`v0.11.4`)
+
+Period: 2026-12-05.
+
+- The drafts now carry the current title and the report's statements on the window and horizon, data audit, cleaning, excluded match, video branch and player-removal test.
+- The thesis report is unchanged. The edited LaTeX drafts were not compiled.
+- Details and open points: `14_decisions/2026-12-05 - Current Title And Unsupported Claims Fixed In Drafts And v0.11.4.md`. That note supersedes the open list of v0.11.3.
 
 ---
 

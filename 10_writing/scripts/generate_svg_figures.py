@@ -128,8 +128,8 @@ def generate_fig2_svg():
 
   <rect width="800" height="450" fill="#ffffff" rx="8" />
 
-  <text x="400" y="32" class="title">Figure 2: Causal Dose-Response: State Perturbation Decay</text>
-  <text x="400" y="52" class="subtitle">Graceful Degradation vs. Visual Control (mAP10 over Noise Level)</text>
+  <text x="400" y="32" class="title">Figure 2: Removing Players Step by Step</text>
+  <text x="400" y="52" class="subtitle">mAP10 as a growing share of players is removed</text>
 
   <!-- Legend -->
   <line x1="220" y1="75" x2="250" y2="75" stroke="#000000" stroke-width="2" stroke-dasharray="6,4" />
@@ -166,11 +166,11 @@ def generate_fig2_svg():
   <text x="125" y="324" font-family="sans-serif" font-size="11" fill="#64748b" text-anchor="end">0.120</text>
 
   <!-- X Ticks -->
-  <text x="140" y="395" class="label">0% (Clean)</text>
+  <text x="140" y="395" class="label">0%</text>
   <text x="280" y="395" class="label">25%</text>
   <text x="420" y="395" class="label">50%</text>
   <text x="560" y="395" class="label">75%</text>
-  <text x="700" y="395" class="label">100% (Destroyed)</text>
+  <text x="700" y="395" class="label">100%</text>
 
   <!-- B1 Curve: y for 0.1270 is 370 - (12 * 10) = 250 -->
   <line x1="140" y1="250" x2="700" y2="250" stroke="#000000" stroke-width="2" stroke-dasharray="6,4" />
@@ -193,11 +193,11 @@ def generate_fig2_svg():
   <circle cx="560" cy="240" r="5" fill="#d95f02" />
   <circle cx="700" cy="286" r="5" fill="#d95f02" />
 
-  <!-- Annotation on knee-point -->
+  <!-- Annotation -->
   <g transform="translate(470, 175)">
     <rect x="0" y="0" width="180" height="38" fill="#f8fafc" stroke="#64748b" stroke-width="1" rx="4" />
-    <text x="90" y="16" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0f172a">Knee-Shaped Causal Decay</text>
-    <text x="90" y="29" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#475569">State noise drops past 50% dose</text>
+    <text x="90" y="16" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0f172a">B2 and B3 fall</text>
+    <text x="90" y="29" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#475569">after half the players are gone</text>
   </g>
 </svg>'''
     with open(out_dir / "fig2_dose_response.svg", "w", encoding="utf-8") as f:

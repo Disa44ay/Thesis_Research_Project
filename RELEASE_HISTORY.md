@@ -73,3 +73,4 @@ notebooks. See [[VERSION_BRIEF]] and [[START_HERE]].
 | Release 11 corrections | v0.11.1 | 2026-12-04 | Link, Decision Trace and Probe Value Corrections |
 | Release 11 corrections | v0.11.2 | 2026-12-04 | Dropout Claim and Portal Corrections |
 | Release 11 corrections | v0.11.3 | 2026-12-05 | Retired Wording Removed From Drafts |
+| Release 11 corrections | v0.11.4 | 2026-12-05 | Current Title and Draft Claims |

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Academic Poster: State Over Pixels</title>
+  <title>Academic Poster: Positions Over Pixels?</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -186,8 +186,8 @@
   <div class="poster">
     <header>
       <div class="poster-title">
-        <h1>State Over Pixels</h1>
-        <h2>Data Pitfalls, Modality Use and Relation Encoding in Ball Action Anticipation</h2>
+        <h1>Positions Over Pixels?</h1>
+        <h2>What a Fused Model Uses to Anticipate Football Actions</h2>
         <div class="poster-meta">
           <strong>[Your Name]</strong> &bull; Advisor: [Supervisor Name] &bull; Department of Computer Science & Engineering
         </div>
@@ -195,7 +195,7 @@
       <div class="institution-badge">
         <strong>East Delta University</strong>
         School of Science, Engineering & Technology<br>
-        CVPR CVSports / ACM MMSports Track &bull; 2026
+        Draft &bull; 2026
       </div>
     </header>
 
@@ -204,7 +204,7 @@
       <div class="column">
         <div class="panel">
           <h3>The Anticipation Challenge</h3>
-          <p>Forecasting multi-agent ball actions $\tau \in [0.5\text{s}, 1.5\text{s}]$ before physical onset from subtle kinematic intent cues.</p>
+          <p>From the last 30 seconds of a match, the model predicts every ball action in the next 5 seconds.</p>
           <div class="stat-callout">
             <div class="stat-box">
               <div class="num">9,928</div>
@@ -224,10 +224,10 @@
 
         <div class="panel">
           <h3>Controlled Baselines ($B_0$--$B_5$)</h3>
-          <p>Identical temporal receptive fields ($T=16$), AdamW optimizers, and loss weighting across all models:</p>
+          <p>All learned models use the same 150-step window, AdamW (learning rate $10^{-4}$) and loss.</p>
           <ul style="font-size: 0.88rem;">
             <li><strong>$B_0$ (Floor):</strong> Prior frequency lookup ($0.0677 \pm 0.0041$).</li>
-            <li><strong>$B_1$ (Visual):</strong> Frozen ResNet-18 temporal pool ($0.1270 \pm 0.0102$).</li>
+            <li><strong>$B_1$ (Visual):</strong> Frozen ResNet-18 features, then one linear layer per time step ($0.1270 \pm 0.0102$).</li>
             <li><strong>$B_2$ (State-Only):</strong> Positions and velocities ($\mathbf{0.1350} \pm 0.0129$).</li>
             <li><strong>$B_3$ (Fusion):</strong> Visual + State bottleneck ($0.1334 \pm 0.0059$).</li>
             <li><strong>$B_4$ (Flat Rel):</strong> 595 pairs &times; 3 values ($0.1258 \pm 0.0107$).</li>
@@ -254,12 +254,12 @@
         </div>
 
         <div class="panel">
-          <h3>Causal Dose-Response Verification</h3>
+          <h3>Removing Players Step by Step</h3>
           <div class="fig-box">
-            <img src="../10_writing/figures/fig2_dose_response.svg" alt="Dose Response Curve">
-            <div class="fig-caption">Fig 2: Coordinate noise injection knee curve at $\sigma \approx 0.35$.</div>
+            <img src="../10_writing/figures/fig2_dose_response.svg" alt="Player removal curve">
+            <div class="fig-caption">Fig 2: mAP10 as a growing share of players is removed.</div>
           </div>
-          <p style="margin-top: 8px;">Visual control ($B_1$) is completely flat, as expected for a model with no state input.</p>
+          <p style="margin-top: 8px;">B2 and B3 stay roughly level up to half of the players and then fall. B1, which never reads the game state, stays flat, which confirms that the test changes only the game state. The models use the content of the game state, not only whether it is present.</p>
         </div>
       </div>
 
@@ -294,7 +294,7 @@
     </div>
 
     <footer>
-      <div>SoccerTrack v2 Checksum: <code>325bd4c5</code> &bull; Rule R4 Pitch Clamped &bull; Zero GSR offset checked on the two test halves</div>
+      <div>SoccerTrack v2 commit <code>325bd4c5</code> &bull; Off-pitch cells masked &bull; Alignment checked on two halves</div>
       <div>East Delta University &bull; B.Sc. Thesis Defense &bull; November 2026</div>
     </footer>
   </div>

@@ -235,3 +235,7 @@ Tracked files at packaging: 593. Wikilinks and relative links were re-checked: s
 # Graph Audit — v0.11.3 packaging note (2026-12-05)
 
 Tracked files at packaging: 594. Wikilinks and relative links were re-checked: see the v0.11.3 notes in [[VERSION_BRIEF]].
+
+# Graph Audit — v0.11.4 packaging note (2026-12-05)
+
+Tracked files at packaging: 595. Wikilinks and relative links were re-checked: see the v0.11.4 notes in [[VERSION_BRIEF]].
