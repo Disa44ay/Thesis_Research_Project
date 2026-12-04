@@ -2,7 +2,7 @@
 
 A B.Sc. thesis on ball action anticipation. From 30 seconds of match history, a model predicts every on-ball action of 10 classes in the next 5 seconds. This page is the roadmap: what we tried, what broke, what we decided, and what the evidence supports.
 
-> Draft of `v1.0.0`. The roadmap and 3 of 9 diagrams are in. The `docs/`, `code/` and `notebooks/` folders are not built yet.
+Read this page top to bottom for the short version. Each section links to a longer page in [docs/](docs/), and every decision links to the note that records it.
 
 ## Short answers
 
@@ -45,9 +45,13 @@ How the scope narrowed:
 | [Narrow to relation-aware anticipation](archive/vault/14_decisions/2026-08-12%20-%20Candidate%2001%20Narrowed%20to%20Relation%20Aware%20Multimodal%20BAA.md) | The broader game-state ideas already existed in the literature we found. |
 | [No end-to-end training on raw 4K](archive/vault/14_decisions/2026-08-12%20-%20Raw%204K%20End%20to%20End%20Training%20Rejected.md) | Too expensive. Extract frozen features once, train on them many times. |
 
+More: [question and scope](docs/01-question-and-scope.md).
+
 [Back to contents](#contents)
 
 ## 2. Feasibility
+
+![Flowchart of the one-match feasibility pilot](assets/diagrams/feasibility.svg)
 
 - We tested the whole chain on one match, 117093: access, schemas, windows, leakage, video decoding and features.
 - The first alignment attempt failed. The video had 67,625 frames, the game state 67,650, and the video clock started at 1.000 s.
@@ -56,9 +60,13 @@ How the scope narrowed:
 
 Later we measured the data stage and found the GPU almost idle, so [validation moved to CPU](archive/vault/14_decisions/2026-09-15%20-%20Gate%20H%20Resolved%20CPU%20Only%20Feasible.md).
 
+More: [feasibility](docs/02-feasibility.md).
+
 [Back to contents](#contents)
 
 ## 3. Data audit and cleaning
+
+![Flowchart of matches and windows removed by the audit](assets/diagrams/audit.svg)
 
 Release v1.2 changed what a frame index means. We [started a separate track](archive/vault/14_decisions/2026-09-24%20-%20D1%20Separate%20v1.2%20Track.md) and [adopted the new clock](archive/vault/14_decisions/2026-09-24%20-%20D2%20Adopt%20v1.2%20Clock.md). All trained results come from that track.
 
@@ -72,7 +80,7 @@ Release v1.2 changed what a frame index means. We [started a separate track](arc
 
 One decision we reversed: match 132877 was [quarantined](archive/vault/14_decisions/2026-09-22%20-%20Match%20132877%20Quarantined%20In%20N1.md) on the old release, then [released](archive/vault/14_decisions/2026-09-29%20-%20Held%20Matches%20Option%20B.md) on v1.2. That was a judgment on evidence after a test was corrected, and one 12-frame residual is still unexplained.
 
-The cleaning code, `preprocess_v12.py` lines 60 to 65:
+The cleaning code, [`preprocess_v12.py` lines 60 to 65](code/pipeline/preprocess_v12.py#L60-L65):
 
 ```python
 bx, by = np.abs(pos[..., 0]) - PITCH_HALF_X, np.abs(pos[..., 1]) - PITCH_HALF_Y
@@ -93,9 +101,13 @@ Source: [preprocessing run](archive/vault/27_data_pipeline_execution/D9_PREPROCE
 
 Alignment limit: a box-sharpness check on two halves peaks at zero shift, but two night halves still look misaligned.
 
+More: [data audit and cleaning](docs/03-data-audit.md).
+
 [Back to contents](#contents)
 
 ## 4. Inputs and folds
+
+![Data flow from video, game state and ball actions to training windows](assets/diagrams/pipeline.svg)
 
 - Every window has 150 steps: 30 s at 5 Hz.
 - Video: a frozen ResNet-18 vector of 512 values per step.
@@ -104,6 +116,10 @@ Alignment limit: a box-sharpness check on two halves peaks at zero shift, but tw
 - Main protocol: [5 folds grouped by match](archive/vault/14_decisions/2026-09-30%20-%20Five%20Fold%20Grouped%20Cross%20Validation.md), so no match is in both training and test.
 
 With 5 folds, the paired Wilcoxon test cannot go below p = 0.0625. For the relation questions we added nine leave-one-match-out folds.
+
+![The five-fold protocol and the nine-match protocol](assets/diagrams/protocols.svg)
+
+More: [inputs and folds](docs/04-inputs-and-folds.md).
 
 [Back to contents](#contents)
 
@@ -122,10 +138,14 @@ With 5 folds, the paired Wilcoxon test cannot go below p = 0.0625. For the relat
 
 Main protocol, mean and standard deviation over 5 folds.
 
+![Bar chart of mAP10 and mAP9 for B0 to B5](assets/diagrams/results.svg)
+
 - Every learned model scores about twice the floor.
 - B2 is ahead of B1 on 4 of 5 folds. No pair is significant after correction.
 - On mAP9, which drops HEADER, B3 is narrowly ahead of B2. Their order depends on one rare class.
 - The official SoccerNet scorer also puts B2 first.
+
+More: [six models and the first run](docs/05-models-and-first-run.md).
 
 [Back to contents](#contents)
 
@@ -147,6 +167,8 @@ Main protocol, mean and standard deviation over 5 folds.
 
 The order stayed B2, B3, B5, B4. We [claim nothing about why](archive/vault/14_decisions/2026-11-01%20-%20No%20Defensible%20Claim%20On%20B4-B5%20Relations%20Regression%20Yet.md) B4 and B5 did not improve.
 
+More: [the missing normalization](docs/06-normalization-and-second-run.md).
+
 [Back to contents](#contents)
 
 ## 7. What the models use
@@ -163,6 +185,8 @@ Fused model B3, change in mAP10 at test time:
 - Removing players step by step lowers B2 and B3 once more than half are gone. The video-only control stays flat.
 - These probes ran on the first-run models.
 
+![Line chart of mAP10 as players are removed from the game state](assets/diagrams/removal.svg)
+
 Relations, nine leave-one-match-out folds, normalized inputs:
 
 | Model | Mean mAP10 |
@@ -176,6 +200,8 @@ Relations, nine leave-one-match-out folds, normalized inputs:
 - Dropout improves B4 on 8 of 9 matches (t test p = 0.028, exact Wilcoxon p = 0.055).
 - The dropout rate was chosen on a fold that shares two of those matches.
 - Under both scorers, DRIVE and PLAYER SUCCESSFUL TACKLE gain from relations.
+
+More: [what the models use](docs/07-what-the-models-use.md).
 
 [Back to contents](#contents)
 
@@ -191,6 +217,8 @@ The first two research questions asked whether state helps over video and whethe
 | The cause of that weakness is not isolated | Input scale caused it |
 
 Limits: 9 matches from one dataset; tracking data never audited for accuracy; one frozen backbone; one seed per fold (a repeat of B3 moved by up to 0.009 on a fold).
+
+More: [claims, limits and open work](docs/08-claims-and-open-work.md).
 
 [Back to contents](#contents)
 
@@ -210,7 +238,25 @@ About 40 hours of A100 GPU, 80 hours of T4 GPU and 220 hours of CPU, for about 6
 
 ## 10. Code and failures
 
-The report lists 31 notebooks. Code and notebooks are added in the next build step.
+| Folder | What is in it |
+|---|---|
+| [code/](code/README.md) | The shared pipeline modules, with evidence of which versions ran |
+| [notebooks/](notebooks/README.md) | 30 of the 31 notebooks in the report, outputs removed |
+| [docs/](docs/) | One page per phase |
+| [assets/diagrams/](assets/diagrams/) | Diagrams as SVG, with their HTML sources |
+| [archive/vault/](archive/vault/README.md) | The full research vault as it was before this layout |
+
+The code segments that decided something are quoted in the [code map](docs/09-code-map.md):
+
+| Segment | What it settled |
+|---|---|
+| [Verified file fetch](docs/09-code-map.md#1-a-file-is-used-only-if-it-matches-the-lock) | One pinned dataset release |
+| [Cell masking](docs/09-code-map.md#2-which-player-cells-are-masked) | What cleaning removes |
+| [Time target](docs/09-code-map.md#3-finding-the-time-target) | Which field the model learns |
+| [NaN cleanup and z-score](docs/09-code-map.md#4-nan-cleanup-and-normalization) | The second training run |
+| [Uncertainty loss](docs/09-code-map.md#5-a-loss-that-cannot-be-used-for-stopping) | The stopping rule |
+| [Remove and replace](docs/09-code-map.md#6-the-remove-and-replace-probe) | What each input contributes |
+| [Branch dropout](docs/09-code-map.md#7-dropping-the-relation-branch) | The flat encoder follow-up |
 
 Some of the 19 recorded bugs:
 
@@ -223,6 +269,6 @@ Some of the 19 recorded bugs:
 | [Truncated AP sweep](archive/vault/30_failures_and_fixes/BUG_AP_SCORE_THRESHOLD.md) | The sweep stopped at actionness 0.5 |
 | [Fold pairing](archive/vault/30_failures_and_fixes/BUG_FOLD_PAIRING_BY_POSITION.md) | Paired tests matched folds by list position |
 
-[All failures](archive/vault/30_failures_and_fixes/FAILURES_INDEX.md) · [All decisions](archive/vault/14_decisions) · [Thesis report sources](archive/vault/10_writing/overleaf_report) · [Full research vault](archive/vault/README.md)
+[All failures](archive/vault/30_failures_and_fixes/FAILURES_INDEX.md) · [All decisions](docs/decisions.md) · [Thesis report sources](archive/vault/10_writing/overleaf_report) · [Full research vault](archive/vault/README.md)
 
 [Back to contents](#contents)
