@@ -271,6 +271,7 @@ About 40 hours of A100 GPU, 80 hours of T4 GPU and 220 hours of CPU, for about 6
 | [notebooks/](notebooks/README.md) | 30 of the 31 notebooks in the report, outputs removed |
 | [docs/](docs/) | One page per phase |
 | [assets/diagrams/](assets/diagrams/) | Diagrams as SVG, with their HTML sources |
+| [report/](report/README.md) | Where the thesis report sources are |
 | [archive/vault/](archive/vault/README.md) | The full research vault as it was before this layout |
 
 The code segments that decided something are quoted in the [code map](docs/09-code-map.md):
