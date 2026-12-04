@@ -1,0 +1,42 @@
+\documentclass[12pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\tikzset{
+  stage/.style={draw, rounded corners=3pt, align=center, inner sep=6pt, line width=0.6pt},
+  datab/.style={stage, fill=blue!6},
+  procb/.style={stage, fill=orange!8},
+  modelb/.style={stage, fill=green!7},
+  evalb/.style={stage, fill=violet!7},
+  flow/.style={-{Stealth[length=2.5mm]}, line width=0.7pt},
+  rqtag/.style={draw, fill=white, rounded corners=2pt, inner sep=2pt}
+}
+\begin{document}
+\setlength{\textwidth}{6in}\setlength{\linewidth}{6in}%
+\begin{tikzpicture}[x=1.05cm, y=0.62cm]
+  \foreach \m [count=\i from 0] in {118576,117092,118575,132877,118577,128058,118578,128057,117093} {
+    \node[rotate=50, anchor=south west] at (\i+0.25,5.05) {\m};
+  }
+  \node[anchor=south, align=center] at (9.95,5.05) {Test\\windows};
+  \node[anchor=south, align=center] at (11.75,5.05) {Test\\HEADER};
+  \foreach \f/\a/\b/\w/\h in {0/0/1/{2,204}/6, 1/2/3/{2,213}/7, 2/4/5/{2,213}/5, 3/6/7/{2,207}/6, 4/8/8/{1,091}/3} {
+    \pgfmathsetmacro{\y}{4-\f}
+    \node[anchor=east] at (-0.1,\y+0.5) {Fold \f};
+    \foreach \c in {0,...,8} {
+      \draw[fill=blue!12, draw=white, line width=1pt] (\c,\y) rectangle (\c+1,\y+1);
+    }
+    \draw[fill=orange!55, draw=white, line width=1pt] (\a,\y) rectangle (\a+1,\y+1);
+    \draw[fill=orange!55, draw=white, line width=1pt] (\b,\y) rectangle (\b+1,\y+1);
+    \node at (9.95,\y+0.5) {\w};
+    \node at (11.75,\y+0.5) {\h};
+  }
+  \draw[fill=orange!55] (0,-1.1) rectangle (0.5,-0.7); \node[anchor=west] at (0.55,-0.9) {test};
+  \draw[fill=blue!12] (2.2,-1.1) rectangle (2.7,-0.7); \node[anchor=west] at (2.75,-0.9) {train};
+\end{tikzpicture}
+\end{document}

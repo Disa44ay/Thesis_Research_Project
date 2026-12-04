@@ -1,0 +1,29 @@
+\documentclass[12pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\setlength{\textwidth}{6in}\setlength{\linewidth}{6in}%
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, width=0.7\linewidth, height=3.6cm,
+  xmode=log, xmin=5, xmax=5000,
+  xlabel={Calibration error, pixels (log scale)},
+  symbolic y coords={FIX,SHIP}, ytick=data,
+  yticklabels={After correction, As shipped},
+  bar width=10pt, enlarge y limits=0.45,
+  nodes near coords, nodes near coords style={anchor=west},
+  point meta=explicit symbolic,
+  axis x line*=bottom, axis y line*=left,
+]
+\addplot[fill=red!45, draw=red!70!black] coordinates {(18.07,FIX) [18] (1260.95,SHIP) [1261]};
+\end{axis}
+\end{tikzpicture}
+\end{document}

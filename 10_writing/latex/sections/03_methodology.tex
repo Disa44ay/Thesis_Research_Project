@@ -1,0 +1,343 @@
+% Shared TikZ styles for this chapter (drawing styles only, no font changes).
+\tikzset{
+  stage/.style={draw, rounded corners=3pt, align=center, inner sep=6pt, line width=0.6pt},
+  datab/.style={stage, fill=blue!6},
+  procb/.style={stage, fill=orange!8},
+  modelb/.style={stage, fill=green!7},
+  evalb/.style={stage, fill=violet!7},
+  flow/.style={-{Stealth[length=2.5mm]}, line width=0.7pt},
+  rqtag/.style={draw, fill=white, rounded corners=2pt, inner sep=2pt}
+}
+
+\section{Overall Framework}
+\label{sec:meth_framework}
+
+Figure~\ref{fig:framework} shows the complete pipeline of this thesis, from the raw dataset to the final diagnostic tests. Each stage is explained in its own section below, and each research question is answered at a specific stage: RQ1 by the data audit, RQ2 by the input probes, and RQ3 by the relation models and the relation dropout test.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch03_fig01.pdf}
+\caption[Full thesis pipeline]{The full thesis pipeline. Blue boxes are data, orange boxes are data preparation, green boxes are the models and their training, and violet boxes are evaluation. The tags show where each research question is answered.}
+\label{fig:framework}
+\end{figure}
+
+\section{Dataset}
+\label{sec:meth_dataset}
+
+All experiments use release v1.2 of SoccerTrack v2~\cite{soccertrack_v2}. Each match is recorded as fixed-camera 4K panoramic video that covers the whole pitch, and each frame comes with the positions, identities, roles and teams of the players, supplied by a commercial tracking provider, plus timestamped ball action events. Figure~\ref{fig:frame_example} shows what one frame of this data looks like.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\IfFileExists{figures/thesis_align_box_overlay_117092_H1_v12.jpg}{%
+  \includegraphics[width=\linewidth]{figures/thesis_align_box_overlay_117092_H1_v12.jpg}%
+}{%
+  \fbox{\parbox[c][5cm][c]{0.95\linewidth}{\centering
+  Image placeholder. Upload \texttt{thesis\_align\_box\_overlay\_117092\_H1\_v12.jpg}\\
+  from \texttt{Thesis\_Project\_v12/docs/images/thesis/05\_alignment/}\\
+  into the Overleaf folder \texttt{figures/}.}}%
+}
+\caption[Panoramic frame with game-state player boxes]{A panoramic frame from match 117092 (first half) with the game-state player boxes drawn on it. The boxes sit on the players, which is what a correctly aligned frame looks like.}
+\label{fig:frame_example}
+\end{figure}
+
+The dataset has ten matches. One match, 132831, is excluded because two of its calibration keypoints are swapped, a defect documented by the dataset maintainers that corrupts its player coordinates (Figure~\ref{fig:intro_132831}). The remaining nine matches give 9,928 cleaned windows. Table~\ref{tab:matches} lists them, together with the windows removed by cleaning (Section~\ref{sec:meth_audit}) and the test fold each match belongs to.
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Usable matches, windows and test folds]{The nine usable matches. Windows are counted after cleaning; ``removed'' counts the windows dropped by the cleaning step. Each match is the test set of exactly one of the five folds.}
+\label{tab:matches}
+\begin{tabular}{lrrc}
+\toprule
+Match & Windows used & Removed by cleaning & Test fold \\
+\midrule
+117092 & 1,052 & 13 & 0 \\
+118576 & 1,152 & 0 & 0 \\
+118575 & 1,143 & 6 & 1 \\
+132877 & 1,070 & 12 & 1 \\
+118577 & 1,133 & 13 & 2 \\
+128058 & 1,080 & 0 & 2 \\
+118578 & 1,117 & 0 & 3 \\
+128057 & 1,090 & 0 & 3 \\
+117093 & 1,091 & 0 & 4 \\
+\midrule
+Total & 9,928 & 44 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The dataset has twelve event classes. We keep the ten ball-action classes used in the anticipation literature~\cite{dalal2025faantra} and drop GOAL and FREE KICK. Figure~\ref{fig:classes} shows how often each class appears as a target in the 9,928 windows. Two classes, PASS and DRIVE, make up most of the targets, while HEADER appears only 27 times. This imbalance is why we report mAP9 next to mAP10 and weight the class loss (Section~\ref{sec:meth_training}).
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch03_fig02.pdf}
+\caption[Targets per action class]{Number of targets per action class in the training windows. The scale is logarithmic so that the rare classes stay visible.}
+\label{fig:classes}
+\end{figure}
+
+\section{Data Audit and Cleaning}
+\label{sec:meth_audit}
+
+Combining two data streams is only safe if they describe the same moment and if neither of them secretly contains the answer. Before training, we therefore audited every match half. Table~\ref{tab:audit} lists what the audit found and what we did about each problem. This audit answers RQ1.
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Data audit findings]{Problems found by the data audit, and how each one was handled.}
+\label{tab:audit}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.2cm}}
+\toprule
+Problem & What we found & How it was handled \\
+\midrule
+Video start offset & About 1~s in 14 of 20 halves, absent in 6 & Aligned per half on the video's own frame clock, never as a fixed constant \\
+Missing tail video & About 10~s missing at the end of 10 of 20 halves & Recorded per half; windows follow the decoded video's own frame clock \\
+Calibration defect & Two swapped keypoints in match 132831 & Whole match excluded \\
+Ball-track leak & The ball track is interpolated between events, so it points at the next event & Ball track never used as a model input \\
+Off-pitch players & Player cells far outside the pitch or with too many players in a team & Masked by a fixed rule; flagged windows dropped \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Alignment Between Video and Game State}
+
+The game state is aligned to the video by a simple rule: annotation frame $k$ belongs to decoded video frame $k$, counted from the first decoded frame of each half. Figure~\ref{fig:align} shows the check we used to test this rule. For two match halves, we decoded video frames at the aligned position and at shifts of up to two feature rows (0.4~s) in each direction. We then measured image sharpness inside the game-state player boxes using the variance of the Laplacian~\cite{pechpacheco2000diatom}. If the boxes sit on the players, the area inside them contains sharp player edges; if they are shifted, the boxes cover more empty grass. In both halves, sharpness peaks at zero shift, which supports the alignment rule.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch03_fig03.pdf}
+\caption[Alignment check between video and game state]{Alignment check. Mean sharpness inside the game-state player boxes peaks when video and game state are not shifted.}
+\label{fig:align}
+\end{figure}
+
+This check supports the alignment but does not prove it for every half. Two night halves still show boxes that land beside the players on visual inspection. An independent detector-based audit with YOLOv8n~\cite{jocher2023yolov8} compared the boxes with detected players in 40 frames from each of six halves: between 20 and 46\% of the boxes were matched on average in five of them, but only 5\% in the night half of match 117092. A low rate at night can come from misplaced boxes or from the detector missing players in dark footage, and this audit cannot separate the two; on visual inspection, however, the boxes in that half sit on empty grass. We report both as limitations rather than hide them.
+
+\subsection{Cleaning Rules}
+
+Two rules clean the game state without breaking the frame-by-frame alignment with the video:
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+  \item \textbf{Off-pitch rule.} A player cell is masked if it lies more than 5~m outside the pitch, or if its team has more than 11 players present in that frame. Cells just outside the lines are kept, because they are real players at throw-ins, corners and the goal line.
+  \item \textbf{Flag, do not delete.} Extreme cells are masked, frames that contain them are flagged, and windows with a flagged frame in the observation span are dropped. Frames are never deleted, so the game-state index always matches the video index.
+\end{itemize}
+These rules removed 44 of 9,972 windows (Table~\ref{tab:matches}).
+
+\section{Task and Windowing}
+\label{sec:meth_windows}
+
+We follow the SoccerNet 2026 ball action anticipation protocol. A window gives the model the last 30~seconds of the match and asks for every ball action in the next 5~seconds. A new window starts every 5~seconds, and no window crosses from one half into the other. Figure~\ref{fig:windows} shows this layout.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch03_fig04.pdf}
+\caption[Window protocol]{The window protocol. Each window observes 30~s and predicts the next 5~s; the next window starts 5~s later.}
+\label{fig:windows}
+\end{figure}
+
+All inputs are resampled to a 5~Hz grid, so one window has
+\begin{equation}
+K = 30\ \text{s} \times 5\ \text{Hz} = 150
+\label{eq:k}
+\end{equation}
+time steps. The 25~fps video is sampled every fifth frame, which matches the 5~Hz grid exactly.
+
+\section{Model Inputs}
+\label{sec:meth_inputs}
+
+Each window provides up to three inputs. All of them are aligned on the same 150 time steps.
+
+\textbf{Video.} Each sampled frame passes through a frozen ResNet-18~\cite{he2016deep} pretrained on ImageNet~\cite{deng2009imagenet}, with its classification head removed. This gives one 512-dimensional vector per time step:
+\begin{equation}
+\mathbf{X}_{\text{vis}} \in \mathbb{R}^{150 \times 512}.
+\label{eq:vis}
+\end{equation}
+The features are extracted once and stored, so the backbone is never trained.
+
+\textbf{Game state.} A half can contain up to $S = 35$ player slots, because substitutes add slots. For time step $k$ and slot $i$, the state is
+\begin{equation}
+\mathbf{s}_{k,i} = (x_{k,i},\, y_{k,i},\, v^{x}_{k,i},\, v^{y}_{k,i}), \qquad m_{k,i} \in \{0, 1\},
+\label{eq:state}
+\end{equation}
+where $(x, y)$ is the pitch position, $(v^{x}, v^{y})$ is the velocity computed over a 25-frame lag, and $m_{k,i}$ is a presence mask that is 1 when the slot holds a player. In the second training run (Section~\ref{sec:res_run2}), position and velocity are z-score normalized with statistics from the training folds only, and masked slots are set back to zero after normalization; the first run used them unnormalized.
+
+\textbf{Pair features (B4 only).} For every pair of slots $(i, j)$, the flat relation model receives
+\begin{equation}
+\mathbf{r}_{k,ij} = \big( \lVert \mathbf{p}_{k,i} - \mathbf{p}_{k,j} \rVert,\ \mathbf{1}[\text{team}_i = \text{team}_j],\ \lVert \mathbf{v}_{k,i} - \mathbf{v}_{k,j} \rVert \big),
+\label{eq:pairs}
+\end{equation}
+that is, the distance between the two players, whether they are on the same team, and their relative speed. With 35 slots there are $\binom{35}{2} = 595$ pairs, so each time step has $595 \times 3 = 1{,}785$ values. Pairs with a missing player are set to zero and marked invalid.
+
+\section{Model Architecture}
+\label{sec:meth_model}
+
+All learned models share one architecture, shown in Figure~\ref{fig:model}. Each input has its own small encoder that turns it into a 128-dimensional vector per time step. The vectors are fused, passed through a Transformer encoder~\cite{vaswani2017attention} over the 150 time steps, and read by a decoder with a fixed set of learned queries. Each query predicts one possible future event.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch03_fig05.pdf}
+\caption[Shared architecture of the learned models]{The shared architecture of the learned models B1 to B5. Each variant switches branches on or off; the encoder, decoder and output heads are the same for all.}
+\label{fig:model}
+\end{figure}
+
+\subsection{Branch Encoders}
+
+The video branch is a single linear layer that maps each 512-dimensional frame feature to 128 dimensions.
+
+The game-state branch encodes each player separately with a small two-layer network $\phi$ and then averages over the players present:
+\begin{equation}
+\mathbf{h}^{\text{state}}_{k} = W \cdot \frac{\sum_{i=1}^{S} m_{k,i}\, \phi(\mathbf{s}_{k,i})}{\max\!\big(1, \sum_{i=1}^{S} m_{k,i}\big)}.
+\label{eq:statepool}
+\end{equation}
+Because of the average, the result does not depend on the order of the player slots~\cite{zaheer2017deepsets}, and empty slots do not count.
+
+The two relation branches differ in both input and structure:
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+  \item \textbf{B4, flat relations.} The 1,785 pair values of Equation~\eqref{eq:pairs} are flattened and passed through a two-layer network.
+  \item \textbf{B5, attention relations.} Each present player's position and velocity is projected to 128 dimensions, and one layer of masked multi-head self-attention lets every player attend to every other player. A residual connection and layer normalization~\cite{ba2016layernorm} follow, and the result is averaged over the players present:
+  \begin{equation}
+  \mathbf{h}^{\text{rel}}_{k} = \operatorname{mean}_{i:\,m_{k,i}=1}\, \operatorname{LN}\!\big(\mathbf{z}_{k,i} + \operatorname{Attn}(\mathbf{Z}_k)_i\big),
+  \label{eq:attn}
+  \end{equation}
+  where $\mathbf{z}_{k,i}$ is the projected state of player $i$. B5 receives no pair features and no team information.
+\end{itemize}
+
+\subsection{Fusion, Encoder and Decoder}
+
+When more than one branch is active, their outputs are concatenated and mapped back to 128 dimensions:
+\begin{equation}
+\mathbf{e}_{k} = W_f \big[\, \mathbf{h}^{\text{vis}}_{k} \,;\, \mathbf{h}^{\text{state}}_{k} \,;\, \mathbf{h}^{\text{rel}}_{k} \,\big] + \mathbf{p}_{k},
+\label{eq:fusion}
+\end{equation}
+where $\mathbf{p}_{k}$ is a learned position embedding for time step $k$. The Transformer encoder then mixes information across the 150 time steps. The decoder follows the FUTR design~\cite{gong2022futr}: a fixed set of $Q$ learned queries attends to the encoder output, and each query produces three outputs: an actionness score (is there an event?), a class (which action?) and a time (when, as a fraction of the 5-second horizon). $Q$ is set per fold to the largest number of actions in any training window plus five, so every real event can be matched.
+
+\section{The B0 to B5 Model Ladder}
+\label{sec:meth_ladder}
+
+The six models form a ladder that adds one component at a time (Table~\ref{tab:ladder}). Comparing neighbouring rungs isolates what each component adds.
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[The B0 to B5 models]{The six models. All learned models share the architecture of Figure~\ref{fig:model}; only the active branches differ.}
+\label{tab:ladder}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{7.6cm}r}
+\toprule
+Model & Inputs & Parameters \\
+\midrule
+B0 & None; training-set class frequencies and mean event times & 0 \\
+B1 & Video only & 1,410,191 \\
+B2 & Game state only & 1,349,967 \\
+B3 & Video and game state & 1,448,527 \\
+B4 & B3 plus flat pair features (distance, same team, relative speed) & 1,587,535 \\
+B5 & B3 plus attention over player positions and velocities & 1,531,855 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+B0 is a statistical floor with no learned weights: any model that does not clearly beat it has learned nothing useful. B1 and B2 test each input on its own. B3 fuses them. B4 and B5 add two different kinds of relation modelling on top of B3.
+
+\section{Training}
+\label{sec:meth_training}
+
+\subsection{Matching Predictions to Events}
+
+A window can contain several events, and the model outputs $Q$ predictions in no fixed order. Following DETR~\cite{carion2020detr}, we first match predictions to ground-truth events one to one. The cost of assigning query $q$ to event $n$ combines how likely the query thinks the event's class is and how far apart the two times are:
+\begin{equation}
+C_{qn} = -\,P_q(c_n) + \big| \hat{\tau}_q - \tau_n \big|,
+\label{eq:cost}
+\end{equation}
+where $P_q(c_n)$ is the probability that query $q$ assigns to the true class $c_n$, and $\hat{\tau}_q$ and $\tau_n$ are the predicted and true times, both normalized to the 5-second horizon. The Hungarian method~\cite{kuhn1955hungarian} finds the assignment with the lowest total cost. Matched queries learn to predict their event; unmatched queries learn to predict ``no event''.
+
+\subsection{Loss Function}
+
+Three losses are computed after matching:
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+  \item $L_{\text{act}}$: binary cross-entropy on actionness, with target 1 for matched queries and 0 for the rest;
+  \item $L_{\text{cls}}$: cross-entropy on the class of matched queries, with class weights;
+  \item $L_{\text{time}}$: absolute error between predicted and true times of matched queries.
+\end{itemize}
+The class weights grow with the square root of how rare a class is, are normalized to a weighted mean of 1, and are capped at 10 times, so that rare classes such as HEADER count more without dominating training. Instead of hand-picking how much each loss counts, the model learns the balance itself, following Kendall et al.~\cite{kendall2018multitask}:
+\begin{equation}
+L = \sum_{t \in \{\text{act},\, \text{cls},\, \text{time}\}} \Big( \tfrac{1}{2}\, e^{-s_t}\, L_t + \tfrac{1}{2}\, s_t \Big),
+\label{eq:kendall}
+\end{equation}
+where each $s_t$ is a learned log-variance. A task whose loss is noisy gets a larger $s_t$ and therefore counts less, and the $\tfrac{1}{2} s_t$ term stops the model from simply ignoring every task.
+
+\subsection{Optimization}
+
+Table~\ref{tab:hyper} lists the training settings, which are identical for every model and fold. Because the weighted loss in Equation~\eqref{eq:kendall} can keep decreasing without the model improving, early stopping uses the raw, unweighted validation loss.
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Training settings]{Training settings shared by all learned models.}
+\label{tab:hyper}
+\begin{tabular}{ll}
+\toprule
+Setting & Value \\
+\midrule
+Optimizer & AdamW~\cite{loshchilov2019adamw}, learning rate $10^{-4}$ \\
+Batch size & 16 windows \\
+Epochs & up to 60, early stopping with patience 5 \\
+Model width & 128, with 4 attention heads \\
+Encoder / decoder layers & 4 / 2 \\
+Input normalization & none (run 1); z-score, training folds only (run 2) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Evaluation Protocol}
+\label{sec:meth_eval}
+
+\subsection{Metric}
+
+A predicted event counts as correct if it has the right class and its time is within a tolerance $\delta$ of an unmatched true event. Each prediction is ranked by its actionness score, and average precision $\text{AP}_c(\delta)$ is computed per class from the ranked list. The final score averages over the five tolerances of 1 to 5 seconds and over the classes:
+\begin{equation}
+\text{mAP} = \frac{1}{|\mathcal{C}|} \sum_{c \in \mathcal{C}} \frac{1}{5} \sum_{\delta=1}^{5} \text{AP}_c(\delta).
+\label{eq:map}
+\end{equation}
+With $\mathcal{C}$ as all ten classes this gives mAP10, the primary metric. With HEADER removed it gives mAP9, which shows whether a ranking depends on that one rare class. For reference, we also report scores from the official SoccerNet evaluation code; these are labelled as such and not mixed with the main scores.
+
+\subsection{Cross-Validation and Statistics}
+
+The main protocol is 5-fold cross-validation grouped by match (Table~\ref{tab:matches}), so no match is ever in both training and test. Models are compared fold by fold with a paired Wilcoxon signed-rank test~\cite{wilcoxon1945}. With $n$ folds, the smallest two-sided $p$-value this test can give is
+\begin{equation}
+p_{\min} = 2 \times \left(\tfrac{1}{2}\right)^{n}, \qquad p_{\min}(n{=}5) = 0.0625, \qquad p_{\min}(n{=}9) \approx 0.0039.
+\label{eq:pmin}
+\end{equation}
+With five folds, no comparison can reach $p < 0.05$, however consistent it is. For the relation comparisons we therefore also use nine leave-one-match-out folds, each holding out one match. All p-values across the ten pairwise comparisons among B1 to B5 are corrected with Holm's method~\cite{holm1979simple}, and paired bootstrap confidence intervals with 10,000 repetitions~\cite{efron1994introduction} show the direction of differences when tests are underpowered.
+
+Figure~\ref{fig:folds} shows the fold layout. Each row is one fold: its test matches (orange) are scored by a model trained on all the other matches (blue), and every match is tested exactly once. Matches were assigned greedily, the largest remaining match to the fold with the fewest windows, with at most two matches per fold. Nine matches do not split evenly into five folds, so fold~4 tests a single match and trains on 89\% of the windows instead of about 78\%. Two matches per test fold were preferred over one because rare classes need enough test events: with one match per fold, HEADER would have only a few events in each test set and its average precision would be mostly noise. The assignment was checked so that every fold has at least three HEADER events in its test set. A class with no events in a test set would be left out of that fold's mean rather than scored as zero, but with this layout no class is missing.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch03_fig06.pdf}
+\caption[Fold layout of the cross-validation]{Fold layout of the 5-fold cross-validation. Each row is one fold; orange matches are its test set and blue matches its training set. The two right columns give the number of test windows and test HEADER events in each fold.}
+\label{fig:folds}
+\end{figure}
+
+\section{Diagnostic Probes}
+\label{sec:meth_probes}
+
+A good score does not show what a model relies on. We therefore test the trained models directly, without retraining, by changing their inputs at test time (Figure~\ref{fig:probes}).
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch03_fig07.pdf}
+\caption[Input probes]{The three input probes, applied at test time to trained models. A model that needs an input loses accuracy when it is removed; a model that uses moment-specific information also loses accuracy when the input is replaced.}
+\label{fig:probes}
+\end{figure}
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+  \item \textbf{Remove.} The video or the game state is set to zero. Removing the game state also removes the relation inputs, because they are derived from it.
+  \item \textbf{Replace.} The input of each window is swapped with that of another window in the same test batch. Batches hold 16 consecutive windows, so the replacement comes from a nearby moment in the same half. Video and game state are replaced in exactly the same way, so their costs can be compared directly.
+  \item \textbf{Remove players.} A growing share of the players present in each frame is masked out. If the model uses game-state content, accuracy should fall gradually. A video-only model, which never reads the game state, serves as a control and should not change at all.
+\end{itemize}
+
+Finally, to test whether the flat relation model fails because it overfits, we retrain it with dropout~\cite{srivastava2014dropout} on the output of its relation branch, at a rate of 0.4, and compare it with the plain model on the same nine leave-one-match-out folds.

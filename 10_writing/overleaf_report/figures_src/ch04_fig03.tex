@@ -1,0 +1,44 @@
+\documentclass[12pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\setlength{\textwidth}{6in}\setlength{\linewidth}{6in}%
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.75\linewidth, height=8cm,
+  xmin=-0.026, xmax=0.024,
+  xtick={-0.02,-0.01,0,0.01,0.02},
+  xlabel={Difference in mAP10, first model minus second},
+  symbolic y coords={P10,P9,P8,P7,P6,P5,P4,P3,P2,P1},
+  ytick={P10,P9,P8,P7,P6,P5,P4,P3,P2,P1},
+  yticklabels={B5 $-$ B4, B5 $-$ B3, B4 $-$ B3, B5 $-$ B2, B4 $-$ B2, B3 $-$ B2, B5 $-$ B1, B4 $-$ B1, B3 $-$ B1, B2 $-$ B1},
+  enlarge y limits=0.06,
+  xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3},
+  scaled x ticks=false,
+  grid=major, grid style={gray!20},
+]
+\draw[dashed, gray] (axis cs:0,P10) -- (axis cs:0,P1);
+\addplot[only marks, mark=*, blue!70!black,
+  error bars/.cd, x dir=both, x explicit]
+  coordinates {
+  (0.0091,P1) -= (0.0085,0) += (0.0102,0)
+  (0.0063,P2) -= (0.0054,0) += (0.0053,0)
+  (0.0009,P3) -= (0.0075,0) += (0.0073,0)
+  (0.0024,P4) -= (0.0059,0) += (0.0064,0)
+  (-0.0028,P5) -= (0.0111,0) += (0.0086,0)
+  (-0.0082,P6) -= (0.0150,0) += (0.0123,0)
+  (-0.0067,P7) -= (0.0086,0) += (0.0082,0)
+  (-0.0054,P8) -= (0.0066,0) += (0.0059,0)
+  (-0.0039,P9) -= (0.0060,0) += (0.0059,0)
+  (0.0015,P10) -= (0.0085,0) += (0.0083,0)};
+\end{axis}
+\end{tikzpicture}
+\end{document}

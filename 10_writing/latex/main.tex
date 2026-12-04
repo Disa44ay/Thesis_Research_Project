@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{cite}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\title{\textbf{State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football}}
+\author{Your Name}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Anticipating high-speed, multi-agent actions in broadcast sports is a fundamental challenge at the intersection of computer vision and spatio-temporal modeling. While recent literature widely presumes that multimodal fusion---combining high-capacity visual backbones with geometric player tracking and relational graph neural networks (GNNs)---is strictly advantageous, the actual functional contributions of these modalities remain poorly understood. In this work, we present a systematic empirical and causal diagnosis of multimodal fusion for short-horizon Ball Action Anticipation (BAA) on the benchmark SoccerTrack v2 dataset.
+
+Through a controlled spectrum of baseline architectures ($B_0$--$B_5$) evaluated across 9,928 multi-camera instances, our findings reveal two critical structural phenomena: (1) \textbf{Modality Asymmetry and Visual Redundancy}: Causal perturbation and dose-response probes demonstrate that models develop an overwhelming functional reliance on coordinate tracking physics; shuffling player state induces a catastrophic $-14.3\%$ performance collapse, whereas shuffling visual features results in negligible ($-0.8\%$) degradation, showing that visual representations serve primarily as static spatial anchors rather than dynamic drivers. (2) \textbf{The Relational Inductive Bias Trap}: Naive pairwise relational encoding ($B_4$) actively degrades anticipation relative to flat state ($p = 0.019$, paired $t$-test / Wilcoxon), suffering from gradient scale-dominance and latent redundancy. We demonstrate that this representational collapse can be mitigated through targeted relation-branch dropout ($p=0.4$), recovering performance from $0.1121$ to $0.1497$ $\text{mAP}_{10}$. Furthermore, per-class decomposition reveals a sharp divergence: field-wide actions (\texttt{PASS}) suffer from dense relational noise, while local convergence actions (\texttt{DRIVE}, \texttt{TACKLE}) selectively benefit from explicit interaction modeling. Our results provide an empirical blueprint and cautionary guidelines for designing multimodal anticipation architectures in multi-agent environments.
+\end{abstract}
+
+\tableofcontents
+
+\chapter{Introduction}
+\input{sections/01_introduction}
+
+\chapter{Related Work and Taxonomy}
+\input{sections/02_related_work}
+
+\chapter{Methodology and Experimental Integrity}
+\input{sections/03_methodology}
+
+\chapter{Empirical Results and Diagnostic Analysis}
+\input{sections/04_results_diagnostics}
+
+\chapter{Discussion, Guidelines and Conclusion}
+\input{sections/05_discussion_conclusion}
+
+\appendix
+\input{sections/06_appendix}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

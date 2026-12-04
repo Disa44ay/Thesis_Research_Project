@@ -1,0 +1,131 @@
+% ######################################################################
+% #                 LAYOUT SETTINGS -- DO NOT EDIT                      #
+% #    (identical to ../../../../Format/main.tex, format matches exactly)
+% ######################################################################
+
+\usepackage[letterpaper,left=1.5in,right=1in,top=1in,bottom=1in,
+            footskip=0.45in]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tocbibind}
+\usepackage[titles]{tocloft}
+\usepackage[font=bf,labelsep=quad]{caption}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{etoolbox}
+% Figures and tables (added 2026-11-08, approved by the researcher): drawing and chart
+% packages only, no font changes. Section files may use them freely.
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs}
+
+\newcommand{\WordFont}[2]{%
+  \def\baselinestretch{1}\fontsize{#1}{\fpeval{#1*1.149*#2}}\selectfont}
+\newcommand{\WordSpacing}[1]{\setstretch{\fpeval{#1*1.149*12/14.5}}}
+
+\WordSpacing{2.0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+% Line breaking (added 2026-11-08): lets TeX stretch spaces a little before a
+% line overflows the margin. Spacing only, no font change.
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\guidance}[1]{\textcolor{red}{#1}}
+\newcommand{\HeadingAlign}{\centering}
+
+\titleformat{\chapter}[display]
+  {\centering\bfseries\WordFont{16}{1.0}}
+  {CHAPTER \thechapter}
+  {37pt}
+  {}
+\titlespacing*{\chapter}{0pt}{50pt}{24pt}
+
+\titleformat{name=\chapter,numberless}[block]
+  {\HeadingAlign\bfseries\WordFont{16}{1.0}}{}{0pt}{}
+\titlespacing*{name=\chapter,numberless}{0pt}{33pt}{24pt}
+
+\titleformat{\section}{\bfseries\WordFont{14}{1.0}}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{18pt}{6pt}
+\titleformat{\subsection}{\bfseries\WordFont{13}{1.0}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{14pt}{4pt}
+
+\pagestyle{plain}
+
+\DeclareCaptionFont{nine}{\WordFont{9}{1.0}}
+\captionsetup{font={bf,nine},labelfont={bf,nine},labelsep=quad}
+\captionsetup[table]{position=above,skip=6pt}
+\captionsetup[figure]{position=below,skip=6pt}
+
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\listtablename}{LIST OF TABLES}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\renewcommand{\bibname}{References}
+
+\renewcommand{\cftchapfont}{\bfseries\WordFont{12}{1.15}}
+\renewcommand{\cftchappagefont}{\bfseries\WordFont{12}{1.15}}
+\renewcommand{\cftchappresnum}{CHAPTER~}
+\renewcommand{\cftchapaftersnum}{~}
+\setlength{\cftchapnumwidth}{1.15in}
+\renewcommand{\cftchapleader}{\hfill}
+\renewcommand{\cftsecfont}{\bfseries\WordFont{10}{1.15}}
+\renewcommand{\cftsecpagefont}{\bfseries\WordFont{10}{1.15}}
+\renewcommand{\cftsecleader}{\hfill}
+\renewcommand{\cftsubsecfont}{\bfseries\WordFont{10}{1.15}}
+\renewcommand{\cftsubsecpagefont}{\bfseries\WordFont{10}{1.15}}
+\renewcommand{\cftsubsecleader}{\hfill}
+\setlength{\cftchapindent}{0pt}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{0pt}
+\setlength{\cftsecnumwidth}{0.67in}
+\setlength{\cftsubsecnumwidth}{0.67in}
+\setlength{\cftbeforechapskip}{5pt}
+\setlength{\cftbeforesecskip}{5pt}
+\setlength{\cftbeforesubsecskip}{5pt}
+\renewcommand{\cfttabpresnum}{Table~}
+\renewcommand{\cftfigpresnum}{Figure~}
+\setlength{\cfttabnumwidth}{0.9in}
+\setlength{\cftfignumwidth}{0.95in}
+\setlength{\cfttabindent}{0pt}
+\setlength{\cftfigindent}{0pt}
+\renewcommand{\cfttableader}{\hfill}
+\renewcommand{\cftfigleader}{\hfill}
+
+% ---- References (BibTeX): IEEE style, 1.5 spacing, 6 pt between entries.
+%      \BibIntro is printed under the "References" heading.
+\newcommand{\BibIntro}{}
+\patchcmd{\thebibitemlist}{\list}{\BibIntro\list}{}{}
+\patchcmd{\thebibitemlist}{\sloppy}{\setlength{\itemsep}{6pt}\sloppy}{}{}
+
+\newcommand{\SignLine}{\rule{2.1in}{0.4pt}}
+
+% ---- Format lock: heading styles and heading spacing are set above and
+%      nowhere else. Any \titleformat or \titlespacing inside a section
+%      file stops the compile with an error. Section files may change
+%      only body spacing (\WordSpacing, \vspace, list spacing keys).
+\makeatletter
+\AtBeginDocument{%
+  \renewcommand{\titleformat}{\@latex@error{\string\titleformat\space is
+    only allowed in preamble/01_layout_settings.tex}{Section files may
+    change spacing only.}}%
+  \renewcommand{\titlespacing}{\@latex@error{\string\titlespacing\space is
+    only allowed in preamble/01_layout_settings.tex}{Section files may
+    change spacing only.}}%
+}
+\makeatother
+
+% ######################################################################
+% #                     END OF LAYOUT SETTINGS                          #
+% ######################################################################

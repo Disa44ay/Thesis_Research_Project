@@ -1,0 +1,30 @@
+\begingroup
+\setstretch{1}\setlength{\parskip}{0pt}
+\thispagestyle{plain}
+\vspace*{6pt}
+{\WordFont{12}{1.05}
+The undergraduate thesis titled \textbf{\ThesisTitle} submitted by \StudentNamesInline{}
+has been accepted as satisfactory in fulfillment of the requirement for the
+degree of Bachelor of Science (B.Sc.) in Computer Science and Engineering (CSE) to be
+awarded by East Delta University.\par}
+
+\vspace{36pt}
+{\centering\WordFont{14}{1.0} Board of Examiners\par}
+\vspace{40pt}
+
+% Role labels are aligned to the right margin (6.00 in text width)
+\newcommand{\Examiner}[3]{%
+  \noindent\hspace*{0.33in}\parbox[t]{\dimexpr\textwidth-0.33in}{%
+  \WordFont{12}{1.07}%
+  \textbf{#1}\hfill\textbf{#3}\\
+  #2\\
+  School of Science, Engineering and Technology\\
+  East Delta University}\par}
+
+\Examiner{\ChairmanName}{\ChairmanDesignation}{Chairman}
+\vspace{72pt}
+\Examiner{\ReviewerName}{\ReviewerDesignation}{Reviewer}
+\vspace{72pt}
+\Examiner{\SupervisorName}{\SupervisorDesignation}{Supervisor}
+\endgroup
+\clearpage

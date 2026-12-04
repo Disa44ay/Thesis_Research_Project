@@ -1,0 +1,52 @@
+% =====================================================================
+%   FORMAT RULE (strict)
+%   Fonts, heading styles (chapter, section, subsection), caption and
+%   table-of-contents styles are defined ONLY in
+%   preamble/01_layout_settings.tex, copied from the EDU template.
+%   Every chapter, section, subsection and paragraph uses those styles.
+%
+%   A section file may change spacing only:
+%     \WordSpacing{n}   line spacing for a block, e.g. {\WordSpacing{1.5} ... \par}
+%     \vspace{..}       vertical gaps
+%     itemsep / topsep  list spacing
+%   It must not use \fontsize, \selectfont, \small, \large, \Huge and
+%   similar size commands, \titleformat, \titlespacing, \captionsetup,
+%   or font packages. Use \section and \subsection for headings, never
+%   bold text made to look like a heading. \textbf and \textit for
+%   emphasis inside a sentence are fine.
+%
+%   Exception: front_matter/01-04 (title pages, board of examiners,
+%   declaration) reproduce the template's fixed page designs and keep
+%   the template's own font sizes.
+% =====================================================================
+\documentclass[12pt]{report}
+
+\input{preamble/00_details}
+\input{preamble/01_layout_settings}
+
+
+\begin{document}
+
+\pagenumbering{roman}
+\input{front_matter/01_title_page_outer}
+\input{front_matter/02_title_page_inner}
+\input{front_matter/03_board_of_examiners}
+\input{front_matter/04_declaration}
+\input{front_matter/05_acknowledgments}
+\input{front_matter/06_ai_disclosure}
+\input{front_matter/07_table_of_contents}
+\input{front_matter/08_abbreviations}
+\input{front_matter/09_abstract}
+
+\clearpage
+\pagenumbering{arabic}
+\input{chapters/01_introduction}
+\input{chapters/02_literature_review}
+\input{chapters/03_methodology}
+\input{chapters/04_results}
+\input{chapters/05_conclusion}
+
+\input{back_matter/01_references}
+\input{back_matter/02_appendix}
+
+\end{document}

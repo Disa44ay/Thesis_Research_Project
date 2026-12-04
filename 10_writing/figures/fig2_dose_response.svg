@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <style>
+    .title { font-family: sans-serif; font-size: 18px; font-weight: bold; fill: #1e293b; text-anchor: middle; }
+    .subtitle { font-family: sans-serif; font-size: 12px; fill: #64748b; text-anchor: middle; }
+    .label { font-family: sans-serif; font-size: 13px; fill: #475569; text-anchor: middle; }
+    .legend-text { font-family: sans-serif; font-size: 12px; fill: #334155; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 4,4; }
+  </style>
+
+  <rect width="800" height="450" fill="#ffffff" rx="8" />
+
+  <text x="400" y="32" class="title">Figure 2: Causal Dose-Response: State Perturbation Decay</text>
+  <text x="400" y="52" class="subtitle">Graceful Degradation vs. Visual Control (mAP10 over Noise Level)</text>
+
+  <!-- Legend -->
+  <line x1="220" y1="75" x2="250" y2="75" stroke="#000000" stroke-width="2" stroke-dasharray="6,4" />
+  <text x="258" y="79" class="legend-text">B1 Visual Control (Flat, no state input)</text>
+
+  <line x1="480" y1="75" x2="510" y2="75" stroke="#2b5c8f" stroke-width="3" />
+  <circle cx="495" cy="75" r="4" fill="#2b5c8f" />
+  <text x="518" y="79" class="legend-text">B2 State Only</text>
+
+  <line x1="620" y1="75" x2="650" y2="75" stroke="#d95f02" stroke-width="3" />
+  <circle cx="635" cy="75" r="4" fill="#d95f02" />
+  <text x="658" y="79" class="legend-text">B3 Fusion</text>
+
+  <!-- Plot Axes -->
+  <!-- X ranges: 140 to 700 (5 points: 140, 280, 420, 560, 700) -->
+  <!-- Y ranges: 0.115 (y=370) to 0.140 (y=120) -> 10 px per 0.001 mAP -->
+  <line x1="140" y1="120" x2="140" y2="370" stroke="#94a3b8" stroke-width="1.5" />
+  <line x1="140" y1="370" x2="720" y2="370" stroke="#94a3b8" stroke-width="1.5" />
+
+  <!-- Y Ticks -->
+  <line x1="140" y1="120" x2="720" y2="120" class="grid" />
+  <text x="125" y="124" font-family="sans-serif" font-size="11" fill="#64748b" text-anchor="end">0.140</text>
+
+  <line x1="140" y1="170" x2="720" y2="170" class="grid" />
+  <text x="125" y="174" font-family="sans-serif" font-size="11" fill="#64748b" text-anchor="end">0.135</text>
+
+  <line x1="140" y1="220" x2="720" y2="220" class="grid" />
+  <text x="125" y="224" font-family="sans-serif" font-size="11" fill="#64748b" text-anchor="end">0.130</text>
+
+  <line x1="140" y1="270" x2="720" y2="270" class="grid" />
+  <text x="125" y="274" font-family="sans-serif" font-size="11" fill="#64748b" text-anchor="end">0.125</text>
+
+  <line x1="140" y1="320" x2="720" y2="320" class="grid" />
+  <text x="125" y="324" font-family="sans-serif" font-size="11" fill="#64748b" text-anchor="end">0.120</text>
+
+  <!-- X Ticks -->
+  <text x="140" y="395" class="label">0% (Clean)</text>
+  <text x="280" y="395" class="label">25%</text>
+  <text x="420" y="395" class="label">50%</text>
+  <text x="560" y="395" class="label">75%</text>
+  <text x="700" y="395" class="label">100% (Destroyed)</text>
+
+  <!-- B1 Curve: y for 0.1270 is 370 - (12 * 10) = 250 -->
+  <line x1="140" y1="250" x2="700" y2="250" stroke="#000000" stroke-width="2" stroke-dasharray="6,4" />
+
+  <!-- B2 Curve: [0.1350, 0.1365, 0.1361, 0.1284, 0.1210] -->
+  <!-- y values: 170, 155, 159, 236, 310 -->
+  <polyline points="140,170 280,155 420,159 560,236 700,310" fill="none" stroke="#2b5c8f" stroke-width="3" />
+  <circle cx="140" cy="170" r="5" fill="#2b5c8f" />
+  <circle cx="280" cy="155" r="5" fill="#2b5c8f" />
+  <circle cx="420" cy="159" r="5" fill="#2b5c8f" />
+  <circle cx="560" cy="236" r="5" fill="#2b5c8f" />
+  <circle cx="700" cy="310" r="5" fill="#2b5c8f" />
+
+  <!-- B3 Curve: [0.1334, 0.1324, 0.1326, 0.1280, 0.1234] -->
+  <!-- y values: 186, 196, 194, 240, 286 -->
+  <polyline points="140,186 280,196 420,194 560,240 700,286" fill="none" stroke="#d95f02" stroke-width="3" />
+  <circle cx="140" cy="186" r="5" fill="#d95f02" />
+  <circle cx="280" cy="196" r="5" fill="#d95f02" />
+  <circle cx="420" cy="194" r="5" fill="#d95f02" />
+  <circle cx="560" cy="240" r="5" fill="#d95f02" />
+  <circle cx="700" cy="286" r="5" fill="#d95f02" />
+
+  <!-- Annotation on knee-point -->
+  <g transform="translate(470, 175)">
+    <rect x="0" y="0" width="180" height="38" fill="#f8fafc" stroke="#64748b" stroke-width="1" rx="4" />
+    <text x="90" y="16" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0f172a">Knee-Shaped Causal Decay</text>
+    <text x="90" y="29" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#475569">State noise drops past 50% dose</text>
+  </g>
+</svg>

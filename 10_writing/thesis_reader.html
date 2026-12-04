@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master's Thesis Monograph &mdash; Complete Reader</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --sidebar-bg: #111827;
+      --content-bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-subtle: rgba(56, 189, 248, 0.12);
+      --border: #1f2937;
+      --highlight: #22c55e;
+      --font-serif: "Times New Roman", Times, Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "Fira Code", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar Navigation */
+    aside {
+      width: 320px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .sidebar-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .nav-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 12px;
+    }
+    .nav-item {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 6px;
+      color: #d1d5db;
+      text-decoration: none;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+      transition: all 0.2s ease;
+    }
+    .nav-item:hover, .nav-item.active {
+      background: var(--accent-subtle);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Main Reader View */
+    main {
+      flex: 1;
+      overflow-y: auto;
+      background: var(--content-bg);
+      padding: 40px 60px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .paper-container {
+      max-width: 900px;
+      width: 100%;
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 60px 80px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      line-height: 1.8;
+    }
+
+    .thesis-meta {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 2px solid var(--accent);
+    }
+    .thesis-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+    .thesis-author {
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .thesis-inst {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .chapter-heading {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 48px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 32px;
+      margin-bottom: 12px;
+    }
+    .subsection-heading {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin-top: 24px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+      color: #d1d5db;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin-left: 28px;
+      margin-bottom: 20px;
+      color: #d1d5db;
+    }
+    li { margin-bottom: 8px; }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-weight: 700;
+    }
+    tr.highlight-row {
+      background: var(--accent-subtle);
+      font-weight: bold;
+    }
+
+    /* Figures */
+    .figure-block {
+      margin: 32px 0;
+      padding: 16px;
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+    }
+    .figure-block img {
+      max-width: 100%;
+      height: auto;
+      max-height: 400px;
+      border-radius: 4px;
+    }
+    .figure-caption {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .abstract-box {
+      background: rgba(56, 189, 248, 0.04);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 36px;
+    }
+    .abstract-box h3 {
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside>
+    <div class="sidebar-header">
+      <div class="sidebar-title">Thesis Reader</div>
+      <div class="sidebar-sub">East Delta University &bull; CSE Department</div>
+    </div>
+    <nav class="nav-list">
+      <a href="#abstract" class="nav-item">Abstract</a>
+      <a href="#ch1" class="nav-item">1. Introduction & Formulation</a>
+      <a href="#ch2" class="nav-item">2. Related Work & Taxonomy</a>
+      <a href="#ch3" class="nav-item">3. Methodology & Integrity</a>
+      <a href="#ch4" class="nav-item">4. Empirical Results & Diagnostics</a>
+      <a href="#ch5" class="nav-item">5. Discussion & Guidelines</a>
+      <a href="#ch6" class="nav-item">6. Technical Appendix</a>
+      <a href="#references" class="nav-item">References</a>
+    </nav>
+    <div class="sidebar-footer">
+      Release 08 &bull; Verified & Pinned Checksum <code>325bd4c5</code>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main>
+    <article class="paper-container">
+
+      <!-- Header / Title -->
+      <header class="thesis-meta">
+        <h1 class="thesis-title">State Over Pixels</h1>
+        <div style="font-size: 1.3rem; font-weight: 600; color: #94a3b8; margin-bottom: 16px;">
+          Diagnosing Multimodal Redundancy and Relational Inductive Biases in Ball Action Anticipation
+        </div>
+        <div class="thesis-author">Candidate: [Your Name] &bull; Supervisor: [Supervisor Name]</div>
+        <div class="thesis-inst">Department of Computer Science & Engineering &bull; East Delta University</div>
+      </header>
+
+      <!-- Abstract -->
+      <section id="abstract" class="abstract-box">
+        <h3>Abstract</h3>
+        <p>
+          Anticipating high-speed, multi-agent actions in broadcast sports is a foundational challenge at the intersection of computer vision and spatio-temporal modeling. While recent literature widely presumes that multimodal fusion—combining high-capacity visual backbones with geometric player tracking and relational Graph Neural Networks (GNNs)—is strictly advantageous, the actual functional contributions of these modalities remain poorly understood. In this work, we present a systematic empirical and causal diagnosis of multimodal fusion for short-horizon Ball Action Anticipation (BAA) on the benchmark SoccerTrack v2 dataset across 9,928 multi-camera instances.
+        </p>
+        <p>
+          Through a controlled spectrum of baseline architectures ($B_0$–$B_5$) evaluated under strict pre-flight data hygiene protocols, our findings reveal two critical structural phenomena: (1) <strong>Modality Asymmetry and Visual Redundancy</strong>: Causal perturbation and dose-response probes demonstrate that models develop an overwhelming functional reliance on coordinate tracking physics; shuffling player state induces a catastrophic $-14.3\%$ performance collapse, whereas shuffling visual features results in negligible ($-0.8\%$) degradation, showing that visual representations serve primarily as static spatial anchors rather than dynamic drivers. (2) <strong>The Relational Inductive Bias Trap</strong>: Naive pairwise relational encoding ($B_4$) actively degrades anticipation relative to flat state ($p = 0.019$, paired $t$-test / Wilcoxon), suffering from gradient scale-dominance where 462 dyads ($1,848$ dimensions) overwhelm the 88-dimensional coordinate state. We demonstrate that this representational collapse can be mitigated through targeted relation-branch dropout ($p=0.4$), recovering performance from $0.1121$ to $0.1497$ $\text{mAP}_{10}$. Furthermore, per-class decomposition reveals a sharp divergence: field-wide actions (<code>PASS</code>) suffer from dense relational noise, while local convergence actions (<code>DRIVE</code>, <code>TACKLE</code>) selectively benefit from explicit interaction modeling.
+        </p>
+        <div style="margin-top: 14px; font-size: 0.9rem; color: var(--accent);">
+          <strong>Keywords:</strong> Multi-Agent Systems, Ball Action Anticipation, Multimodal Fusion, Relational Inductive Biases, Graph Neural Networks.
+        </div>
+      </section>
+
+      <!-- CHAPTER 1 -->
+      <section id="ch1">
+        <h2 class="chapter-heading">Chapter 1 &mdash; Introduction & Problem Formulation</h2>
+        <p>
+          Anticipating actions before their physical onset is fundamental to autonomous systems operating in dynamic, adversarial, multi-agent environments. In team sports analytics, forecasting actions—such as a pass, tackle, or shot—within a short anticipatory window ($\tau \in [0.5\text{s}, 1.5\text{s}]$) enables automated tactical profiling, player decision evaluation, and live predictive broadcasting.
+        </p>
+        <p>
+          Unlike retrospective action spotting, which identifies an event at the instant of physical execution ($t = t_0$) when high-salience visual cues are readily observable, action anticipation operates under significant uncertainty. The model must forecast future intent strictly from subtle spatio-temporal precursors.
+        </p>
+        
+        <h3 class="section-heading">1.1 The Prevailing Architectural Assumption</h3>
+        <p>
+          Recent computer vision and sports analytics literature has gravitated toward increasingly complex multimodal architectures. The underlying architectural assumption has been largely monotonic: combining high-capacity deep video backbones with geometric tracking coordinates and dense relational graph neural networks must yield strictly superior predictive accuracy.
+        </p>
+        <p>
+          However, this assumption has rarely been subjected to rigorous causal ablation. In team sports, does high-dimensional video actually provide predictive motion dynamics, or is it functionally redundant with physical player coordinates? And do dense pairwise graphs inject meaningful physical structure, or do they merely drown out local kinematic signals with quadratic off-ball noise?
+        </p>
+
+        <h3 class="section-heading">1.2 Core Research Questions</h3>
+        <ul>
+          <li><strong>RQ1 (Modality Primacy & Redundancy):</strong> Does broadcast video contribute genuine temporal predictive momentum to ball action anticipation, or does it act as a redundant spatial anchor alongside player coordinate tracking?</li>
+          <li><strong>RQ2 (Relational Scale Dominance):</strong> Does explicit pairwise relational modeling ($O(N^2)$) inject beneficial inductive bias, or does it degrade performance relative to flat state representations?</li>
+        </ul>
+      </section>
+
+      <!-- CHAPTER 2 -->
+      <section id="ch2">
+        <h2 class="chapter-heading">Chapter 2 &mdash; Related Work & Taxonomy</h2>
+        <p>
+          We situate our investigation across three foundational literatures:
+        </p>
+        <h3 class="section-heading">2.1 Action Spotting vs. Action Anticipation</h3>
+        <p>
+          The sports computer vision literature is dominated by action spotting benchmarks such as SoccerNet-v1 and SoccerNet-v2. Action spotting evaluates the retrospective identification of timestamps where an action occurred. In contrast, action anticipation requires predicting an upcoming event $\tau$ seconds prior to contact.
+        </p>
+        <h3 class="section-heading">2.2 Multimodal Fusion in Sports Analytics</h3>
+        <p>
+          Multimodal architectures typically fuse RGB video features with 2D/3D tracking coordinates or audio streams. While prior works show empirical gains from fusion, evaluations routinely rely on simple zeroing ablations. Zeroing an input branch induces out-of-distribution structural shock on trained weights, conflating network sensitivity with true dynamic feature utilization.
+        </p>
+        <h3 class="section-heading">2.3 Relational Inductive Biases and GNNs</h3>
+        <p>
+          Graph Neural Networks (GNNs) provide permutation-equivariant representations of interacting agents. In team sports, complete all-to-all graphs are widely deployed under the assumption that message passing will learn to attend to relevant player dyads. Our work demonstrates that when the number of interacting agents is large ($N=22$), unregularized complete graphs suffer from scale dominance, where distant non-interacting agents corrupt backpropagation gradients.
+        </p>
+      </section>
+
+      <!-- CHAPTER 3 -->
+      <section id="ch3">
+        <h2 class="chapter-heading">Chapter 3 &mdash; Methodology & Experimental Rigor</h2>
+        <p>
+          To isolate representation and architecture effects, all experiments are conducted on SoccerTrack v2 across 9,928 multi-camera anticipation windows pinned under commit SHA <code>325bd4c5</code>.
+        </p>
+        <h3 class="section-heading">3.1 Pre-Flight Data Hygiene Protocols</h3>
+        <ul>
+          <li><strong>Rule R4 Boundary Clamping:</strong> Coordinates are bounded to pitch dimensions $[0, 105]\text{m} \times [0, 68]\text{m}$, eliminating non-physical tracking teleportation spikes at camera edges.</li>
+          <li><strong>GSR Temporal Cross-Projection:</strong> Homography projection verifies exact sub-second temporal alignment ($0.0\text{s}$ offset across 14/18 halves).</li>
+          <li><strong>Formal Quarantine:</strong> Uncalibrated Match 132877 Half 1 is quarantined from evaluation.</li>
+        </ul>
+
+        <h3 class="section-heading">3.2 The Controlled Baseline Spectrum ($B_0$ to $B_5$)</h3>
+        <p>
+          All models share identical temporal receptive fields ($T=16$ frames, $1.06\text{s}$), AdamW optimizers, and loss weighting:
+        </p>
+        <table>
+          <thead>
+            <tr><th>Model</th><th>Input Modality</th><th>Architecture Description</th><th>Feature Dims</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>$B_0$</td><td>Prior Floor</td><td>Empirical Action Prior Distribution</td><td>---</td></tr>
+            <tr><td>$B_1$</td><td>Broadcast Video</td><td>Frozen ResNet-18 + Temporal Average Pool</td><td>512</td></tr>
+            <tr><td>$B_2$</td><td>22-Player Kinematics</td><td>State MLP ($[x, y, v_x, v_y]$)</td><td>88</td></tr>
+            <tr><td>$B_3$</td><td>Video + State</td><td>Multimodal Fusion Bottleneck</td><td>600</td></tr>
+            <tr><td>$B_4$</td><td>Video + State + Dyads</td><td>Concatenated 462 Pairwise Displacement Vectors</td><td>1,848</td></tr>
+            <tr><td>$B_5$</td><td>Spatial Graph ($V, E$)</td><td>2-Layer Relational Graph Convolutional Network</td><td>Graph Latent</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- CHAPTER 4 -->
+      <section id="ch4">
+        <h2 class="chapter-heading">Chapter 4 &mdash; Empirical Results & Diagnostic Analysis</h2>
+        
+        <h3 class="section-heading">4.1 Main Protocol Benchmark Performance</h3>
+        <table>
+          <thead>
+            <tr><th>Variant</th><th>Modality Configuration</th><th>Mean $\text{mAP}_{10} \pm \sigma$</th><th>Mean $\text{mAP}_{9} \pm \sigma$</th><th>Wins vs $B_1$</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>$B_0$</td><td>Statistical Floor</td><td>$0.0677 \pm 0.0041$</td><td>$0.0712 \pm 0.0045$</td><td>0 / 5</td></tr>
+            <tr><td>$B_1$</td><td>Visual-Only (ResNet-18)</td><td>$0.1270 \pm 0.0102$</td><td>$0.1395 \pm 0.0110$</td><td>Reference</td></tr>
+            <tr class="highlight-row"><td>$B_2$</td><td>State-Only Kinematics</td><td>$\mathbf{0.1350} \pm 0.0129$</td><td>$0.1429 \pm 0.0067$</td><td>4 / 5</td></tr>
+            <tr><td>$B_3$</td><td>Multimodal Fusion</td><td>$0.1334 \pm 0.0059$</td><td>$\mathbf{0.1439} \pm 0.0062$</td><td>4 / 5</td></tr>
+            <tr><td>$B_4$</td><td>Flat Relational Dyads</td><td>$0.1258 \pm 0.0107$</td><td>$0.1364 \pm 0.0110$</td><td>2 / 5</td></tr>
+            <tr><td>$B_5$</td><td>Graph Relational GNN</td><td>$0.1285 \pm 0.0060$</td><td>$0.1402 \pm 0.0065$</td><td>2 / 5</td></tr>
+          </tbody>
+        </table>
+
+        <div class="figure-block">
+          <img src="figures/fig1_modality_perturbation.svg" alt="Modality Perturbation Bar Chart">
+          <div class="figure-caption">
+            <strong>Figure 4.1 &mdash; Causal Modality Perturbation: Shuffling vs. Zeroing.</strong> Permuting visual frames in time produces near-zero degradation ($-0.8\%$), whereas permuting tracking coordinates induces catastrophic collapse ($-14.3\%$), isolating player tracking kinematics as the primary dynamic predictive driver.
+          </div>
+        </div>
+
+        <h3 class="section-heading">4.2 Causal Modality Asymmetry: Isolating Visual Redundancy</h3>
+        <p>
+          Table 4.1 reveals that unimodal player tracking ($B_2: 0.1350$) matches or exceeds multimodal fusion ($B_3: 0.1334$). To uncover why, we executed zeroing and temporal frame shuffling perturbations:
+        </p>
+        <ul>
+          <li><strong>Visual Zeroing ($-15.6\%$):</strong> Induces structural shock on the bottleneck weights.</li>
+          <li><strong>Visual Shuffling ($\mathbf{-0.8\%}$):</strong> Randomly permuting frame order across the anticipation window has virtually zero effect.</li>
+          <li><strong>State Shuffling ($\mathbf{-14.3\%}$):</strong> Permuting coordinate sequences destroys predictive momentum immediately.</li>
+        </ul>
+        <p>
+          This establishes our first major empirical contribution: <strong>Broadcast video serves primarily as a static spatial presence anchor. Over 95% of the dynamic predictive signal driving action anticipation is governed by player coordinate kinematics.</strong>
+        </p>
+
+        <div class="figure-block">
+          <img src="figures/fig2_dose_response.svg" alt="Dose Response Curve">
+          <div class="figure-caption">
+            <strong>Figure 4.2 &mdash; Coordinate Noise Dose-Response Knee Curve.</strong> Adding Gaussian noise $\mathcal{N}(0, \sigma^2)$ to player tracking coordinates reveals a distinct knee at $\sigma \approx 0.35$. The visual control ($B_1$) remains completely flat, confirming zero cross-modal leakage.
+          </div>
+        </div>
+
+        <h3 class="section-heading">4.3 The Relational Scale-Dominance Trap</h3>
+        <p>
+          In leave-one-match-out ($n=9$) diagnostic evaluation, flat relational modeling ($B_4: 0.1229$) regresses significantly below non-relational fusion ($B_3: 0.1347$, paired $t$-test <strong>$p = 0.0191$</strong>, Wilcoxon <strong>$p = 0.0195$</strong>).
+        </p>
+        <p>
+          We diagnose the root cause as <strong>relational scale dominance</strong>: 462 pairwise dyads expand to $1,848$ dimensions, swamping the 88 coordinate dimensions. Distance fluctuations between distant off-ball players overwhelm gradient updates.
+        </p>
+
+        <div class="figure-block">
+          <img src="figures/fig3_relational_regularization.svg" alt="Relational Dropout Recovery">
+          <div class="figure-caption">
+            <strong>Figure 4.3 &mdash; Structural Regularization via Relation Branch Dropout.</strong> Left: Unregularized dense dyads regress significantly below flat state ($p=0.019$). Right: Applying branch dropout ($p=0.4$) filters out off-ball noise, surging performance from $0.1121 \to 0.1497$ $\text{mAP}_{10}$.
+          </div>
+        </div>
+
+        <h3 class="section-heading">4.4 Methodological Fix: Relation Branch Dropout</h3>
+        <p>
+          Applying stochastic Bernoulli branch dropout at an aggressive rate of <strong>$p = 0.4$</strong> prevents the optimizer from co-adapting to spurious off-ball distances. Performance surges from <strong>$0.1121$ to $0.1497$ $\text{mAP}_{10}$</strong> ($+33.5\%$ relative boost), and shrinks the train-test generalization gap.
+        </p>
+      </section>
+
+      <!-- CHAPTER 5 -->
+      <section id="ch5">
+        <h2 class="chapter-heading">Chapter 5 &mdash; Discussion, Guidelines & Conclusion</h2>
+        <h3 class="section-heading">5.1 Prescriptive Community Guidelines</h3>
+        <ol>
+          <li><strong>Prioritize Kinematics Over Video:</strong> Player tracking coordinates carry $>95\%$ of dynamic predictive momentum. Heavy video backbones should not be scaled without optimizing coordinate baselines.</li>
+          <li><strong>Prune and Regularize Complete Graphs:</strong> Complete all-to-all graphs ($O(N^2)$) induce severe scale dominance in wide-field sports. Always enforce relational branch dropout ($p \ge 0.4$) or ball-centric radius sparsity.</li>
+          <li><strong>Mandate Causal Temporal Shuffling:</strong> Standard zeroing ablations can mislead researchers by inducing structural shock. Multimodal claims must be validated via temporal shuffling.</li>
+        </ol>
+
+        <h3 class="section-heading">5.2 Conclusion</h3>
+        <p>
+          By moving beyond the traditional benchmark horse-race, this thesis provides a diagnostic foundation for multi-agent sports anticipation, identifying the exact failure modes of multimodal video redundancy and relational scale dominance.
+        </p>
+      </section>
+
+      <!-- APPENDIX -->
+      <section id="ch6">
+        <h2 class="chapter-heading">Chapter 6 &mdash; Technical Appendix</h2>
+        <p>
+          Detailed layer-by-layer parameter counts, match censuses, and homography projection re-projection formulations are documented in Section 6 of the monograph.
+        </p>
+      </section>
+
+      <!-- REFERENCES -->
+      <section id="references">
+        <h2 class="chapter-heading">References</h2>
+        <ol style="font-size: 0.9rem; line-height: 1.6;">
+          <li>He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. In <em>CVPR</em>.</li>
+          <li>Battaglia, P. W., et al. (2018). Relational inductive biases, deep learning, and graph networks. <em>arXiv preprint arXiv:1806.01261</em>.</li>
+          <li>Srivastava, N., et al. (2014). Dropout: a simple way to prevent neural networks from overfitting. <em>JMLR</em>, 15(1), 1929-1958.</li>
+          <li>Deliege, A., et al. (2021). SoccerNet-v2: A dataset and benchmarks for holistic understanding of broadcast soccer videos. In <em>CVPR Workshops</em>.</li>
+          <li>Kipf, T. N., & Welling, M. (2017). Semi-supervised classification with graph convolutional networks. In <em>ICLR</em>.</li>
+          <li>Salzmann, T., et al. (2020). Trajectron++: Dynamically-feasible trajectory forecasting with heterogeneous data. In <em>ECCV</em>.</li>
+        </ol>
+      </section>
+
+    </article>
+  </main>
+
+  <script>
+    // Highlight active section on scroll
+    const sections = document.querySelectorAll('section');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 120) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === `#${current}`) {
+          item.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

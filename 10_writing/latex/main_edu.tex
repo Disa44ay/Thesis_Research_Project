@@ -1,0 +1,380 @@
+% =====================================================================
+%   EAST DELTA UNIVERSITY  --  B.Sc. THESIS
+%   Department of Computer Science & Engineering
+%   School of Science, Engineering & Technology
+% =====================================================================
+
+\documentclass[12pt]{report}
+
+% =====================================================================
+%   STEP 1 -- YOUR DETAILS
+% =====================================================================
+\newcommand{\ThesisTitle}{Positions Over Pixels? What a Fused Model Uses to Anticipate Football Actions}
+\newcommand{\StudentName}{[Your Name]}
+\newcommand{\StudentID}{[Your Student ID]}
+\newcommand{\SupervisorName}{[Supervisor Name]}
+\newcommand{\SupervisorDesignation}{Assistant Professor}
+\newcommand{\SubmissionMonthYear}{November 2026}
+\newcommand{\DeclarationDate}{November 2026}
+% Board of Examiners
+\newcommand{\ChairmanName}{Faculty Name - 1}
+\newcommand{\ChairmanDesignation}{Associate Dean \& Professor}
+\newcommand{\ReviewerName}{Faculty Name - 2}
+\newcommand{\ReviewerDesignation}{Assistant Professor}
+% =====================================================================
+
+% ######################################################################
+% #                 LAYOUT SETTINGS (EDU Official Standard)             #
+% ######################################################################
+
+% ---- Page: US Letter, Left 1.5in, Right/Top/Bottom 1in
+\usepackage[letterpaper,left=1.5in,right=1in,top=1in,bottom=1in,
+            footskip=0.45in]{geometry}
+
+% ---- Font: Times New Roman (text and maths)
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+
+% ---- Packages
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tocbibind}
+\usepackage[titles]{tocloft}
+\usepackage[font=bf,labelsep=quad]{caption}
+\usepackage{subcaption}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{etoolbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ---- Line spacing
+\newcommand{\WordFont}[2]{%
+  \def\baselinestretch{1}\fontsize{#1}{\fpeval{#1*1.149*#2}}\selectfont}
+\newcommand{\WordSpacing}[1]{\setstretch{\fpeval{#1*1.149*12/14.5}}}
+
+% ---- Body text: TNR 12 pt, double spacing, justified, 10 pt after paragraph
+\WordSpacing{2.0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+
+\newcommand{\HeadingAlign}{\centering}
+
+% ---- Chapter heading
+\titleformat{\chapter}[display]
+  {\centering\bfseries\WordFont{16}{1.0}}
+  {CHAPTER \thechapter}
+  {37pt}
+  {}
+\titlespacing*{\chapter}{0pt}{50pt}{24pt}
+
+% ---- Unnumbered headings
+\titleformat{name=\chapter,numberless}[block]
+  {\HeadingAlign\bfseries\WordFont{16}{1.0}}{}{0pt}{}
+\titlespacing*{name=\chapter,numberless}{0pt}{33pt}{24pt}
+
+% ---- Section (1.1): TNR 14 bold | Subsection (1.1.1): TNR 13 bold
+\titleformat{\section}{\bfseries\WordFont{14}{1.0}}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{18pt}{6pt}
+\titleformat{\subsection}{\bfseries\WordFont{13}{1.0}}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{14pt}{4pt}
+
+\pagestyle{plain}
+
+% ---- Captions
+\DeclareCaptionFont{nine}{\WordFont{9}{1.0}}
+\captionsetup{font={bf,nine},labelfont={bf,nine},labelsep=quad}
+\captionsetup[table]{position=above,skip=6pt}
+\captionsetup[figure]{position=below,skip=6pt}
+
+% ---- Heading names
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\listtablename}{LIST OF TABLES}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\renewcommand{\bibname}{References}
+
+% ---- Table of contents styling
+\renewcommand{\cftchapfont}{\bfseries\WordFont{12}{1.15}}
+\renewcommand{\cftchappagefont}{\bfseries\WordFont{12}{1.15}}
+\renewcommand{\cftchappresnum}{CHAPTER~}
+\renewcommand{\cftchapaftersnum}{~}
+\setlength{\cftchapnumwidth}{1.15in}
+\renewcommand{\cftchapleader}{\hfill}
+\renewcommand{\cftsecfont}{\bfseries\WordFont{10}{1.15}}
+\renewcommand{\cftsecpagefont}{\bfseries\WordFont{10}{1.15}}
+\renewcommand{\cftsecleader}{\hfill}
+\renewcommand{\cftsubsecfont}{\bfseries\WordFont{10}{1.15}}
+\renewcommand{\cftsubsecpagefont}{\bfseries\WordFont{10}{1.15}}
+\renewcommand{\cftsubsecleader}{\hfill}
+\setlength{\cftchapindent}{0pt}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{0pt}
+\setlength{\cftsecnumwidth}{0.67in}
+\setlength{\cftsubsecnumwidth}{0.67in}
+\setlength{\cftbeforechapskip}{5pt}
+\setlength{\cftbeforesecskip}{5pt}
+\setlength{\cftbeforesubsecskip}{5pt}
+
+\renewcommand{\cfttabpresnum}{Table~}
+\renewcommand{\cftfigpresnum}{Figure~}
+\setlength{\cfttabnumwidth}{0.9in}
+\setlength{\cftfignumwidth}{0.95in}
+\setlength{\cfttabindent}{0pt}
+\setlength{\cftfigindent}{0pt}
+\renewcommand{\cfttableader}{\hfill}
+\renewcommand{\cftfigleader}{\hfill}
+
+% ---- References: IEEE style, 1.5 spacing
+\newcommand{\BibIntro}{}
+\patchcmd{\thebibitemlist}{\list}{\BibIntro\list}{}{}
+\patchcmd{\thebibitemlist}{\sloppy}{\setlength{\itemsep}{6pt}\sloppy}{}{}
+
+\newcommand{\SignLine}{\rule{2.1in}{0.4pt}}
+
+\setlength{\emergencystretch}{2em}
+\begin{document}
+
+% =====================================================================
+%  FRONT MATTER
+% =====================================================================
+\pagenumbering{roman}
+
+% ---------------------------------------------------------------------
+%  OUTER TITLE PAGE
+% ---------------------------------------------------------------------
+\begin{titlepage}
+\setstretch{1}\setlength{\parskip}{0pt}\centering
+
+\includegraphics[width=1.54in]{edu_logo.jpg}\par
+
+\vspace{14pt}
+{\fontsize{18}{20.7}\selectfont \ThesisTitle\par}
+
+{\fontsize{14}{27}\selectfont\bfseries By\par}
+
+{\fontsize{13}{25.2}\selectfont \StudentName\par}
+{\fontsize{13}{14.9}\selectfont \StudentID\par}
+
+{\fontsize{13}{33.7}\selectfont Department of Computer Science \& Engineering\par}
+{\fontsize{13}{20.6}\selectfont School of Science, Engineering \& Technology\par}
+
+{\fontsize{13}{61.8}\selectfont Supervised by\par}
+{\fontsize{13}{20.6}\selectfont \SupervisorName\par}
+{\fontsize{13}{20.6}\selectfont \SupervisorDesignation\par}
+
+\vspace{37.8pt}
+{\fontsize{13}{17.2}\selectfont
+ \leftskip=0.525in plus 1fil \rightskip=0.30in plus 1fil \parfillskip=0pt
+ In partial fulfillment of the requirement for the degree of
+ \textit{Bachelor of Science} in \textit{Computer Science and Engineering}\par}
+
+{\fontsize{13}{25}\selectfont \SubmissionMonthYear\par}
+
+{\fontsize{15}{63.6}\selectfont\bfseries East Delta University\par}
+{\fontsize{15}{23.1}\selectfont\bfseries Noman Society, East Nasirabad, Chittagong-4209\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------------
+%  INNER TITLE PAGE
+% ---------------------------------------------------------------------
+\setcounter{page}{2}
+\begingroup
+\setstretch{1}\setlength{\parskip}{0pt}\centering
+\thispagestyle{plain}
+
+\vspace*{10.7pt}
+{\fontsize{14}{16}\selectfont\bfseries \ThesisTitle\par}
+
+{\fontsize{12}{66.9}\selectfont This thesis is submitted in partial fulfillment of the requirement for the degree of\par}
+{\fontsize{12}{20.7}\selectfont Bachelor of Science in Computer Science \& Engineering.\par}
+
+\vspace{50pt}
+\includegraphics[width=1.06in]{edu_logo_inner.png}\par
+
+{\fontsize{12}{56}\selectfont By\par}
+{\fontsize{12}{25.8}\selectfont \StudentName\par}
+{\fontsize{12}{13.8}\selectfont \StudentID\par}
+
+{\fontsize{13}{61.1}\selectfont Supervised by\par}
+{\fontsize{13}{20.6}\selectfont \SupervisorName\par}
+{\fontsize{13}{20.6}\selectfont \SupervisorDesignation\par}
+
+{\fontsize{12}{67.9}\selectfont\bfseries Department of Computer Science \& Engineering\par}
+{\fontsize{12}{27.9}\selectfont\bfseries School of Science, Engineering \& Technology\par}
+{\fontsize{14}{30.5}\selectfont\bfseries East Delta University, Noman Society, East Nasirabad, Chittagong-4209\par}
+\endgroup
+\clearpage
+
+% ---------------------------------------------------------------------
+%  BOARD OF EXAMINERS
+% ---------------------------------------------------------------------
+\begingroup
+\setstretch{1}\setlength{\parskip}{0pt}
+\thispagestyle{plain}
+\vspace*{6pt}
+{\WordFont{12}{1.05}
+The undergraduate thesis titled \textbf{\ThesisTitle} submitted by \StudentName,
+\StudentID{} has been accepted as satisfactory in fulfillment of the requirement for the
+degree of Bachelor of Science (B.Sc.) in Computer Science and Engineering (CSE) to be
+awarded by East Delta University.\par}
+
+\vspace{36pt}
+{\centering\WordFont{14}{1.0} Board of Examiners\par}
+\vspace{40pt}
+
+\newcommand{\Examiner}[3]{%
+  \noindent\hspace*{0.33in}\parbox[t]{\dimexpr\textwidth-0.33in}{%
+  \WordFont{12}{1.07}%
+  \textbf{#1}\hfill\textbf{#3}\\
+  #2\\
+  School of Science, Engineering and Technology\\
+  East Delta University}\par}
+
+\Examiner{\ChairmanName}{\ChairmanDesignation}{Chairman}
+\vspace{72pt}
+\Examiner{\ReviewerName}{\ReviewerDesignation}{Reviewer}
+\vspace{72pt}
+\Examiner{\SupervisorName}{\SupervisorDesignation}{Supervisor}
+\endgroup
+\clearpage
+
+% ---------------------------------------------------------------------
+%  DECLARATION
+% ---------------------------------------------------------------------
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+{\WordSpacing{1.5}
+It is hereby declared that the work contained in this thesis is original. The information
+derived from the literature or work has been duly acknowledged and presented in the
+reference section. No part of this thesis has been submitted elsewhere for the degree,
+diploma or other similar title of recognition.\par}
+
+\vspace{60pt}
+Date: \DeclarationDate
+
+\vspace{24pt}
+{\setstretch{1}\setlength{\parskip}{0pt}\raggedleft
+\SignLine\par\vspace{10pt}
+\StudentName\par
+\StudentID\par}
+
+% ---------------------------------------------------------------------
+%  ACKNOWLEDGMENTS
+% ---------------------------------------------------------------------
+\chapter*{ACKNOWLEDGMENTS}
+\addcontentsline{toc}{chapter}{ACKNOWLEDGMENTS}
+{\WordSpacing{1.5}
+First and foremost, we thank Almighty Allah, our Creator, for giving us the strength, patience and health to complete this thesis.
+
+We are deeply grateful to our parents for their love, their sacrifices and their constant support throughout our studies. Their faith in us carried us through the hardest parts of this work.
+
+We owe special thanks to our supervisor, \SupervisorName, \SupervisorDesignation, East Delta University. Patient guidance through our many questions, and a steady insistence that every result be checked, shaped this thesis from the first experiment to the final draft.
+
+We also thank all the faculty members of the Department of Computer Science and Engineering, whose teaching over the years gave us the foundation this work is built on and helped us reach where we are today.
+
+Finally, we thank our friends for their encouragement, their help and their company during the long days and nights of this project.
+
+\vspace{24pt}
+{\raggedleft The Authors\par}
+\par}
+
+% ---------------------------------------------------------------------
+%  AI ASSISTANCE DISCLOSURE
+% ---------------------------------------------------------------------
+\chapter*{AI Assistance Disclosure}
+\addcontentsline{toc}{chapter}{AI Assistance Disclosure}
+{\WordSpacing{1.5}
+We used AI tools at several stages of this thesis. For research and idea generation, we used Gemini Pro for broad literature search, Claude for close reading and source verification, and Perplexity for independent novelty and citation checks, and we verified all findings against the primary sources. For coding and technical work, GitHub Copilot supported the implementation, and Claude Code cross-checked the analysis results against the raw experiment outputs.
+
+All text was written by the authors. AI tools helped us explain concepts, organize data and notes, check terminology, and separate verified facts from assumptions. Claude Code was also used to maintain our research notes and to set up the structure from the university template.
+
+\textbf{AI Tool(s) Used:} Gemini Pro, Claude, Claude Code, Perplexity, GitHub Copilot
+
+We confirm that all AI-assisted outputs were reviewed and critically evaluated by us, and AI-assisted code was tested before use. We remain responsible for the literature review, the implementation and analysis code, and the fact-checking of all material in this thesis.\par}
+
+% ---------------------------------------------------------------------
+%  TABLES & LISTS
+% ---------------------------------------------------------------------
+\begingroup
+\setlength{\cftparskip}{0pt}
+\setstretch{1}
+\tableofcontents
+\listoftables
+\listoffigures
+\endgroup
+
+% ---------------------------------------------------------------------
+%  LIST OF ABBREVIATIONS
+% ---------------------------------------------------------------------
+\chapter*{LIST OF ABBREVIATIONS}
+\addcontentsline{toc}{chapter}{LIST OF ABBREVIATIONS}
+
+{\renewcommand{\arraystretch}{1.5}%
+\begin{tabular}{@{}p{1.2in}p{0.2in}l@{}}
+\textbf{BAA} & : & Ball Action Anticipation \\
+\textbf{CV} & : & Cross-Validation / Computer Vision \\
+\textbf{GNN} & : & Graph Neural Network \\
+\textbf{GSR} & : & Game State Representation \\
+\textbf{mAP} & : & Mean Average Precision \\
+\textbf{MLP} & : & Multilayer Perceptron \\
+\textbf{RGB} & : & Red-Green-Blue (Broadcast Video) \\
+\textbf{RQ} & : & Research Question \\
+\textbf{SHA} & : & Secure Hash Algorithm \\
+\end{tabular}}
+
+% ---------------------------------------------------------------------
+%  ABSTRACT
+% ---------------------------------------------------------------------
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+
+{\WordSpacing{1.5}
+Ball action anticipation asks a model to predict which on-ball actions will happen in a football match, and when, before they happen. Player positions are known to outperform video when an action is recognised after it happens. Whether this holds when the action has to be predicted, and what a model takes from each input when it receives both, are open questions. This thesis answers both for ball action anticipation on SoccerTrack v2: from 30 seconds of match history, a model predicts every action of 10 classes in the next 5 seconds. After auditing the data, we compare six models on 9,928 windows from 9 matches: a statistical floor, video only, game state only, video fused with game state, and two relation models, one with a flat encoder of pair features and one with attention over players.
+
+The audit found that the video start offset varies between halves (about 1 second in 14 of 20), that tail video is missing in 10 of 20 halves, and that the ball track leaks the next event; together with a calibration defect in one match documented by the dataset maintainers, each was corrected or excluded before training. On the cleaned data, the game-state-only model scores highest (mAP10 0.1350 against 0.1270 for video only, ahead on 4 of 5 folds), although no difference is significant after correction for multiple tests. Test-time probes show what the fused model uses: removing the video costs 15.6\% of mAP10, but replacing it with video from a nearby window costs only 0.8\%, while replacing the game state costs 14.3\%. The fused model therefore uses video as general context and takes the information about the current moment from the player positions. In a nine-match leave-one-match-out test, the flat relation encoder is significantly worse than both the model without relations and the attention encoder ($p < 0.02$). Dropout on its relation branch brings it back to their level ($+0.0145$ mAP10, better on 8 of 9 matches, $p = 0.028$).\par}
+
+\vspace{10pt}
+{\WordSpacing{1.5}
+\textbf{Keywords:} ball action anticipation, multimodal fusion, game state, relation encoding, SoccerTrack v2, football analytics.\par}
+
+\clearpage
+
+% =====================================================================
+%  MAIN BODY (Arabic page numbers: 1, 2, 3 ...)
+% =====================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\chapter{INTRODUCTION}
+\input{sections/01_introduction}
+
+\chapter{RELATED WORK AND TAXONOMY}
+\input{sections/02_related_work}
+
+\chapter{METHODOLOGY AND EXPERIMENTAL INTEGRITY}
+\input{sections/03_methodology}
+
+\chapter{RESULTS AND ANALYSIS}
+\label{ch:results}
+\input{sections/04_results_diagnostics}
+
+\chapter{DISCUSSION, GUIDELINES AND CONCLUSION}
+\input{sections/05_discussion_conclusion}
+
+\appendix
+\input{sections/06_appendix}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

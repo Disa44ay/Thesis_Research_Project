@@ -1,0 +1,185 @@
+
+This chapter reviews the papers this thesis builds on. The first eleven are the most directly aligned with our work, and for each of them we state what we learned and where we used it. The remaining papers, which supplied standard methods, tools and statistical procedures, are summarized together in Section~\ref{sec:lit_supporting}.
+
+Figure~\ref{fig:lit_timeline} places the most directly aligned papers on a timeline. It shows how the field moved from locating events after they happen, to describing the game state, to anticipating events, and where this thesis sits.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch02_fig01.pdf}
+\caption[Timeline of the most directly aligned work]{Timeline of the most directly aligned work. Event spotting came first; game state description and action anticipation followed, and this thesis combines them for anticipation on SoccerTrack v2.}
+\label{fig:lit_timeline}
+\end{figure}
+
+\section{Action Anticipation from SoccerNet Football Video Broadcasts}
+\label{sec:lit_faantra}
+
+This paper introduced action anticipation for football broadcast video: predicting future ball actions within a five- or ten-second window before they happen \cite{dalal2025faantra}. It released the SoccerNet Ball Action Anticipation dataset and proposed FAANTRA, a transformer baseline adapted from FUTR, together with the mAP@$\delta$ and mAP@$\infty$ metrics. From this paper we learned how the anticipation task is defined and scored. We followed its definition directly: our models predict every ball action in a 5-second horizon, over the same ten action classes. We also used the official SoccerNet scorer that matches this protocol to report reference scores next to our own. Because FAANTRA uses video only, this paper also showed us the open question our thesis asks: what changes when player data is added.
+
+\section{SoccerTrack v2: A Full-Pitch Panoramic Video Dataset for Game State Reconstruction and Ball Action Spotting}
+\label{sec:lit_soccertrack_v2}
+
+This paper released the dataset used in this thesis: ten university-level matches of fixed-camera 4K panoramic video, with per-frame player positions, identities, roles and teams, and ball action events in twelve classes \cite{soccertrack_v2}. From it we learned how the data was produced. The positions come from a commercial tracking system synchronized to the video and checked visually, but not audited quantitatively, and the OUT class is inserted before restarts. We used release v1.2 of this dataset, kept ten of its twelve classes, and trained on the nine matches that passed our data audit. Knowing how the labels and positions were made guided what we checked in our audit. That audit found the timing defects and the ball-track leak that this paper does not report.
+
+\section{Pixels or Positions? Benchmarking Modalities in Group Activity Recognition}
+\label{sec:lit_karki}
+
+This paper asked whether video or player positions is the better input for recognising group activities in football \cite{karki2025pixels}. It built SoccerNet-GAR from the 64 matches of the 2022 World Cup, with 87,939 events in ten classes, and aligned broadcast video and tracking data for every event. Each sample is a window centred on the event, so the action is visible in the input. A tracking model, a graph network whose edges connect players by tactical role, reached 77.8\% balanced accuracy against 60.9\% for the best video model. The two inputs were compared separately; combining them is left as future work. From this paper we learned that the positions-over-video result holds at scale for recognition, and that the way player relations are encoded changes the outcome: role-based edges scored higher than fully connected or distance-based edges. We used this as the starting point of our own question. Our thesis moves the comparison to anticipation, where the window ends before the event, fuses the two inputs in one model, and tests what that fused model takes from each.
+
+\section{SoccerNet: A Scalable Dataset for Action Spotting in Soccer Videos}
+\label{sec:lit_soccernet}
+
+This paper introduced action spotting in football video: locating events in time within long, untrimmed matches \cite{giancola2018soccernet}. It covered 500 complete games with 6,637 annotations of three event classes (goal, card and substitution), parsed from online match reports at one-minute resolution. From it we learned the spotting task that anticipation is defined against. We used this distinction throughout the thesis: spotting locates an event after it happens, while anticipation must predict it before it happens. The paper also showed the starting point of a line of benchmarks that later narrowed from broad match events to individual ball actions, which is where our task sits.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch02_fig02.pdf}
+\caption[Action spotting versus action anticipation]{Action spotting versus action anticipation. Spotting locates an event in video that already contains it; anticipation must predict the event using only what was observed before it.}
+\label{fig:spot_vs_anticipate}
+\end{figure}
+
+\section{SoccerNet-v2: A Dataset and Benchmarks for Holistic Understanding of Broadcast Soccer Videos}
+\label{sec:lit_soccernet_v2}
+
+This paper extended SoccerNet with around 300,000 manual annotations within the same 500 broadcast videos, and added camera shot segmentation and replay grounding alongside action spotting \cite{soccernet2021}. It released reproducible benchmark implementations and shared evaluation code. From it we learned how the SoccerNet benchmarks are evaluated in practice. We used the SoccerNet project's open action-spotting evaluation function to compute our labelled reference scores, so that our evaluation stays comparable in form to the benchmark family that defined the task. We did not compare our scores directly with its leaderboards, because those use different video and matches.
+
+\section{SoccerNet Game State Reconstruction: End-to-End Athlete Tracking and Identification on a Minimap}
+\label{sec:lit_gsr}
+
+This paper introduced the game state reconstruction task, in which the game state is defined by the athletes' positions and identities on a 2D top-view of the pitch, and proposed the GS-HOTA metric \cite{somers2024gsr}. From it we learned what a game state is and how it is represented. We took our use of the term ``game state'' from this paper. SoccerTrack v2 ships its annotations in this paper's SoccerNet GameState format, which is the format our data pipeline reads. This paper's line of work also explains why we treat our provider-sourced game state as a best case: automatic reconstruction is hard, and the SoccerTrack v2 authors report that GS-HOTA scores degrade over longer sequences.
+
+\section{Game State and Spatio-temporal Action Detection in Soccer using Graph Neural Networks and 3D Convolutional Networks}
+\label{sec:lit_ochin}
+
+This paper combined visual features with game state information, namely surrounding players' positions, velocities and team membership, through graph neural networks trained end to end with 3D convolutional networks, and reported improved action detection in football \cite{ochin2025gamestate}. From it we learned that adding game state to video is already known to help detection. We used this to position our contribution honestly: we do not claim that game state helps as a new finding. Instead, we study anticipation rather than detection, test which parts of each input a fused model actually uses, and compare two ways of encoding player relations. Like our flat relation encoder, it gives the model team membership as part of the relational input.
+
+Table~\ref{tab:lit_gap} compares the closest works with this thesis. It shows the gap we found. Anticipation had been studied with video only. Positions had been compared with video for recognition, with the two inputs kept apart, and game state had been fused with video for detection. None of these works fuses video and positions for anticipation and then tests what the fused model uses, which is the gap this thesis fills.
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Closest prior work compared with this thesis]{Closest prior work compared with this thesis. A check mark means the work uses that input or method; a dash means it does not.}
+\label{tab:lit_gap}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.6cm}ccc}
+\toprule
+Work & Task & Video & Game state & Relations \\
+\midrule
+SoccerNet \cite{giancola2018soccernet} & Spotting & $\checkmark$ & -- & -- \\
+SoccerNet-v2 \cite{soccernet2021} & Spotting & $\checkmark$ & -- & -- \\
+Game state reconstruction \cite{somers2024gsr} & Reconstruction & $\checkmark$ & output & -- \\
+SoccerTrack v2 baseline \cite{soccertrack_v2} & Spotting & -- & $\checkmark$ & not stated \\
+Pixels or Positions? \cite{karki2025pixels} & Recognition, inputs separate & $\checkmark$ & $\checkmark$ & role graph \\
+Game state and video \cite{ochin2025gamestate} & Detection & $\checkmark$ & $\checkmark$ & graph \\
+FAANTRA \cite{dalal2025faantra} & Anticipation & $\checkmark$ & -- & -- \\
+\midrule
+This thesis & Anticipation, inputs fused and probed & $\checkmark$ & $\checkmark$ & flat and attention \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Future Transformer for Long-term Action Anticipation}
+\label{sec:lit_futr}
+
+This paper proposed FUTR, which predicts the whole sequence of future actions in parallel with a decoder that takes learnable tokens, called action queries, as input \cite{gong2022futr}. From it we learned how a transformer can anticipate several future actions at once instead of one at a time. FAANTRA adapts this design to football, and we followed the same pattern in all our learned models: a Transformer decoder with a fixed set of learned queries, each predicting one possible future event. We set the number of queries per fold to the largest number of actions in any training window plus five, so that every real event can be matched.
+
+\section{End-to-End Object Detection with Transformers}
+\label{sec:lit_detr}
+
+This paper introduced DETR, which treats detection as direct set prediction using a fixed set of learned object queries and a set-based loss that forces unique predictions through bipartite matching \cite{carion2020detr}. From it we learned how to train a model that outputs a set of predictions without hand-made rules for which prediction answers which target. We followed the same approach for events in time. In each window, our predicted queries are matched to the ground-truth events through an assignment over a cost that combines class probability and normalized time difference, with equal weights of 1.0, and the losses are computed on the matched pairs.
+
+For one window with $N$ true events and $Q$ predictions, this matching chooses the one-to-one assignment $\hat{\sigma}$ with the lowest total cost:
+\begin{equation}
+\hat{\sigma} = \arg\min_{\sigma} \sum_{n=1}^{N} C_{\sigma(n),\,n},
+\label{eq:lit_match}
+\end{equation}
+where $C_{q,n}$ is the cost of giving true event $n$ to prediction $q$. Our cost is defined in Chapter~3.
+
+\section{Multi-Task Learning Using Uncertainty to Weigh Losses for Scene Geometry and Semantics}
+\label{sec:lit_kendall}
+
+This paper proposed weighting the losses of several tasks by each task's homoscedastic uncertainty, learned during training, instead of hand-tuning fixed weights \cite{kendall2018multitask}. From it we learned a principled way to balance several losses in one model. We followed it to combine our three loss terms, for actionness, class and time, with three learned uncertainty weights. This replaced an earlier hand-picked weighting at no extra compute cost. Because this weighted objective is unbounded below, we stop training on the raw, unweighted validation loss instead.
+
+In the paper's form, each task $t$ has a learned noise scale $\sigma_t$, and the combined loss is
+\begin{equation}
+L = \sum_{t} \Big( \frac{1}{2\sigma_t^{2}}\, L_t + \log \sigma_t \Big).
+\label{eq:lit_kendall}
+\end{equation}
+A noisy task gets a large $\sigma_t$ and counts less, while the $\log \sigma_t$ term stops every $\sigma_t$ from growing without limit. We use the equivalent form with $s_t = \log \sigma_t^{2}$.
+
+\section{What Makes Training Multi-Modal Classification Networks Hard?}
+\label{sec:lit_wang}
+
+This paper showed that a multi-modal network can be outperformed by the best single-modality network, because it overfits more easily and its modalities overfit and generalize at different rates \cite{wang2020multimodal}. It proposed Gradient-Blending to address this. From it we learned that a good fused score does not prove that a model uses all of its inputs. This directly motivated our second research question and the remove-versus-replace probes we use to test each input. Our finding that the fused model gains little over game state alone is consistent with this paper, although we did not apply Gradient-Blending.
+
+\section{Supporting Methods and Tools}
+\label{sec:lit_supporting}
+
+The remaining papers supplied standard methods, tools and statistical procedures that our pipeline uses. Table~\ref{tab:lit_supporting} summarizes each one: what was new in it, and what we took from it.
+
+{\setstretch{1}\hbadness=10000 % ragged-right cells: silence harmless underfull warnings
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{4.8cm}}
+\caption[Supporting methods and tools]{Supporting papers: what each one introduced and what this thesis takes from it.}
+\label{tab:lit_supporting} \\
+\toprule
+Paper and venue & Novelty & Our takeaway \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{Table~\ref{tab:lit_supporting} (continued)} \\
+\toprule
+Paper and venue & Novelty & Our takeaway \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Deep Residual Learning for Image Recognition (CVPR 2016) \cite{he2016deep} & Residual connections that make very deep networks trainable. & A frozen ResNet-18 is our video feature extractor, giving 512 values per frame. \\
+\addlinespace
+ImageNet: A Large-Scale Hierarchical Image Database (CVPR 2009) \cite{deng2009imagenet} & A large labelled image database for training and testing vision models. & Our backbone uses ImageNet weights, which limits the video features to generic image content. \\
+\addlinespace
+Attention Is All You Need (NeurIPS 2017) \cite{vaswani2017attention} & The Transformer, built on attention instead of recurrence. & Our temporal encoder, query decoder and B5 player attention are Transformer components. \\
+\addlinespace
+The Hungarian Method for the Assignment Problem (Naval Research Logistics Quarterly, 1955) \cite{kuhn1955hungarian} & An efficient algorithm for the lowest-cost one-to-one assignment. & It matches predicted queries to true events in every window. \\
+\addlinespace
+Deep Sets (NeurIPS 2017) \cite{zaheer2017deepsets} & A general form for functions on sets that ignore element order. & Our state encoder averages per-player encodings, so player order does not matter. \\
+\addlinespace
+Relational Inductive Biases, Deep Learning, and Graph Networks (arXiv 2018) \cite{battaglia2018relational} & The graph network as a general block for reasoning about entities and their relations. & It motivated our test of whether player-to-player relations help anticipation. \\
+\addlinespace
+Semi-Supervised Classification with Graph Convolutional Networks (ICLR 2017) \cite{kipf2017semi} & Graph convolutions that learn from both graph structure and node features. & It places B5 among models that learn relations from player states, not from hand-crafted pairs. \\
+\addlinespace
+Layer Normalization (arXiv 2016) \cite{ba2016layernorm} & Normalization across a layer's features, independent of batch size. & It follows the residual connection in the B5 attention encoder. \\
+\addlinespace
+Trajectron++ (ECCV 2020) \cite{trajectron2020} & A graph-structured model that forecasts the trajectories of many diverse agents. & It shows joint multi-agent modelling, although we forecast discrete events rather than trajectories. \\
+\addlinespace
+Beyond Expected Goals (MIT Sloan Sports Analytics Conference 2018) \cite{spearman2018pitch} & Pitch control and spatial value models built from player tracking data. & Our flat pair features are a much simpler hand-crafted view of the same tracking data. \\
+\addlinespace
+Modality Competition (ICML 2022) \cite{huang2022modality} & A theory of why joint multimodal training can fail to learn some modalities. & It supports probing each input directly instead of trusting the fused score. \\
+\addlinespace
+Decoupled Weight Decay Regularization (ICLR 2019) \cite{loshchilov2019adamw} & Weight decay decoupled from the adaptive gradient update, known as AdamW. & All our models are trained with AdamW at a learning rate of $10^{-4}$. \\
+\addlinespace
+Dropout (Journal of Machine Learning Research, 2014) \cite{srivastava2014dropout} & Randomly dropping units during training to prevent overfitting. & Dropout of 0.4 on the flat relation branch brought B4 back to the level of B3. \\
+\addlinespace
+Individual Comparisons by Ranking Methods (Biometrics Bulletin, 1945) \cite{wilcoxon1945} & Rank-based tests for paired comparisons. & Our fold-by-fold tests use it; with 5 folds the smallest possible $p$-value is 0.0625. \\
+\addlinespace
+A Simple Sequentially Rejective Multiple Test Procedure (Scandinavian Journal of Statistics, 1979) \cite{holm1979simple} & A step-down correction for many simultaneous tests. & We apply it across the ten comparisons among B1 to B5. \\
+\addlinespace
+An Introduction to the Bootstrap (Chapman and Hall/CRC, 1994) \cite{efron1994introduction} & Resampling the data to estimate the uncertainty of a statistic. & We report 10,000-repetition paired bootstrap intervals at the match level. \\
+\addlinespace
+Diatom Autofocusing in Brightfield Microscopy (ICPR 2000) \cite{pechpacheco2000diatom} & A comparison of image focus measures, including the variance of the Laplacian. & We use this sharpness measure inside player boxes to check video and game-state alignment. \\
+\addlinespace
+Ultralytics YOLO (software, 2023) \cite{jocher2023yolov8} & Real-time object detection models. & YOLOv8n gives an independent check of the game-state player boxes. \\
+\addlinespace
+SoccerTrack (CVPR Workshops 2022) \cite{scott2022soccertrack} & A football tracking dataset with fish-eye and drone video and satellite positioning data. & It is the predecessor of our dataset, from several of the same authors. \\
+\end{longtable}
+\par}
+
+Two of these methods are used directly inside our models, so we state them formally. Scaled dot-product attention lets every element of a sequence weigh every other element:
+\begin{equation}
+\operatorname{Attn}(Q, K, V) = \operatorname{softmax}\!\Big( \frac{Q K^{\top}}{\sqrt{d}} \Big) V,
+\label{eq:lit_attention}
+\end{equation}
+where $Q$, $K$ and $V$ are learned projections of the inputs and $d$ is their dimension. In our encoder the elements are time steps; in B5 they are players. A function on a set that ignores the order of its elements can be written as
+\begin{equation}
+f(X) = \rho\Big( \sum_{x \in X} \phi(x) \Big),
+\label{eq:lit_deepsets}
+\end{equation}
+where $\phi$ encodes each element and $\rho$ processes the pooled result. Our state encoder uses a mean instead of a sum, so that the result also does not depend on how many players are present.

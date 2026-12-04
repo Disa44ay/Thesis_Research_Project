@@ -1,0 +1,11 @@
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+
+{\WordSpacing{1.5}
+Ball action anticipation asks a model to predict which on-ball actions will happen in a football match, and when, before they happen. Player positions are known to outperform video when an action is recognised after it happens. Whether this holds when the action has to be predicted, and what a model takes from each input when it receives both, are open questions. This thesis answers both for ball action anticipation on SoccerTrack v2: from 30 seconds of match history, a model predicts every action of 10 classes in the next 5 seconds. After auditing the data, we compare six models on 9,928 windows from 9 matches: a statistical floor, video only, game state only, video fused with game state, and two relation models, one with a flat encoder of pair features and one with attention over players.
+
+The audit found that the video start offset varies between halves (about 1 second in 14 of 20), that tail video is missing in 10 of 20 halves, and that the ball track leaks the next event; together with a calibration defect in one match documented by the dataset maintainers, each was corrected or excluded before training. On the cleaned data, the game-state-only model scores highest (mAP10 0.1350 against 0.1270 for video only, ahead on 4 of 5 folds), although no difference is significant after correction for multiple tests. Test-time probes show what the fused model uses: removing the video costs 15.6\% of mAP10, but replacing it with video from a nearby window costs only 0.8\%, while replacing the game state costs 14.3\%. The fused model therefore uses video as general context and takes the information about the current moment from the player positions. In a nine-match leave-one-match-out test, the flat relation encoder is significantly worse than both the model without relations and the attention encoder ($p < 0.02$). Dropout on its relation branch brings it back to their level ($+0.0145$ mAP10, better on 8 of 9 matches, $p = 0.028$).\par}
+
+\vspace{10pt}
+{\WordSpacing{1.5}
+\textbf{Keywords:} ball action anticipation, multimodal fusion, game state, relation encoding, SoccerTrack v2, football analytics.\par}

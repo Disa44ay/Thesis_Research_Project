@@ -1,0 +1,31 @@
+\documentclass[12pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\setlength{\textwidth}{6in}\setlength{\linewidth}{6in}%
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=0.85\linewidth, height=6.5cm,
+  ymin=0, ymax=0.16, ylabel={mAP10},
+  symbolic x coords={B0,B1,B2,B3,B4,B5}, xtick=data,
+  bar width=20pt, enlarge x limits=0.12,
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+  axis x line*=bottom, axis y line*=left,
+  grid=major, grid style={gray!20}, xmajorgrids=false,
+]
+\addplot[fill=blue!45, draw=blue!70!black,
+  error bars/.cd, y dir=both, y explicit]
+  coordinates {
+  (B0,0.0677) +- (0,0.0041) (B1,0.1270) +- (0,0.0102) (B2,0.1350) +- (0,0.0129)
+  (B3,0.1334) +- (0,0.0059) (B4,0.1258) +- (0,0.0107) (B5,0.1285) +- (0,0.0060)};
+\end{axis}
+\end{tikzpicture}
+\end{document}
