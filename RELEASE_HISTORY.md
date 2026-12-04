@@ -66,3 +66,4 @@ notebooks. See [[VERSION_BRIEF]] and [[START_HERE]].
 | Public release | Version | Historical basis | Milestone |
 |---|---|---|---|
 | Release 07 corrections | v0.7.1 | 2026-10-14 package plus the 2026-10-27/28 vault reconciliation | Release 07 Corrections |
+| Release 08 | v0.8.0 | 2026-10-28 to 2026-11-01 | Post-Release Verification |

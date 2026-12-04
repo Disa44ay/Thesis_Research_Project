@@ -151,6 +151,53 @@ not follow links outside a vault. Those links are now plain text.
 
 Validation status: PASS with the 9 known exceptions.
 
-# Graph Audit — v0.7.1 packaging note (2026-12-04)
+---
 
-Tracked files at packaging: 426. Original commits attached since the previous release: 0. Wikilinks were not re-audited during packaging.
+# Graph Audit — Release 08 Addition (2026-11-01)
+
+Method: the same Obsidian-style resolution script as Release 07 (vault-root
+path, path relative to the note, or unique note name; links inside code are
+ignored; nested `Release_*` snapshot folders excluded). Counts are taken from
+the vault as it stands on 2026-11-01.
+
+| Check | Release 07 final (before) | Release 08 final (after) |
+|---|---|---|
+| Markdown notes (outside snapshots) | 245 | 257 |
+| Wikilinks checked | 981 | 1087 |
+| Unresolved wikilinks | 9 | 9 (all in `04_literature/RELATED_WORK_MATRIX.md`, left by decision) |
+| Duplicate note stems | 1 | 1 (`CURRENT_STATE`, root and `00_project_governance/`, pre-existing) |
+| Notes with no inbound link | 20 | 22 (see note below) |
+
+New Release 08 notes (inbound and outbound status):
+
+| File | Backlinks in | Links out |
+|---|---|---|
+| `29_results_and_evidence/MATCH_LEVEL_SIGNIFICANCE_N9.md` | `PAIRWISE_SIGNIFICANCE`, `RQ1_ANSWER`, `RQ2_ANSWER`, `RESULTS_INDEX`, `KNOWLEDGE_GRAPH`, `CAUSAL_ABLATION_PROBES`, `TRAIN_TEST_GENERALIZATION_GAP`, `CLAUDE_SYNC_BACKFILL_2026-10-28` | `PAIRWISE_SIGNIFICANCE`, `B0_B5_MAIN_PROTOCOL_RESULTS`, `RQ1_ANSWER`, `RQ2_ANSWER` |
+| `29_results_and_evidence/CAUSAL_ABLATION_PROBES.md` | `ERROR_TAXONOMY_PASS_DRIVE`, `RESULTS_INDEX`, `RQ1_ANSWER`, `RQ2_ANSWER`, `CLAUDE_SYNC_BACKFILL_2026-10-28`, `KNOWLEDGE_GRAPH` | `MATCH_LEVEL_SIGNIFICANCE_N9`, `RQ1_ANSWER`, `RQ2_ANSWER`, `PER_CLASS_AND_FOLD_DIAGNOSTICS`, `GSR_ZERO_OFFSET_PIXEL_CHECK` |
+| `29_results_and_evidence/ERROR_TAXONOMY_PASS_DRIVE.md` | `RESULTS_INDEX`, `KNOWLEDGE_GRAPH` | `PER_CLASS_AND_FOLD_DIAGNOSTICS`, `CAUSAL_ABLATION_PROBES`, `B0_B5_MAIN_PROTOCOL_RESULTS` |
+| `29_results_and_evidence/TRAIN_TEST_GENERALIZATION_GAP.md` | `RESULTS_INDEX`, `KNOWLEDGE_GRAPH` | `B0_B5_MAIN_PROTOCOL_RESULTS`, `MATCH_LEVEL_SIGNIFICANCE_N9` |
+| `29_results_and_evidence/BACKBONE_CHOICE_PROBE.md` | `MASTER_STATE_2026-10-28`, `RESULTS_INDEX`, `CLAUDE_SYNC_BACKFILL_2026-10-28`, `KNOWLEDGE_GRAPH` | `B0_B5_MAIN_PROTOCOL_RESULTS` |
+| `32_provenance_and_governance/CLAUDE_SYNC_BACKFILL_2026-10-28.md` | `MASTER_STATE_2026-10-28`, `GTATrack 2026`, `CROSS_CHAT_SYNC_PROTOCOL`, `SOURCE_STORES_MAP`, `KNOWLEDGE_GRAPH`, `START_HERE` | 29 distinct targets, all resolve |
+| `00_project_governance/MASTER_STATE_2026-10-28.md` (pointer stub) | `CLAUDE_SYNC_BACKFILL_2026-10-28`, `KNOWLEDGE_GRAPH` | `CLAUDE_SYNC_BACKFILL_2026-10-28`, `CURRENT_STATE`, `CROSS_CHAT_SYNC_PROTOCOL`, `SOURCE_STORES_MAP`, `START_HERE`, `BACKBONE_CHOICE_PROBE`, `GSR_ZERO_OFFSET_PIXEL_CHECK` |
+| `04_literature/sources/SOURCE - GTATrack 2026.md` | `KNOWLEDGE_GRAPH` | `CLAUDE_SYNC_BACKFILL_2026-10-28` |
+| `14_decisions/2026-10-27 - Recover ECC Capability Layer From Orphaned Master Branch.md` | `DECISION_LOG` | `../_meta/conflicts`, `../17_migration/MIGRATION_MANIFEST` |
+
+Every new Release 08 note has at least one inbound and one outbound link.
+The `KNOWLEDGE_GRAPH.md` "Release 08 spine" section (mermaid diagram and hub
+list) contains 16 distinct wikilinks, all of which resolve.
+
+Note on the orphan count: the 22 unlinked notes are `AUDIT_FIX_LOG.md`,
+`VAULT_BUILD_PROMPT.md`, and 20 older notes (concept notes, diagrams,
+reconstruction and archive notes). The Release 07 audit reported 20 unlinked
+notes; this audit did not diff the two lists, so the match is by count only.
+None of the 9 Release 08 notes is an orphan. Two of the 22 (`AUDIT_FIX_LOG.md`,
+`VAULT_BUILD_PROMPT.md`) are not Release 08 additions and were not in this
+audit's scope; they are listed for the next release to decide on.
+
+Duplicate-stem check: unchanged (`CURRENT_STATE`, pre-existing).
+
+Validation status: PASS with the 9 known exceptions (`04_literature/RELATED_WORK_MATRIX.md`, carried over unchanged from Release 05 and Release 07).
+
+# Graph Audit — v0.8.0 packaging note (2026-12-04)
+
+Tracked files at packaging: 426. Original commits attached since the previous release: 7. Wikilinks were not re-audited during packaging.

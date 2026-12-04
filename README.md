@@ -1,6 +1,6 @@
-# Thesis Research Project — Release 07
+# Thesis Research Project — Release 08
 
-Latest version in this snapshot: `v0.7.1`, Release 07 Corrections.
+Latest version in this snapshot: `v0.8.0`, Post-Release Verification.
 
 The notes below are cumulative since Release 07. The text after them is the Release 07 overview, kept as written; its results are the Release 07 results.
 
@@ -12,6 +12,16 @@ Period: 2026-10-14 package plus the 2026-10-27/28 vault reconciliation. Notes wr
 - `v0.7.0` is not moved. It points to the 2026-10-28 state, after reconciliation, while the Release 07 brief describes the 2026-10-14 state. Read `v0.7.0` as Release 07 plus that reconciliation.
 - Stops tracking `.claude/` agent tooling and the empty `Untitled.base` and `Untitled.canvas` files.
 - Adds the `release-07` alias tag.
+
+## Release 08 - Post-Release Verification (`v0.8.0`)
+
+Period: 2026-10-28 to 2026-11-01. Notes written 2026-12-04.
+
+- B0-B5 headline numbers re-checked against primary result files.
+- Match-level significance at n = 9: the verdict stays not significant.
+- N2 5 fps full re-extraction recorded as complete (18 of 18 halves).
+- Bridge to the claude.ai Desktop Project record (`claude_sync/`).
+- Entry points: `29_results_and_evidence/RESULTS_INDEX.md`, `32_provenance_and_governance/CLAUDE_SYNC_BACKFILL_2026-10-28.md`, the Release 08 spine in `KNOWLEDGE_GRAPH.md`.
 
 ---
 

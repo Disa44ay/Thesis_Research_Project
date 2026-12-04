@@ -95,3 +95,44 @@ Release 07 hubs
 -   [[31_defensibility_and_positioning/DEFENSIBILITY_INDEX]]
 -   [[32_provenance_and_governance/PROVENANCE_INDEX]]
 -   [[docs/diagrams/knowledge_graph/release_07_reasoning_chain_r07]]
+
+------------------------------------------------------------------------
+
+## Release 08 spine (added 2026-11-01) — post-release verification and Desktop bridge
+
+Everything below sits downstream of the Release 07 results spine above; it
+verifies and extends those results, it does not replace them.
+
+    flowchart TD
+        RS[[29_results_and_evidence/B0_B5_MAIN_PROTOCOL_RESULTS]] --> PS[[29_results_and_evidence/PAIRWISE_SIGNIFICANCE]]
+        PS --> MS9[[29_results_and_evidence/MATCH_LEVEL_SIGNIFICANCE_N9]]
+        RS --> CAP[[29_results_and_evidence/CAUSAL_ABLATION_PROBES]]
+        CAP --> ETD[[29_results_and_evidence/ERROR_TAXONOMY_PASS_DRIVE]]
+        RS --> TTG[[29_results_and_evidence/TRAIN_TEST_GENERALIZATION_GAP]]
+        RS --> BCP[[29_results_and_evidence/BACKBONE_CHOICE_PROBE]]
+        MS9 --> Q1[[29_results_and_evidence/RQ1_ANSWER]]
+        MS9 --> Q2[[29_results_and_evidence/RQ2_ANSWER]]
+        SSM[[32_provenance_and_governance/SOURCE_STORES_MAP]] --> CSP[[32_provenance_and_governance/CROSS_CHAT_SYNC_PROTOCOL]]
+        CSP --> CSB[[32_provenance_and_governance/CLAUDE_SYNC_BACKFILL_2026-10-28]]
+        CSB --> BCP
+        CSB --> GZ[[29_results_and_evidence/GSR_ZERO_OFFSET_PIXEL_CHECK]]
+        GT[[04_literature/sources/SOURCE - GTATrack 2026]] --> CSB
+
+Release 08 hubs
+
+-   [[29_results_and_evidence/RESULTS_INDEX]] — now also indexes
+    MATCH_LEVEL_SIGNIFICANCE_N9, CAUSAL_ABLATION_PROBES,
+    ERROR_TAXONOMY_PASS_DRIVE, TRAIN_TEST_GENERALIZATION_GAP,
+    BACKBONE_CHOICE_PROBE
+-   [[32_provenance_and_governance/CLAUDE_SYNC_BACKFILL_2026-10-28]] — the
+    single entry point for everything the claude.ai Desktop Project side
+    knows that this vault didn't before 2026-10-28
+-   [[00_project_governance/MASTER_STATE_2026-10-28]] — pointer stub into
+    the hub above (kept, not deleted, so old links still resolve)
+
+What this spine answers that Release 07's didn't: whether the B0–B5
+headline numbers survive independent re-verification (yes, exactly, for
+every number checked), whether the significance result holds at the
+stronger n = 9 match level (same verdict, still not significant), and
+where this vault's blind spot was (the claude.ai Desktop Project's own
+record, now bridged via `claude_sync/` on Drive).
