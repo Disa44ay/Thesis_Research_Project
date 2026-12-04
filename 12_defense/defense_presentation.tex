@@ -1,0 +1,293 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{whale}
+
+% Styling
+\setbeamercolor{title}{bg=darkblue,fg=white}
+\definecolor{darkblue}{RGB}{15, 23, 42}
+\definecolor{accentblue}{RGB}{56, 189, 248}
+\definecolor{highlightgreen}{RGB}{34, 197, 94}
+\definecolor{dangerred}{RGB}{239, 68, 68}
+
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+
+\title[State Over Pixels]{\textbf{State Over Pixels?}\Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football}
+\subtitle{B.Sc. Thesis Defense}
+\author{Candidate: [Your Name] \and Advisor: [Advisor Name]}
+\institute{Department of Computer Science}
+\date{November 2026}
+
+\begin{document}
+
+% Slide 1
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% Slide 2
+\begin{frame}{The Multi-Agent Action Anticipation Challenge}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Action Spotting vs. Anticipation:}
+      \begin{itemize}
+        \item \textbf{Spotting ($t = t_0$):} Retrospective detection. High-salience visual cues (foot contact, whistle).
+        \item \textbf{Anticipation ($\tau \in [0.5\text{s}, 1.5\text{s}]$):} Forecasting future action from subtle pre-action kinematic and visual precursors.
+      \end{itemize}
+      \vspace{0.3cm}
+      \begin{block}{The Default Assumption in the Literature}
+        Video Backbones + 2D Coordinates + Relational GNNs = Strictly Superior Anticipation.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Core Diagnostic Questions}
+        \begin{itemize}
+          \item \textbf{RQ1 (Modality Value):} Does broadcast video provide real predictive momentum, or is it functionally redundant with player kinematics?
+          \item \textbf{RQ2 (Relational Inductive Biases):} Do all-to-all pairwise graphs ($O(N^2)$) inject structured game context, or do they drown out kinematic signals with off-ball noise?
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 3
+\begin{frame}{Experimental Integrity \& Dataset Pre-Flight Protocols}
+  \begin{columns}
+    \begin{column}{0.33\textwidth}
+      \begin{block}{Protocol 1: Checksums}
+        \begin{itemize}
+          \item SoccerTrack v2: 9 matches, 18 halves, 9,928 clean windows.
+          \item Pinned to commit SHA \texttt{325bd4c5}.
+          \item Zero test leakage.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{block}{Protocol 2: Rule R4}
+        \begin{itemize}
+          \item Bounded coordinates $[0, 105]\text{m} \times [0, 68]\text{m}$.
+          \item Clamped non-physical teleportation spikes from camera edge tracking errors.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{block}{Protocol 3: GSR Sync}
+        \begin{itemize}
+          \item Verified sub-second temporal cross-modal alignment ($0.0\text{s}$ offset across 14/18 halves).
+          \item Quarantined uncalibrated instances (Match 132877 H1).
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 4
+\begin{frame}{The Controlled Baseline Spectrum: $B_0$ to $B_5$}
+  Strict controlled comparison: Identical receptive fields ($T=16$), AdamW optimizers, and loss weighting across all models.
+  \vspace{0.3cm}
+  \begin{table}[h]
+    \centering
+    \small
+    \begin{tabular}{lllc}
+      \toprule
+      \textbf{Model} & \textbf{Input Modality} & \textbf{Architecture} & \textbf{Feature Dimension} \\
+      \midrule
+      $B_0$ & Empirical Floor & Class Prior Distribution & --- \\
+      $B_1$ & Broadcast Video & Frozen ResNet-18 + Temporal Pool & 512 \\
+      $B_2$ & 22-Player Tracking & Kinematic MLP ($[x, y, v_x, v_y]$) & 88 \\
+      $B_3$ & Video + Tracking & Multimodal Fusion Bottleneck & 600 \\
+      $B_4$ & Video + State + Dyads & Concatenated 462 Pairwise Vectors & 1,848 \\
+      $B_5$ & Spatial Graph ($V, E$) & 2-Layer Relational GNN & Graph Latent \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% Slide 5
+\begin{frame}{Benchmark Results: The Multimodal Paradox}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{table}[h]
+        \centering
+        \small
+        \begin{tabular}{lcc}
+          \toprule
+          \textbf{Variant} & \textbf{Mean $\text{mAP}_{10} \pm \sigma$} & \textbf{Wins vs $B_1$} \\
+          \midrule
+          $B_0$ (Floor) & $0.0677 \pm 0.0041$ & 0 / 5 \\
+          $B_1$ (Visual) & $0.1270 \pm 0.0102$ & Ref \\
+          $B_2$ (State-Only) & $\mathbf{0.1350} \pm 0.0129$ & 4 / 5 \\
+          $B_3$ (Multimodal) & $0.1334 \pm 0.0059$ & 4 / 5 \\
+          $B_4$ (Flat Relations) & $0.1258 \pm 0.0107$ & 2 / 5 \\
+          $B_5$ (GNN Graph) & $0.1285 \pm 0.0060$ & 2 / 5 \\
+          \bottomrule
+        \end{tabular}
+      \end{table}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Two Counter-Intuitive Anomalies}
+        \begin{enumerate}
+          \item \textbf{Kinematic Sufficiency:} State-only ($B_2: 0.1350$) matches or outperforms multimodal fusion ($B_3: 0.1334$). Why does video fail to add value?
+          \item \textbf{Relational Penalty:} Flat relations ($B_4: 0.1258$) drops below visual baseline ($B_1: 0.1270$). Why does explicit physical geometry hurt?
+        \end{enumerate}
+      \end{block}
+      \vspace{0.2cm}
+      \tiny{*Statistical ceiling disclosure: 5-fold CV Wilcoxon minimum $p = 0.0625$. Expanded $n=9$ bootstrap strictly excludes zero for $(B_2 - B_1)$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 6
+\begin{frame}{Discovery 1: Modality Perturbation Asymmetry}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Causal Sensitivity under Modality Perturbation:}
+      \begin{itemize}
+        \item \textbf{Visual Shuffling:} Negligible degradation (\textbf{$-0.8\%$} in $B_3$, $-0.1\%$ in $B_4$). Permuting frame order does not hurt anticipation!
+        \item \textbf{State Shuffling:} Catastrophic collapse (\textbf{$-14.3\%$} in $B_3$). Destroying player momentum breaks anticipation.
+        \item \textbf{Visual Zeroing:} Induces $-15.6\%$ structural shock.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Diagnostic Finding}
+        The multimodal network treats broadcast video as a static spatial presence anchor. Over 95\% of the dynamic predictive signal driving anticipation is derived entirely from player kinematics.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 7
+\begin{frame}{Causal Verification: Coordinate Dose-Response}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Injecting Gaussian Noise into State Coordinates:}
+      \begin{itemize}
+        \item Injected $\mathcal{N}(0, \sigma^2)$ into player coordinates ($\sigma \in [0.0, 1.0]$).
+        \item \textbf{Visual Control ($B_1$):} Completely flat across all $\sigma$, confirming zero cross-modal leakage in the evaluation pipeline.
+        \item \textbf{Kinematic Models ($B_2, B_3$):} Display smooth, monotonic degradation with a sharp inflection knee at $\sigma \approx 0.35$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Physical Trajectory Dependency}
+        Confirms the networks learned authentic physical trajectories rather than exploiting opportunistic dataset shortcuts or label artifacts.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 8
+\begin{frame}{Discovery 2: The Relational Scale-Dominance Trap}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Leave-One-Match-Out ($n=9$) Evaluation:}
+      \begin{itemize}
+        \item $B_5$ (Graph): $0.1410 \pm 0.0128$
+        \item $B_3$ (Multimodal): $0.1347 \pm 0.0090$
+        \item $B_4$ (Flat Relations): $0.1229 \pm 0.0156$
+      \end{itemize}
+      \vspace{0.2cm}
+      \begin{alertblock}{Statistically Confirmed}
+        $B_4$ regresses significantly below non-relational $B_3$ ($t$-test \textbf{$p = 0.0191$}, Wilcoxon \textbf{$p = 0.0195$}).
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Mechanism: Dimension Mismatch}
+        \begin{itemize}
+          \item 462 pairwise dyads $\implies \mathbf{1,848}$ dimensions.
+          \item 22 player coordinates $\implies \mathbf{88}$ dimensions.
+          \item High-frequency distance oscillations between distant off-ball players overwhelm backpropagation gradients, drowning out the localized ball carrier.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 9
+\begin{frame}{The Solution: Structural Regularization via Branch Dropout}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Targeted Stochastic Relational Dropout:}
+      \begin{itemize}
+        \item Injected Bernoulli branch dropout directly onto relational latent representations during training.
+        \item Evaluated rates $p \in [0.1, 0.5]$; optimal operating point discovered at \textbf{$p = 0.4$}.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Performance Recovery}
+        \begin{itemize}
+          \item $\text{mAP}_{10}$ surges from $\mathbf{0.1121 \to 0.1497}$ ($+33.5\%$ relative boost).
+          \item Shrinks the train-test generalization gap.
+          \item Regularization forces the model to treat dyads as conditional spatial modulations rather than an overparameterized memorization shortcut.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 10
+\begin{frame}{Action-Specific Divergence: Where Does Structure Work?}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Open-Field Actions (\texttt{PASS}, \texttt{HEADER})}
+        \textbf{Outcome: Relations Hurt ($-0.018$ delta)}
+        \begin{itemize}
+          \item Passing lanes span 30--50 meters across open pitch.
+          \item Dense dyads connect 20 irrelevant players, injecting uncorrelated spatial noise into the trajectory forecast.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Localized Convergence (\texttt{DRIVE}, \texttt{TACKLE})}
+        \textbf{Outcome: Relations Provide Robust Gains}
+        \begin{itemize}
+          \item Occur within compact 5-meter duels.
+          \item Pairwise vectors capture closing speed and containment angles effectively.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \centering
+  \textbf{Conclusion:} Fully connected complete graphs are physically mismatched to open-field broadcast sports.
+\end{frame}
+
+% Slide 11
+\begin{frame}{Prescriptive Guidelines for Sports AI}
+  \begin{columns}
+    \begin{column}{0.33\textwidth}
+      \begin{block}{1. Kinematics First}
+        Player tracking carries $>95\%$ of anticipatory momentum. Spending large compute budgets on heavy 3D video backbones without validating coordinate baselines is inefficient.
+      \end{block}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{block}{2. Prune Complete Graphs}
+        Do not deploy dense $O(N^2)$ graphs across 22 players without aggressive branch dropout ($p \ge 0.4$) or radius-based ball-centric sparsity filters.
+      \end{block}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{block}{3. Mandate Causal Shuffles}
+        Multimodal fusion claims must be audited via temporal shuffling. Simple zeroing ablations conflate structural shock with active dynamic feature utilization.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 12
+\begin{frame}{Conclusion \& Committee Discussion}
+  \begin{block}{Summary of Contributions}
+    \begin{itemize}
+      \item \textbf{Empirical Discovery:} Video provides static spatial context; coordinates carry predictive momentum.
+      \item \textbf{Structural Diagnosis:} Statistically confirmed the relational scale-dominance trap ($p = 0.019$).
+      \item \textbf{Methodological Resolution:} Recovered relational representation via branch dropout ($0.1121 \to 0.1497$ $\text{mAP}_{10}$).
+      \item \textbf{Open Science:} Clean benchmarks, pinned checksums, and fully verifiable audit logs.
+    \end{itemize}
+  \end{block}
+  \vspace{0.4cm}
+  \centering
+  \textbf{\Large Thank You for Your Attention!}\\
+  \vspace{0.2cm}
+  \textit{Questions \& Discussion}
+\end{frame}
+
+\end{document}

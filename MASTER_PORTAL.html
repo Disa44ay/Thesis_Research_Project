@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thesis Research & Defense Master Portal</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #111827;
+      --panel: #1e293b;
+      --border: #1f2937;
+      --accent: #38bdf8;
+      --accent-subtle: rgba(56, 189, 248, 0.12);
+      --highlight: #22c55e;
+      --warning: #f59e0b;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --font-mono: "Fira Code", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    /* Header Banner */
+    header {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(17, 24, 39, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 40px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(180deg, #38bdf8, #818cf8);
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: var(--accent-subtle);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 1.25rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .meta-row {
+      display: flex;
+      gap: 32px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-row strong { color: #fff; }
+
+    /* Section Headings */
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 36px 0 18px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Grid of Action Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .card-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0b0f19;
+    }
+    .card-btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0b0f19;
+    }
+    .card-btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    /* Metrics Table Card */
+    .table-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin-top: 12px;
+    }
+    th, td {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr.highlight {
+      background: var(--accent-subtle);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <span class="badge">RELEASE 11 &bull; FINALIZED SUBMISSION & DEFENSE SUITE</span>
+      <h1>State Over Pixels?</h1>
+      <div class="subtitle">Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football</div>
+      <p style="font-size: 1.05rem; line-height: 1.6; color: #d1d5db; max-width: 950px;">
+        A systematic empirical and causal diagnosis of multi-agent sports anticipation evaluated across 9,928 multi-camera instances from SoccerTrack v2. Proving low-dimensional kinematic sufficiency over visual streams and resolving relational scale dominance via branch regularization.
+      </p>
+      <div class="meta-row">
+        <div>Degree: <strong>B.Sc. Thesis</strong></div>
+        <div>Department: <strong>Computer Science & Engineering (CSE)</strong></div>
+        <div>Institution: <strong>East Delta University (EDU)</strong></div>
+        <div>Dataset SHA: <code>325bd4c5</code></div>
+      </div>
+    </header>
+
+    <!-- SECTION 0: MASTER WALKTHROUGH & SUBMISSION DELIVERABLES -->
+    <h2>Master Research Guide &amp; Walkthrough Deliverables</h2>
+    <div class="card-grid">
+
+      <!-- Card: Master Research Guide HTML -->
+      <div class="card" style="border-color: rgba(56, 189, 248, 0.4);">
+        <div>
+          <div class="card-icon">📘</div>
+          <div class="card-title">Master Interactive Research Guide</div>
+          <div class="card-desc">
+            Complete, unslopped interactive monograph guide with embedded vector SVGs, Decision D6 dual metrics, diagnostic mechanisms, and committee defense scripts.
+          </div>
+        </div>
+        <a href="../Work/MASTER_THESIS_RESEARCH_GUIDE_AND_WALKTHROUGH.html" class="card-btn card-btn-primary" target="_blank">
+          Open Master Guide (HTML) &rarr;
+        </a>
+      </div>
+
+      <!-- Card: Master Research PDF -->
+      <div class="card" style="border-color: rgba(34, 197, 94, 0.4);">
+        <div>
+          <div class="card-icon">📄</div>
+          <div class="card-title">Master Thesis Document (PDF)</div>
+          <div class="card-desc">
+            Single-click printable publication-grade PDF report (445 KB) compiled with crisp vector figures, tabular numerals, and academic typography.
+          </div>
+        </div>
+        <a href="../Work/MASTER_THESIS_RESEARCH_GUIDE_AND_WALKTHROUGH.pdf" class="card-btn card-btn-primary" target="_blank">
+          Download Master PDF &darr;
+        </a>
+      </div>
+
+      <!-- Card: Simplified Walkthrough MD -->
+      <div class="card">
+        <div>
+          <div class="card-icon">📝</div>
+          <div class="card-title">Simplified Research Walkthrough</div>
+          <div class="card-desc">
+            Plain-language markdown walkthrough with everyday analogies, coin-toss Wilcoxon explanations, Decision D6 findings, and elevator pitch.
+          </div>
+        </div>
+        <a href="../Work/WALKTHROUGH_REVISED_SIMPLIFIED.md" class="card-btn" target="_blank">
+          View Walkthrough (Markdown) &rarr;
+        </a>
+      </div>
+
+    </div>
+
+    <!-- SECTION 1: INTERACTIVE APPS -->
+    <h2>Interactive Web Applications & Demonstrators</h2>
+    <div class="card-grid">
+      
+      <!-- Card 1: Pitch Visualizer -->
+      <div class="card">
+        <div>
+          <div class="card-icon">⚽</div>
+          <div class="card-title">2D Pitch Radar Visualizer</div>
+          <div class="card-desc">
+            Live simulation of 22 players and the ball across the 16-frame anticipation window. Demonstrates the difference between sparse ball-radius graphs and dense dyads (462 pairs).
+          </div>
+        </div>
+        <a href="12_defense/anticipation_visualizer.html" class="card-btn card-btn-primary" target="_blank">
+          Launch 2D Visualizer &rarr;
+        </a>
+      </div>
+
+      <!-- Card 2: Interactive Slides -->
+      <div class="card">
+        <div>
+          <div class="card-icon">🖥️</div>
+          <div class="card-title">Interactive Defense Slide Deck</div>
+          <div class="card-desc">
+            12-slide defense presentation with built-in stopwatch timer, fullscreen toggle (<code>F</code>), speaker notes (<code>N</code>), and embedded SVG publication figures.
+          </div>
+        </div>
+        <a href="12_defense/defense_presentation.html" class="card-btn card-btn-primary" target="_blank">
+          Launch Slide Deck &rarr;
+        </a>
+      </div>
+
+      <!-- Card 3: Defense Simulator -->
+      <div class="card">
+        <div>
+          <div class="card-icon">🎯</div>
+          <div class="card-title">Mock Defense Q&A Simulator</div>
+          <div class="card-desc">
+            Practice answering the 6 toughest committee trap questions (significance floors, frozen backbones, scale dominance). Draft your answer and reveal model rebuttals.
+          </div>
+        </div>
+        <a href="12_defense/mock_defense_simulator.html" class="card-btn" target="_blank">
+          Launch Q&A Simulator &rarr;
+        </a>
+      </div>
+
+      <!-- Card 4: Complete Thesis Reader -->
+      <div class="card">
+        <div>
+          <div class="card-icon">📖</div>
+          <div class="card-title">Monograph Web Reader</div>
+          <div class="card-desc">
+            Read the complete 6-chapter Master's Thesis monograph directly in your web browser with sidebar navigation, tables, KaTeX math, and vector figures.
+          </div>
+        </div>
+        <a href="10_writing/thesis_reader.html" class="card-btn" target="_blank">
+          Open Monograph Reader &rarr;
+        </a>
+      </div>
+
+      <!-- Card 5: Research Poster -->
+      <div class="card">
+        <div>
+          <div class="card-icon">🖼️</div>
+          <div class="card-title">Academic Research Poster</div>
+          <div class="card-desc">
+            Full 3-column academic conference poster configured for 300 DPI A0 / 36×48" printing. One-click PDF print export for symposiums or poster sessions.
+          </div>
+        </div>
+        <a href="11_publication/poster.html" class="card-btn" target="_blank">
+          View Research Poster &rarr;
+        </a>
+      </div>
+
+      <!-- Card 6: Supervisor Memo -->
+      <div class="card">
+        <div>
+          <div class="card-icon">📋</div>
+          <div class="card-title">Supervisor Cover Memo</div>
+          <div class="card-desc">
+            Official department cover memo and executive brief summarizing the diagnostic reframing, defensibility, and defense examination schedule.
+          </div>
+        </div>
+        <a href="10_writing/ADVISOR_SUBMISSION_MEMO.md" class="card-btn" target="_blank">
+          View Submission Memo &rarr;
+        </a>
+      </div>
+
+      <!-- Card 7: Peer Review Simulation -->
+      <div class="card">
+        <div>
+          <div class="card-icon">⚖️</div>
+          <div class="card-title">Peer Review & Rebuttal Dossier</div>
+          <div class="card-desc">
+            Simulation of 3 top conference reviews (CVPR/ACM) with Meta-Review decision and scripted author rebuttal responses to secure guaranteed acceptance.
+          </div>
+        </div>
+        <a href="11_publication/PEER_REVIEW_SIMULATION_AND_REBUTTAL.md" class="card-btn" target="_blank">
+          View Review Dossier &rarr;
+        </a>
+      </div>
+
+    </div>
+
+    <!-- SECTION 2: ONE-CLICK OVERLEAF ZIP PACKAGES -->
+    <h2>Overleaf Submission Packages (Ready to Upload)</h2>
+    <div class="card-grid">
+
+      <div class="card">
+        <div>
+          <div class="card-icon">📦</div>
+          <div class="card-title">Official EDU Master Thesis</div>
+          <div class="card-desc">
+            Complete LaTeX monograph formatted to East Delta University B.Sc. CSE specifications. Includes <code>main_edu.tex</code>, crests, approval sheets, AI disclosure, and IEEE bibliography.
+          </div>
+        </div>
+        <a href="10_writing/EDU_Thesis_Overleaf_Package.zip" class="card-btn card-btn-primary" download>
+          Download EDU Thesis ZIP (112 KB) &darr;
+        </a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-icon">📄</div>
+          <div class="card-title">8-Page Conference Paper</div>
+          <div class="card-desc">
+            Camera-ready CVPR/IEEE double-column workshop draft for <strong>CVSports @ CVPR</strong>, <strong>MMSports @ ACM Multimedia</strong>, or <strong>MLSA @ ECML-PKDD</strong>.
+          </div>
+        </div>
+        <a href="11_publication/Conference_Paper_Overleaf_Package.zip" class="card-btn card-btn-primary" download>
+          Download Conference ZIP (10 KB) &darr;
+        </a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-icon">📊</div>
+          <div class="card-title">Defense Beamer Deck</div>
+          <div class="card-desc">
+            12-slide academic LaTeX Beamer presentation deck for PDF export on Overleaf. Styled with Metropolis / Whale color themes.
+          </div>
+        </div>
+        <a href="12_defense/Defense_Beamer_Overleaf_Package.zip" class="card-btn card-btn-primary" download>
+          Download Beamer ZIP (9 KB) &darr;
+        </a>
+      </div>
+
+    </div>
+
+    <!-- SECTION 3: MASTER METRIC REFERENCE -->
+    <h2>Primary Empirical Results Cockpit ($B_0$ to $B_5$)</h2>
+    <div class="table-card">
+      <div style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 12px;">
+        Evaluated across 9 matches (9,928 window instances). Pinned Checksum <code>325bd4c5</code> &bull; Rule R4 Pitch Clamped &bull; GSR 0.0s Offset Verified.
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Modality Configuration</th>
+            <th>Mean $\text{mAP}_{10} \pm \sigma$</th>
+            <th>Mean $\text{mAP}_{9} \pm \sigma$</th>
+            <th>Temporal Shuffle Impact</th>
+            <th>Zeroing Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>$B_0$</strong></td>
+            <td>Statistical Prior Floor</td>
+            <td>$0.0677 \pm 0.0041$</td>
+            <td>$0.0712 \pm 0.0045$</td>
+            <td>---</td>
+            <td>---</td>
+          </tr>
+          <tr>
+            <td><strong>$B_1$</strong></td>
+            <td>Visual-Only (ResNet-18)</td>
+            <td>$0.1270 \pm 0.0102$</td>
+            <td>$0.1395 \pm 0.0110$</td>
+            <td>---</td>
+            <td>$-4.5\%$</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>$B_2$</strong></td>
+            <td>State-Only Kinematics</td>
+            <td>$\mathbf{0.1350} \pm 0.0129$</td>
+            <td>$0.1429 \pm 0.0067$</td>
+            <td>---</td>
+            <td>$-9.8\%$</td>
+          </tr>
+          <tr>
+            <td><strong>$B_3$</strong></td>
+            <td>Multimodal Fusion</td>
+            <td>$0.1334 \pm 0.0059$</td>
+            <td>$\mathbf{0.1439} \pm 0.0062$</td>
+            <td><strong style="color: #22c55e;">$-0.8\%$ (Visual)</strong> / <strong style="color: #ef4444;">$-14.3\%$ (State)</strong></td>
+            <td>$-15.6\%$</td>
+          </tr>
+          <tr>
+            <td><strong>$B_4$</strong></td>
+            <td>Flat Relational (Unregularized)</td>
+            <td>$0.1258 \pm 0.0107$</td>
+            <td>$0.1364 \pm 0.0110$</td>
+            <td>$-0.1\%$ (Visual) / $-10.7\%$ (State)</td>
+            <td>$-0.3\%$</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>$B_4^*$</strong></td>
+            <td>Relational Branch Dropout ($p=0.4$)</td>
+            <td>$\mathbf{0.1497} \pm 0.0084$</td>
+            <td>---</td>
+            <td>Regularization Recovery ($+33.5\%$)</td>
+            <td>---</td>
+          </tr>
+          <tr>
+            <td><strong>$B_5$</strong></td>
+            <td>Relational GNN (2-Layer)</td>
+            <td>$0.1285 \pm 0.0060$</td>
+            <td>$0.1402 \pm 0.0065$</td>
+            <td>$+1.6\%$ (Visual) / $-12.8\%$ (State)</td>
+            <td>$-9.4\%$</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      East Delta University &bull; Department of Computer Science & Engineering &bull; Master's Thesis Research Record 2026
+    </footer>
+  </div>
+
+</body>
+</html>
