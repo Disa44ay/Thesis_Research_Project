@@ -113,3 +113,4 @@ alignment check) ran as N4 and standalone notebooks.
 | Release 11 | v0.11.0 | 2026-11-03 to 2026-11-16 | Diagnostic Reframing, Thesis Report and Defense |
 | Release 11 corrections | v0.11.1 | 2026-12-04 | Link, Decision Trace and Probe Value Corrections |
 | Release 11 corrections | v0.11.2 | 2026-12-04 | Dropout Claim and Portal Corrections |
+| Release 11 corrections | v0.11.3 | 2026-12-05 | Retired Wording Removed From Drafts |

@@ -192,7 +192,7 @@
 <body>
 
   <header>
-    <div class="header-title">Master's Thesis Defense Simulator</div>
+    <div class="header-title">B.Sc. Thesis Defense Simulator</div>
     <div class="header-score">
       Questions Practiced: <span id="answered-count" style="color: var(--accent); font-weight: bold;">0</span> / 6
     </div>
@@ -226,8 +226,8 @@
         <p><em>"That is an exact mathematical limitation of 5-fold cross-validation, and we acknowledge it directly in Section 4.1. With n=5 folds, the minimum possible two-tailed Wilcoxon signed-rank p-value is strictly bounded at (0.5)^4 = 0.0625, meaning no model could mathematically reach alpha = 0.05 under that protocol alone."</em></p>
         <p><em>"However, we resolved this bound through two rigorous diagnostic protocols:"</em></p>
         <ul>
-          <li><strong>Match-Level Bootstrap (10,000 iterations):</strong> The 95% confidence intervals for (B2 - B1) and (B3 - B1) strictly exclude zero, confirming the empirical advantage of coordinates over visual-only anticipation.</li>
-          <li><strong>Leave-One-Match-Out Evaluation (n=9):</strong> In our structural diagnosis of relational modeling, the regression of flat relations (B4) below non-relational fusion (B3) is statistically significant at <strong>p = 0.0191</strong> (paired t-test) and <strong>p = 0.0195</strong> (Wilcoxon).</li>
+          <li><strong>Match-Level Bootstrap (10,000 iterations):</strong> The 95% intervals for (B2 - B1) and (B3 - B1) stay above zero. The advantage of state over video is consistent in direction but not statistically confirmed.</li>
+          <li><strong>Leave-One-Match-Out Evaluation (n=9):</strong> In our structural diagnosis of relational modeling, flat relations (B4) are significantly worse than no relations (B3), <strong>p = 0.0191</strong> (paired t-test).</li>
         </ul>
         <div class="score-buttons">
           <span class="score-label">Self-Assessment:</span>
@@ -246,7 +246,7 @@
         </div>
       </div>
       <div class="q-text">
-        "You used a frozen ResNet-18 with temporal average pooling as your visual backbone. Isn't your finding of 'visual temporal redundancy' simply an artifact of using a weak, outdated 2D backbone rather than an end-to-end 3D ConvNet or a Video Swin Transformer?"
+        "You used a frozen ResNet-18 with temporal average pooling as your visual backbone. Isn't your video result simply an artifact of using a weak, outdated 2D backbone rather than an end-to-end 3D ConvNet or a Video Swin Transformer?"
       </div>
       <textarea class="answer-box" placeholder="Draft your spoken defense answer here..."></textarea>
       <div class="q-actions">
@@ -254,12 +254,8 @@
       </div>
       <div class="model-answer" id="model-2">
         <h4>Model Defense Rebuttal</h4>
-        <p><em>"That is a fair concern, but our causal perturbation experiments isolate the precise functional role of the visual representation, regardless of backbone capacity:"</em></p>
-        <ul>
-          <li><strong>Static vs. Dynamic Utility:</strong> When we zero out the ResNet-18 branch, performance drops by <strong>-15.6%</strong>, proving the network heavily exploits visual features for spatial scene priors (pitch orientation, camera angle, player density).</li>
-          <li><strong>Temporal Invariance:</strong> However, when we permute frame sequence across the anticipation window, performance degrades by only <strong>-0.8%</strong>.</li>
-        </ul>
-        <p><em>"Even if an end-to-end 3D Video Transformer were trained, the physics of anticipation are governed by sub-second coordinate trajectories (where state shuffling destroys performance by -14.3%). The primary bottleneck in short-horizon anticipation is tracking velocity, not fine-grained visual texture."</em></p>
+        <p><em>"We did not train a stronger video backbone, so we cannot say how it would perform. For this frozen ResNet-18:"</em></p>
+        <p>Removing the video costs 15.6% mAP10, but replacing it with a nearby window's video costs only 0.8%; replacing the game state costs 14.3%. Video works as general scene context; the moment-specific information comes from the game state.</p>
         <div class="score-buttons">
           <span class="score-label">Self-Assessment:</span>
           <button class="btn" onclick="rateAnswer(2, 'solid')">&#10004; Solid Rebuttal</button>
@@ -272,12 +268,12 @@
     <div class="question-card" id="card-3">
       <div class="q-header">
         <div>
-          <span class="q-badge">TRAP 03 &bull; RELATIONAL SCALE DOMINANCE</span>
+          <span class="q-badge">TRAP 03 &bull; RELATION ENCODING</span>
           <div class="q-examiner">Examiner Profile: Graph Neural Networks & Architectures Expert</div>
         </div>
       </div>
       <div class="q-text">
-        "Why did the flat pairwise relational model (B4) degrade performance below non-relational fusion (B3), dropping to 0.1258 mAP10? Doesn't adding spatial displacement vectors between players provide more geometric information to the model?"
+        "Why did the flat pairwise relational model (B4) score below non-relational fusion (B3)? Doesn't adding spatial displacement vectors between players provide more geometric information to the model?"
       </div>
       <textarea class="answer-box" placeholder="Draft your spoken defense answer here..."></textarea>
       <div class="q-actions">
@@ -285,12 +281,9 @@
       </div>
       <div class="model-answer" id="model-3">
         <h4>Model Defense Rebuttal</h4>
-        <p><em>"This was one of the central diagnostic discoveries of the thesis: we term it the <strong>Relational Scale-Dominance Trap</strong>."</em></p>
-        <ul>
-          <li><strong>Dimension Imbalance:</strong> In a 22-player match, an all-to-all dyad matrix produces 462 interaction pairs, expanding to <strong>1,848 dimensions</strong>. In contrast, the global coordinate state tensor occupies only <strong>88 dimensions</strong>.</li>
-          <li><strong>Gradient Saturation:</strong> Without regularization, gradient descent is dominated by high-frequency distance oscillations between non-interacting, off-ball players (e.g., opposite wingers 60 meters away), swamping the localized duel around the ball carrier.</li>
-          <li><strong>Dropout result:</strong> Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above. The mechanism is not isolated.</li>
-        </ul>
+        <p>The 5-fold ceiling is p = 0.0625; in a separate 9-fold leave-one-match-out experiment with matched normalization, B4 is significantly worse than B3 (t-test p = 0.0191) and than B5 (p = 0.0119); B3 vs B5 is not significant. The mechanism is not isolated.</p>
+        <p>Relational scale (595 pairs × 3 = 1,785 values) is a candidate explanation only.</p>
+        <p>Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.</p>
         <div class="score-buttons">
           <span class="score-label">Self-Assessment:</span>
           <button class="btn" onclick="rateAnswer(3, 'solid')">&#10004; Solid Rebuttal</button>
@@ -338,7 +331,7 @@
         </div>
       </div>
       <div class="q-text">
-        "You state that relational modeling hurts overall, but helps certain actions. Can you explain the physical intuition behind why PASS degrades while DRIVE and TACKLE improve?"
+        "There is no overall gain from relations. What happens class by class?"
       </div>
       <textarea class="answer-box" placeholder="Draft your spoken defense answer here..."></textarea>
       <div class="q-actions">
@@ -346,12 +339,8 @@
       </div>
       <div class="model-answer" id="model-5">
         <h4>Model Defense Rebuttal</h4>
-        <p><em>"The divergence reflects the physical spatial scale of different soccer actions:"</em></p>
-        <ul>
-          <li><strong>Open-Field Actions (PASS, HEADER):</strong> Passing events span 30–50 meters across open pitch space. A complete all-to-all graph connects all 22 players, meaning 20 irrelevant players inject uncorrelated geometric noise into the trajectory forecast (-0.018 delta).</li>
-          <li><strong>Localized Convergence Actions (DRIVE, TACKLE):</strong> Tackles and dribbles take place in compact 5-meter clusters. Here, pairwise displacement vectors accurately capture closing velocity, defender containment angles, and spatial compression.</li>
-        </ul>
-        <p><em>"This proves that fully connected graphs are physically mismatched to open-field sports; future architectures must adopt dynamic radius or ball-centric k-NN graphs."</em></p>
+        <p>No overall gain at this model scale (~1.5M parameters); DRIVE and TACKLE gain under both scorers.</p>
+        <p>PASS falls under the main protocol; B4 rises under the official scorer.</p>
         <div class="score-buttons">
           <span class="score-label">Self-Assessment:</span>
           <button class="btn" onclick="rateAnswer(5, 'solid')">&#10004; Solid Rebuttal</button>
@@ -369,7 +358,7 @@
         </div>
       </div>
       <div class="q-text">
-        "Summarize in under one minute what your core takeaway is for engineers designing real-world sports action anticipation systems."
+        "Summarize in under one minute what your study found and where it stops."
       </div>
       <textarea class="answer-box" placeholder="Draft your spoken defense answer here..."></textarea>
       <div class="q-actions">
@@ -377,11 +366,15 @@
       </div>
       <div class="model-answer" id="model-6">
         <h4>Model Defense Rebuttal</h4>
-        <p><em>"Our work yields three actionable guidelines:"</em></p>
+        <p>Removing the video costs 15.6% mAP10, but replacing it with a nearby window's video costs only 0.8%; replacing the game state costs 14.3%. Video works as general scene context; the moment-specific information comes from the game state.</p>
+        <p>The 5-fold ceiling is p = 0.0625; in a separate 9-fold leave-one-match-out experiment with matched normalization, B4 is significantly worse than B3 (t-test p = 0.0191) and than B5 (p = 0.0119); B3 vs B5 is not significant. The mechanism is not isolated.</p>
+        <p>The limits:</p>
         <ol>
-          <li><strong>Kinematics First:</strong> In multi-agent sports with player tracking, coordinate trajectories carry over 95% of anticipatory momentum. Spending huge compute budgets scaling video backbones without optimizing kinematic state is inefficient.</li>
-          <li><strong>Prune Complete Graphs:</strong> Dense O(N^2) graphs induce severe scale dominance. Always enforce relational branch dropout (p >= 0.4) or ball-centric radius sparsity.</li>
-          <li><strong>Audit Multimodal Models via Shuffling:</strong> Standard zeroing ablations can mislead researchers by inducing structural shock. Always test temporal shuffling to verify whether multimodal networks actively exploit temporal feature sequences.</li>
+          <li>9 university-level matches of one dataset; accuracy was still rising at 100% of the training matches.</li>
+          <li>One frozen ResNet-18 backbone, and each model was trained once per fold.</li>
+          <li>The removal and replacement probes were run on models trained before input normalization was added.</li>
+          <li>B4 and B5 differ in both input and encoder; the cause of B4's weaker result is not isolated.</li>
+          <li>The dropout rate was chosen on a fold that shares two matches with the nine validation folds.</li>
         </ol>
         <div class="score-buttons">
           <span class="score-label">Self-Assessment:</span>

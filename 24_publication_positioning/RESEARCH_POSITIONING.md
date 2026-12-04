@@ -9,23 +9,22 @@ related:
 
 # Research Positioning (Current State - Diagnostic Reframing)
 
-## What the Project Empirically Proves & Claims
+## What the Project Claims
 
-1. **Kinematic Primacy & Visual Redundancy (RQ1):**
-   - Evaluated across 9,928 clean instances (SoccerTrack v2).
-   - In multimodal fusion ($B_3$), temporal shuffling of video frames produces near-zero degradation ($-0.8\%$), whereas temporal shuffling of state coordinates induces immediate collapse ($-14.3\%$).
-   - High-dimensional broadcast video acts as a static pitch-context anchor; $>95\%$ of predictive momentum is governed solely by 2D player tracking kinematics.
+1. **Modality use (RQ2):**
+   - Evaluated across 9,928 windows (SoccerTrack v2).
+   - Removing the video costs 15.6% mAP10, but replacing it with a nearby window's video costs only 0.8%; replacing the game state costs 14.3%. Video works as general scene context; the moment-specific information comes from the game state.
 
-2. **The Relational Scale-Dominance Trap (RQ2):**
-   - Flat pairwise relational expansion ($B_4$) regresses significantly below non-relational fusion ($B_3$: $0.1347 \to 0.1229$, paired $t$-test $p = 0.0191$, Wilcoxon $p = 0.0195$).
-   - Root cause diagnosed: 462 pairwise interaction vectors ($1,848$ dimensions) overwhelm the 88-dimensional player coordinate state, causing gradient updates to be dominated by high-frequency noise from distant, non-interacting players.
+2. **Relation encoding (RQ3):**
+   - The 5-fold ceiling is p = 0.0625; in a separate 9-fold leave-one-match-out experiment with matched normalization, B4 is significantly worse than B3 (t-test p = 0.0191) and than B5 (p = 0.0119); B3 vs B5 is not significant. The mechanism is not isolated.
+   - Relational scale (595 pairs × 3 = 1,785 values) is a candidate explanation only.
 
 3. **Relation-Branch Dropout:**
    - Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.
 
-4. **Action-Specific Structural Divergence:**
-   - Open-pitch actions (`PASS`, `HEADER`) suffer from dense relational modeling ($-0.018$ delta).
-   - Compact convergence actions (`DRIVE`, `TACKLE`) benefit from relational inductive biases. Fully connected graphs are physically mismatched to open-field broadcast sports.
+4. **Class-level differences:**
+   - No overall gain at this model scale (~1.5M parameters); DRIVE and TACKLE gain under both scorers.
+   - PASS falls under the main protocol; B4 rises under the official scorer.
 
 ---
 

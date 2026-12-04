@@ -22,10 +22,10 @@ This vault is the research record of the thesis **"State Over Pixels? Data Pitfa
 
 1. **Task:** Short-horizon ball action anticipation ($\tau \in [0.5\text{s}, 1.5\text{s}]$) predicting 10 ball action categories before physical event onset.
 2. **Data:** SoccerTrack v2, panoramic video + Game State Reconstruction + Ball Action Spotting labels, pinned at commit `325bd4c5…`; 9 matches, 18 halves, 9,928 windows with Rule R4 pitch bounds and GSR zero-offset synchronization verified.
-3. **Models:** Controlled baseline spectrum $B_0$ (floor), $B_1$ (ResNet-18 visual), $B_2$ (state tracking), $B_3$ (multimodal fusion), $B_4$ (flat relations), $B_5$ (relational GNN); shared ~1.5M-parameter spine; 5-fold grouped CV + $n=9$ leave-one-out diagnostic.
+3. **Models:** Controlled baseline spectrum $B_0$ (floor), $B_1$ (ResNet-18 visual), $B_2$ (state tracking), $B_3$ (multimodal fusion), $B_4$ (flat relations), $B_5$ (attention relations); shared ~1.5M-parameter spine; 5-fold grouped CV + $n=9$ leave-one-out diagnostic.
 4. **Core Discoveries:**
-   - *Modality Asymmetry:* Video temporal shuffling induces negligible drop ($-0.8\%$), whereas coordinate shuffling induces collapse ($-14.3\%$). Video provides static spatial context; coordinates drive anticipatory physics.
-   - *Relational Scale Dominance:* Unregularized flat relations regress significantly below flat state ($B_4 < B_3$, $p=0.0191$), swamped by 462 off-ball dyads ($1,848$ dimensions).
+   - *Modality use:* Removing the video costs 15.6% mAP10, but replacing it with a nearby window's video costs only 0.8%; replacing the game state costs 14.3%. Video works as general scene context; the moment-specific information comes from the game state.
+   - *Relation encoding:* The 5-fold ceiling is p = 0.0625; in a separate 9-fold leave-one-match-out experiment with matched normalization, B4 is significantly worse than B3 (t-test p = 0.0191) and than B5 (p = 0.0119); B3 vs B5 is not significant. The mechanism is not isolated.
    - *Relation-Branch Dropout:* Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.
 5. **Status:** Manuscript & Defense Locked (2026-11-06). Full East Delta University LaTeX thesis (`main_edu.tex`), 8-page conference draft (`conference_paper.tex`), and interactive defense suite (`defense_presentation.html`, `mock_defense_simulator.html`) completed and packaged into one-click Overleaf ZIPs.
 

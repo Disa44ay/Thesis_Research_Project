@@ -21,7 +21,7 @@ This playbook prepares you for the exact questions defense committee members and
 >
 > Rather than obscuring this ceiling behind uncorrected $p$-values, we did two rigorous things:
 > 1. We evaluated an $n=9$ match-level bootstrap protocol (10,000 paired replicates), which verified that the 95% confidence intervals for state-only ($B2$) and fusion ($B3$) strictly exclude zero over the visual baseline ($B1$).
-> 2. When we investigated the relational regression in our $n=9$ leave-one-out diagnostic cohort, the regression of flat relations ($B4$) below non-relational fusion ($B3$) cleared formal significance ($p = 0.0191$, paired $t$-test; $p = 0.0195$, Wilcoxon). 
+> 2. When we investigated the relational regression in our $n=9$ leave-one-out diagnostic cohort, the regression of flat relations ($B4$) below non-relational fusion ($B3$) cleared formal significance ($p = 0.0191$, paired $t$-test). 
 >
 > We prioritized statistical transparency over inflated claims."
 
@@ -33,11 +33,11 @@ This playbook prepares you for the exact questions defense committee members and
 *"You used a frozen ResNet-18 model from 2015. If you had trained a modern 3D Video Transformer (like Video-Swin or SlowFast) end-to-end, wouldn't visual features have beaten state-only tracking?"*
 
 ### Model Answer:
-> "That is a very intuitive hypothesis, but our causal shuffle ablations demonstrate why scaling the video backbone would likely yield diminishing returns.
+> "We did not train a video transformer, so we cannot say how it would perform. What our probes show for this frozen backbone is:
 > 
-> When we shuffled video frames across time in the multimodal fusion model ($B3$), anticipation performance degraded by only $0.8\%$. In contrast, when we shuffled player tracking coordinates, performance collapsed by $14.3\%$. This reveals that for short-horizon anticipation (1-second window), the network's predictive dynamics are driven almost entirely by geometric momentum and coordinate velocities. 
+> Removing the video costs 15.6% mAP10, but replacing it with a nearby window's video costs only 0.8%; replacing the game state costs 14.3%. Video works as general scene context; the moment-specific information comes from the game state.
 > 
-> Broadcast video patches at distance are small ($<40\times 40$ pixels per player) and noisy. An expensive 3D Transformer would add millions of parameters without altering the fundamental information bottleneck: 2D tracking coordinates already provide a high-SNR, low-dimensional sufficient statistic for short-horizon player trajectory. Freezing ResNet-18 allowed us to isolate this representational trade-off cleanly without confounding it with massive backbone pretraining artifacts."
+> One frozen ResNet-18 backbone is a stated limit of the study."
 
 ---
 
@@ -47,11 +47,11 @@ This playbook prepares you for the exact questions defense committee members and
 *"Why did flat pairwise relations ($B4$) perform significantly worse than having no relations at all ($B3$)? Aren't relational distances useful?"*
 
 ### Model Answer:
-> "This was the central empirical discovery of our thesis. In a 22-player match, computing all-to-all pairwise vectors produces 462 relation dyads per frame ($1,848$ dimensions). When concatenated into a flat MLP bottleneck alongside the 88-dimensional player coordinate vector, the network suffers from **scale dominance**.
+> "The 5-fold ceiling is p = 0.0625; in a separate 9-fold leave-one-match-out experiment with matched normalization, B4 is significantly worse than B3 (t-test p = 0.0191) and than B5 (p = 0.0119); B3 vs B5 is not significant. The mechanism is not isolated.
 >
-> The optimizer backpropagates gradients across 462 distance vectors, the vast majority of which represent off-ball, non-interacting players (e.g., the opposing fullback and winger on the opposite flank). The network overfits to high-frequency distance fluctuations between uninvolved players, obscuring the trajectory of the ball carrier.
+> Relational scale (595 pairs × 3 = 1,785 values) is a candidate explanation only.
 >
-> Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above. The mechanism is not isolated."
+> Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above."
 
 ---
 
