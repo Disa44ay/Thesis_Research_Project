@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thesis Defense: State Over Pixels</title>
+  <title>Thesis Defense: Positions Over Pixels?</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -297,8 +297,8 @@
     <!-- Slide 1: Title -->
     <div class="slide active" data-slide="1" data-notes="Welcome committee members and audience. Introduce thesis with high conviction. Make clear right away that this work is not a defensive paper apologizing for negative results—it is a diagnostic investigation uncovering structural failure modes in multi-agent sports anticipation.">
       <span class="slide-tag">Slide 01 &bull; 00:00 - 01:00</span>
-      <h1 style="color: var(--accent);">State Over Pixels?</h1>
-      <h2>Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football</h2>
+      <h1 style="color: var(--accent);">Positions Over Pixels?</h1>
+      <h2>What a Fused Model Uses to Anticipate Football Actions</h2>
       <div style="margin-top: 36px; padding: 24px; border-left: 4px solid var(--accent); background: rgba(56, 189, 248, 0.05); border-radius: 0 10px 10px 0;">
         <p style="font-size: 1.25rem; font-weight: 500; color: #fff; margin-bottom: 12px;">Core Thesis Statement:</p>
         <p style="font-size: 1.1rem; line-height: 1.6; color: #e5e7eb;">
@@ -313,7 +313,7 @@
     </div>
 
     <!-- Slide 2: Problem Setting -->
-    <div class="slide" data-slide="2" data-notes="Distinguish between Action Spotting and Action Anticipation. In spotting at t0, strong visual cues (impact of foot on ball) make it easy. In anticipation at tau=0.5s to 1.5s, the action has not happened yet. State the research questions.">
+    <div class="slide" data-slide="2" data-notes="Distinguish between Action Spotting and Action Anticipation. In spotting at t0, strong visual cues (impact of foot on ball) make it easy. In anticipation, the model predicts the next 5 seconds from the last 30, so the action has not happened yet. State the research questions.">
       <span class="slide-tag">Slide 02 &bull; 01:00 - 02:30</span>
       <h2>The Multi-Agent Action Anticipation Challenge</h2>
       <div class="grid-2">
@@ -321,7 +321,7 @@
           <h3>Action Spotting vs. Anticipation</h3>
           <ul>
             <li><strong>Action Spotting ($t = t_0$):</strong> Retrospective classification. High-salience visual features (contact, audio, referee gestures) dominate.</li>
-            <li><strong>Action Anticipation ($\tau \in [0.5\text{s}, 1.5\text{s}]$):</strong> Forecasting future actions from subtle kinematic posture and spatial precursors before event onset.</li>
+            <li><strong>Action Anticipation:</strong> From the last 30 seconds of a match, predict every ball action in the next 5 seconds.</li>
           </ul>
           <div class="card card-highlight" style="margin-top: 20px;">
             <h3>The Unexamined Assumption</h3>
@@ -339,24 +339,24 @@
     </div>
 
     <!-- Slide 3: Rigor & Data Integrity -->
-    <div class="slide" data-slide="3" data-notes="Emphasize data hygiene. 9,928 instances pinned by SHA commit. Rule R4 bounds prevent synthetic boundary teleportation artifacts. GSR zero-offset alignment proves visual frames and tracking coordinates are synchronized within sub-second tolerance.">
+    <div class="slide" data-slide="3" data-notes="Data audit: per-half video start offset, off-pitch masking rule, match 132831 excluded. The alignment check covers two halves only.">
       <span class="slide-tag">Slide 03 &bull; 02:30 - 04:00</span>
       <h2>Experimental Rigor & Clean Pre-Flight Protocols</h2>
       <div class="grid-3">
         <div class="card">
           <span style="font-size: 0.8rem; color: var(--accent); font-family: var(--font-mono);">PROTOCOL 1</span>
           <h3 style="margin-top: 8px;">Pinned Checksum Integrity</h3>
-          <p style="margin-top: 8px;">SoccerTrack v2 dataset: 9 full matches, 18 halves, 9,928 clean anticipation windows. Pinned under commit SHA <code>325bd4c5</code> to guarantee zero leakage and exact reproducibility.</p>
+          <p style="margin-top: 8px;">SoccerTrack v2 dataset: 9 full matches, 18 halves, 9,928 clean anticipation windows. Pinned under commit SHA <code>325bd4c5</code> so that the data version is fixed.</p>
         </div>
         <div class="card">
           <span style="font-size: 0.8rem; color: var(--accent); font-family: var(--font-mono);">PROTOCOL 2</span>
-          <h3 style="margin-top: 8px;">Rule R4 Boundary Clamping</h3>
-          <p style="margin-top: 8px;">Enforced pitch coordinate boundaries $[0, 105]\text{m} \times [0, 68]\text{m}$. Stripped non-physical teleportation spikes from camera edge tracking errors.</p>
+          <h3 style="margin-top: 8px;">Off-Pitch Rule</h3>
+          <p style="margin-top: 8px;">A player cell is masked if it lies more than 5 m outside the pitch or its team has more than 11 players present. Windows with a flagged frame are dropped (44 of 9,972); frames are never deleted.</p>
         </div>
         <div class="card">
           <span style="font-size: 0.8rem; color: var(--accent); font-family: var(--font-mono);">PROTOCOL 3</span>
-          <h3 style="margin-top: 8px;">GSR Synchronization</h3>
-          <p style="margin-top: 8px;">Cross-modal alignment verified via homography projection. Proved $0.0\text{s}$ offset across 14/18 halves. Uncalibrated Match 132877 H1 quarantined.</p>
+          <h3 style="margin-top: 8px;">Alignment and Exclusion</h3>
+          <p style="margin-top: 8px;">The video start offset is about 1 s in 14 of 20 halves and absent in 6, so each half is aligned on the video's own frame clock. On two halves, image sharpness inside the game-state player boxes peaks at zero shift. Two night halves still look misaligned. Match 132831 is excluded because two of its calibration keypoints are swapped.</p>
         </div>
       </div>
     </div>
@@ -365,7 +365,7 @@
     <div class="slide" data-slide="4" data-notes="Explain the baseline spectrum. Same optimizer, same learning rate, same temporal window length. B0 is prior floor. B1 is frozen ResNet-18. B2 is game state only. B3 is multimodal fusion. B4 is flat relational. B5 is attention over player positions and velocities.">
       <span class="slide-tag">Slide 04 &bull; 04:00 - 05:30</span>
       <h2>Controlled Spectrum: Baselines $B_0$ to $B_5$</h2>
-      <p style="margin-bottom: 20px;">Strict controlled evaluation: All models share identical temporal receptive fields ($T=16$), AdamW optimizers, and cross-entropy loss weights.</p>
+      <p style="margin-bottom: 20px;">All learned models use the same 150-step window, AdamW (learning rate 1e-4) and loss.</p>
       <table class="data-table">
         <thead>
           <tr>
@@ -377,7 +377,7 @@
         </thead>
         <tbody>
           <tr><td><strong>$B_0$</strong></td><td>Prior Floor</td><td>Empirical Class Distribution</td></tr>
-          <tr><td><strong>$B_1$</strong></td><td>Broadcast Video</td><td>ResNet-18 + Temporal Avg Pool</td></tr>
+          <tr><td><strong>$B_1$</strong></td><td>Broadcast Video</td><td>Frozen ResNet-18 features, then one linear layer per time step</td></tr>
           <tr><td><strong>$B_2$</strong></td><td>Player Coordinates</td><td>Kinematic MLP ($[x, y, v_x, v_y]$)</td></tr>
           <tr><td><strong>$B_3$</strong></td><td>Video + Kinematics</td><td>Multimodal Fusion Bottleneck</td></tr>
           <tr><td><strong>$B_4$</strong></td><td>Video + State + Pairs</td><td>flat pair features (distance, same team, relative speed), 595 pairs × 3 = 1,785 values</td></tr>
@@ -441,24 +441,23 @@
       </div>
     </div>
 
-    <!-- Slide 7: Dose Response Verification -->
-    <div class="slide" data-slide="7" data-notes="Walk through Figure 2. Dose-response knee curve. Adding Gaussian noise to coordinates demonstrates smooth, monotonic degradation with an inflection knee at sigma=0.35. B1 visual control is completely flat, confirming no state leakage.">
+    <!-- Slide 7: Player removal -->
+    <div class="slide" data-slide="7" data-notes="Walk through Figure 2: a growing share of players is removed at test time.">
       <span class="slide-tag">Slide 07 &bull; 09:30 - 11:30</span>
-      <h2>Causal Verification: Coordinate Dose-Response</h2>
+      <h2>Removing Players Step by Step</h2>
       <div class="grid-2">
         <div class="figure-container">
-          <img src="../10_writing/figures/fig2_dose_response.svg" alt="Dose Response Curve">
-          <div class="figure-caption">Figure 2: Performance Decay under Coordinate Gaussian Noise Injection</div>
+          <img src="../10_writing/figures/fig2_dose_response.svg" alt="Player removal curve">
+          <div class="figure-caption">Figure 2: mAP10 as a growing share of players is removed</div>
         </div>
         <div>
-          <h3>Validating Physical Dependencies</h3>
+          <h3>What the test shows</h3>
           <ul>
-            <li>Injected Gaussian noise $\mathcal{N}(0, \sigma^2)$ into player coordinates ($\sigma \in [0.0, 1.0]$).</li>
-            <li><strong>Visual Control ($B_1$):</strong> Perfectly flat horizontal line across all $\sigma$ levels. Confirms no cross-modal leakage in the test harness.</li>
-            <li><strong>Kinematic Baselines ($B_2, B_3$):</strong> Exhibit smooth monotonic decay with a sharp inflection knee at $\sigma \approx 0.35$.</li>
+            <li>Players removed at test time: 0%, 25%, 50%, 75%, 100%.</li>
+            <li>B2 and B3 stay roughly level up to half of the players and then fall. B1, which never reads the game state, stays flat, which confirms that the test changes only the game state.</li>
           </ul>
           <div class="card" style="margin-top: 16px;">
-            <p><strong>Defense Proof:</strong> Confirms the models learned authentic physical trajectory dynamics rather than overfitting to spurious dataset shortcuts.</p>
+            <p>The models use the content of the game state, not only whether it is present.</p>
           </div>
         </div>
       </div>
@@ -573,7 +572,7 @@
       </div>
     </div>
     <div id="teleprompter-text">
-      "Good morning, respected members of the committee, advisor, and colleagues. Today I am presenting my thesis: 'State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football'..."
+      "Good morning, respected members of the committee, advisor, and colleagues. Today I am presenting my thesis: 'Positions Over Pixels? What a Fused Model Uses to Anticipate Football Actions'..."
     </div>
   </div>
 
@@ -621,7 +620,7 @@
         target: "2:30 - 4:00",
         minSec: 150,
         maxSec: 240,
-        text: "\"Before evaluating any architecture, experimental integrity must be guaranteed. On SoccerTrack v2 across 9 matches and 9,928 cleaned windows pinned to SHA 325bd4c5, we enforced three non-negotiable protocols: Rule R4 boundary clamping (0-105m x 0-68m), eliminating camera edge tracking spikes; GSR-RGB synchronization via homography projection, confirming 0.0s offset across 14 of 18 halves; and formal quarantine of uncalibrated instances like Match 132877 H1.\""
+        text: "\"We use SoccerTrack v2: 9 matches and 9,928 cleaned windows, pinned at commit 325bd4c5. The video start offset is about 1 s in 14 of 20 halves and absent in 6, so each half is aligned on the video\'s own frame clock. On two halves, image sharpness inside the game-state player boxes peaks at zero shift. Two night halves still look misaligned. Player cells far off the pitch are masked, and match 132831 is excluded because two calibration keypoints are swapped.\""
       },
       4: {
         target: "4:00 - 5:30",
@@ -645,7 +644,7 @@
         target: "9:30 - 11:30",
         minSec: 570,
         maxSec: 690,
-        text: "\"To verify that coordinate reliance reflects genuine physical kinematics rather than opportunistic dataset artifacts, we conducted Gaussian noise dose-response tests. As shown in Figure 2, our visual control model B1 remains completely flat, confirming zero cross-modal leakage. Kinematic models B2 and B3 exhibit smooth, monotonic decay with an inflection knee at sigma=0.35, confirming models learned authentic physical trajectories.\""
+        text: "\"We then removed a growing share of the players at test time. B2 and B3 stay roughly level up to half of the players and then fall. B1, which never reads the game state, stays flat, which confirms that the test changes only the game state. The models use the content of the game state, not only whether it is present.\""
       },
       8: {
         target: "11:30 - 13:30",

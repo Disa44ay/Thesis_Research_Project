@@ -1,7 +1,7 @@
 # Peer Review Simulation & Strategic Rebuttal Dossier
 
 **Target Venue:** CVSports @ CVPR / MMSports @ ACM Multimedia / IEEE Transactions on Games  
-**Submission Title:** *State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football*  
+**Submission Title:** *Positions Over Pixels? What a Fused Model Uses to Anticipate Football Actions*  
 **Evaluation Mode:** Top-Tier Conference Program Committee (Area Chair + 3 Expert Reviewers)
 
 ---
@@ -34,7 +34,7 @@
 2. **Honest Reporting:** The paper openly discloses metric dispersion and avoids leaderboard overselling.
 
 ### Weaknesses & Required Rebuttal Points:
-1. **Backbone Capacity:** *"The authors evaluate video features using a frozen ResNet-18 with temporal average pooling. Modern action anticipation models use end-to-end 3D ConvNets (e.g., SlowFast, X3D) or Video Transformers (TimeSformer, Video Swin). Isn't the small replacement cost simply a reflection of using a weak, temporally pooled 2D backbone rather than a true spatio-temporal video model?"*
+1. **Backbone Capacity:** *"The authors evaluate video features using a frozen ResNet-18 with one linear layer per time step. Modern action anticipation models use end-to-end 3D ConvNets (e.g., SlowFast, X3D) or Video Transformers (TimeSformer, Video Swin). Isn't the small replacement cost simply a reflection of using a weak, frozen 2D backbone rather than a true spatio-temporal video model?"*
 2. **Dataset Scope:** *"The evaluation is restricted to SoccerTrack v2. How do the authors know this finding generalizes to other sports datasets like SoccerNet-v2 or NBA player tracking?"*
 
 ---
@@ -63,10 +63,10 @@
 * **Reviewer Profile:** Experimentalist focusing on cross-validation integrity, data leakage, and statistical testing in AI.
 
 ### Review Summary:
-> *"The paper presents a carefully executed benchmark on 9,928 multi-camera anticipation windows. The authors enforce pre-flight data hygiene (Rule R4 pitch boundary clamping, GSR cross-modal sub-second synchronization check, and quarantine of Match 132877 H1)."*
+> *"The paper presents a benchmark on 9,928 anticipation windows. The authors report their data audit: a per-half video start offset, an off-pitch masking rule, and the exclusion of match 132831."*
 
 ### Strengths:
-1. **Pre-Flight Protocols:** The verification of sub-second alignment ($0.0\text{s}$ offset across 14/18 halves via homography projection) prevents a common silent error in multimodal sports research.
+1. **Data audit:** The video start offset is about 1 s in 14 of 20 halves and absent in 6, so each half is aligned on the video's own frame clock. On two halves, image sharpness inside the game-state player boxes peaks at zero shift. Two night halves still look misaligned.
 2. **Open Science:** The dataset commit hash (`325bd4c5`) and lock SHA are explicitly recorded.
 
 ### Weaknesses & Required Rebuttal Points:
@@ -82,7 +82,7 @@
 ### Rebuttal to Reviewer 1 (On Visual Backbone & 3D Transformers):
 > *"We thank Reviewer 1 for this vital question regarding backbone capacity. We address this directly:*
 >
-> *1. **Standardized Benchmark Constraints:** We utilized the frozen ResNet-18 representations released officially with SoccerTrack v2 to guarantee exact comparability with published community baselines and eliminate visual fine-tuning leakage.*
+> *1. **Backbone:** Video features come from a single frozen ImageNet ResNet-18, extracted once and stored.*
 > 
 > *2. **What the probes show:** Removing the video costs 15.6% mAP10, but replacing it with a nearby window's video costs only 0.8%; replacing the game state costs 14.3%. Video works as general scene context; the moment-specific information comes from the game state.*
 > 
@@ -93,7 +93,7 @@
 ### Rebuttal to Reviewer 3 (On $n=5$ Significance Floor & Seed Dispersion):
 > *"We thank Reviewer 3 for emphasizing statistical rigor. We provide full clarification:*
 >
-> *1. **Pre-Registration of the $n=5$ Bound:** The 5-fold cross-validation scheme was strictly grouped by match ID to guarantee zero player or tactical leakage across splits. We explicitly acknowledge the mathematical bound of this protocol: with $n=5$ pairs, the two-tailed Wilcoxon signed-rank minimum $p$-value is $(0.5)^4 = 0.0625$, which cannot reach $\alpha = 0.05$ under any circumstance.*
+> *1. **Pre-Registration of the $n=5$ Bound:** The 5-fold cross-validation scheme was strictly grouped by match ID so that no match is in both training and test. We explicitly acknowledge the mathematical bound of this protocol: with $n=5$ pairs, the two-tailed Wilcoxon signed-rank minimum $p$-value is $(0.5)^4 = 0.0625$, which cannot reach $\alpha = 0.05$ under any circumstance.*
 > 
 > *2. **Resolution via $n=9$ Bootstrap and Leave-One-Out Testing:** To overcome the 5-fold sample ceiling without introducing match leakage, we expanded our evaluation in two ways:*
 > * *(a) 10,000-iteration Match-Level Bootstrap: The 95% confidence intervals for $(B_2 - B_1)$ stay above zero. The advantage of state over video is consistent in direction but not statistically confirmed.*
@@ -104,7 +104,7 @@
 ---
 
 ## 6. Camera-Ready Checklist for Final Acceptance
-- [x] Integrate Reviewer 2's suggestion by cross-referencing the 2D Pitch Radar Visualizer (`anticipation_visualizer.html`) in the appendix.
-- [x] Embed the 95% bootstrap confidence interval bounds into Table 4.1 in Chapter 4.
-- [x] Ensure that both $\text{mAP}_{10}$ and $\text{mAP}_9$ are reported side-by-side across all tables to adhere to `CLAIM_WORDING_RULES.md`.
-- [x] Recompile final camera-ready PDF using `Conference_Paper_Overleaf_Package.zip`.
+- [ ] Integrate Reviewer 2's suggestion by cross-referencing the 2D Pitch Radar Visualizer (`anticipation_visualizer.html`) in the appendix.
+- [ ] Embed the 95% bootstrap confidence interval bounds into Table 4.1 in Chapter 4.
+- [ ] Ensure that both $\text{mAP}_{10}$ and $\text{mAP}_9$ are reported side-by-side across all tables to adhere to `CLAIM_WORDING_RULES.md`.
+- [ ] Recompile final camera-ready PDF using `Conference_Paper_Overleaf_Package.zip`.

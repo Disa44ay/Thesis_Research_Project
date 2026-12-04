@@ -71,7 +71,7 @@ def plot_figure_1():
     plt.close()
 
 def plot_figure_2():
-    """FIGURE 2: State-Perturbation Dose-Response Curve"""
+    """FIGURE 2: Removing players step by step"""
     fig, ax = plt.subplots(figsize=(6.5, 4), dpi=300)
     
     corruption_doses = [0.0, 0.25, 0.5, 0.75, 1.0]
@@ -83,11 +83,11 @@ def plot_figure_2():
     ax.plot(corruption_doses, b2_state_only, 's-', color='#2b5c8f', label='B2 State Only', linewidth=2, markersize=6)
     ax.plot(corruption_doses, b3_fusion, 'o-', color='#d95f02', label='B3 Multimodal Fusion', linewidth=2, markersize=6)
     
-    ax.set_xlabel('State Corruption Fraction (Noise Dose)')
+    ax.set_xlabel('Share of players removed')
     ax.set_ylabel('Mean mAP10')
-    ax.set_title('Causal Dose-Response: Graceful Degradation under State Corruption')
+    ax.set_title('Removing Players Step by Step')
     ax.set_xticks(corruption_doses)
-    ax.set_xticklabels(['0% (Clean)', '25%', '50%', '75%', '100% (Destroyed)'])
+    ax.set_xticklabels(['0%', '25%', '50%', '75%', '100%'])
     ax.grid(True)
     ax.legend(frameon=True, loc='upper right')
     ax.set_ylim(0.115, 0.142)

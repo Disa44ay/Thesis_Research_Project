@@ -24,7 +24,7 @@ related:
 In previous releases (October 2026), the work was framed as an engineering horse-race attempting to prove that multimodal fusion and GNNs beat unimodal state tracking. Because $B_3$ and $B_5$ did not beat $B_2$, and the 5-fold CV protocol hit a mathematical Wilcoxon floor ($p_{\min} = 0.0625$), the work was deemed "not yet a strong standalone publication claim."
 
 On **2026-11-06**, the work was formally reframed around a diagnostic and causal contribution:
-*"State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football."*
+*"State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football."* The current title, set 2026-11-11, is *"Positions Over Pixels? What a Fused Model Uses to Anticipate Football Actions."*
 
 Under this reframing, the project reports two findings and one follow-up experiment:
 
@@ -41,10 +41,10 @@ Under this reframing, the project reports two findings and one follow-up experim
 
 | Requirement | Defense Status | Publication Status |
 | :--- | :--- | :--- |
-| **Integrity & Clean Data** | Locked (Pinned SHA `325bd4c5`, Rule R4 bounds, GSR sync verified) | Validated across 9 matches (9,928 instances) |
+| **Integrity & Clean Data** | Pinned SHA `325bd4c5`, off-pitch rule, per-half start offset, two-half alignment check | Validated across 9 matches (9,928 instances) |
 | **Baseline Spectrum ($B_0$–$B_5$)** | Controlled (identical hyperparameters, receptive fields, loss weights) | Standardized architecture ablation |
 | **Statistical Rigor** | Pre-registered $n=5$ Wilcoxon ceiling ($p=0.0625$); $n=9$ Bootstrap 95% CIs | Statistically significant regression ($B_4 < B_3, p=0.0191$) |
-| **Causal Controls** | Remove vs. replace probes + Gaussian coordinate dose-response knee curve | Figure 1 and Figure 2 vector evidence |
+| **Causal Controls** | Remove vs. replace probes + player-removal test | Figure 1 and Figure 2 vector evidence |
 | **Relation-Branch Dropout** | Improves $B_4$ on 8 of 9 held-out matches ($0.1229 \to 0.1374$, paired $t$ $p=0.028$, exact Wilcoxon $p=0.055$), to the level of $B_3$ and $B_5$, not above | Figure 3 vector evidence |
 | **Formatting Compliance** | Matches East Delta University (EDU) official CSE template | Overleaf package generated (`EDU_Thesis_Overleaf_Package.zip`) |
 
