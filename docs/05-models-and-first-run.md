@@ -2,7 +2,10 @@
 
 [Roadmap](../README.md) | [Previous: Inputs and folds](04-inputs-and-folds.md) | [Next: The missing normalization](06-normalization-and-second-run.md)
 
-![Shared architecture of models B1 to B5](../assets/diagrams/model-ladder.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/model-ladder-dark.svg">
+  <img alt="Shared architecture of models B1 to B5" src="../assets/diagrams/model-ladder.svg">
+</picture>
 
 ## How they were built
 
@@ -24,7 +27,10 @@
 
 ## First run
 
-![Bar chart of mAP10 and mAP9 for B0 to B5](../assets/diagrams/results.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/results-dark.svg">
+  <img alt="Bar chart of mAP10 and mAP9 for B0 to B5" src="../assets/diagrams/results.svg">
+</picture>
 
 | Model | Parameters | mAP10 | mAP9 |
 |---|---|---|---|

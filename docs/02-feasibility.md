@@ -4,7 +4,10 @@
 
 Before building anything for ten matches, we ran the whole chain on one.
 
-![Flowchart of the one-match feasibility pilot](../assets/diagrams/feasibility.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/feasibility-dark.svg">
+  <img alt="Flowchart of the one-match feasibility pilot" src="../assets/diagrams/feasibility.svg">
+</picture>
 
 ## The pilot
 

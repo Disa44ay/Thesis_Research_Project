@@ -16,7 +16,10 @@ These findings hold for one dataset of 9 matches, at about 1.5M parameters, with
 
 ## The journey
 
-![Timeline of the thesis from 10 August to 16 November 2026](assets/diagrams/journey.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/journey-dark.svg">
+  <img alt="Timeline of the thesis from 10 August to 16 November 2026" src="assets/diagrams/journey.svg">
+</picture>
 
 ## Contents
 
@@ -51,7 +54,10 @@ More: [question and scope](docs/01-question-and-scope.md).
 
 ## 2. Feasibility
 
-![Flowchart of the one-match feasibility pilot](assets/diagrams/feasibility.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/feasibility-dark.svg">
+  <img alt="Flowchart of the one-match feasibility pilot" src="assets/diagrams/feasibility.svg">
+</picture>
 
 - We tested the whole chain on one match, 117093: access, schemas, windows, leakage, video decoding and features.
 - The first alignment attempt failed. The video had 67,625 frames, the game state 67,650, and the video clock started at 1.000 s.
@@ -66,7 +72,10 @@ More: [feasibility](docs/02-feasibility.md).
 
 ## 3. Data audit and cleaning
 
-![Flowchart of matches and windows removed by the audit](assets/diagrams/audit.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/audit-dark.svg">
+  <img alt="Flowchart of matches and windows removed by the audit" src="assets/diagrams/audit.svg">
+</picture>
 
 Release v1.2 changed what a frame index means. We [started a separate track](archive/vault/14_decisions/2026-09-24%20-%20D1%20Separate%20v1.2%20Track.md) and [adopted the new clock](archive/vault/14_decisions/2026-09-24%20-%20D2%20Adopt%20v1.2%20Clock.md). All trained results come from that track.
 
@@ -107,7 +116,10 @@ More: [data audit and cleaning](docs/03-data-audit.md).
 
 ## 4. Inputs and folds
 
-![Data flow from video, game state and ball actions to training windows](assets/diagrams/pipeline.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/pipeline-dark.svg">
+  <img alt="Data flow from video, game state and ball actions to training windows" src="assets/diagrams/pipeline.svg">
+</picture>
 
 - Every window has 150 steps: 30 s at 5 Hz.
 - Video: a frozen ResNet-18 vector of 512 values per step.
@@ -117,7 +129,10 @@ More: [data audit and cleaning](docs/03-data-audit.md).
 
 With 5 folds, the paired Wilcoxon test cannot go below p = 0.0625. For the relation questions we added nine leave-one-match-out folds.
 
-![The five-fold protocol and the nine-match protocol](assets/diagrams/protocols.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/protocols-dark.svg">
+  <img alt="The five-fold protocol and the nine-match protocol" src="assets/diagrams/protocols.svg">
+</picture>
 
 More: [inputs and folds](docs/04-inputs-and-folds.md).
 
@@ -125,7 +140,10 @@ More: [inputs and folds](docs/04-inputs-and-folds.md).
 
 ## 5. Six models and the first run
 
-![Shared architecture of models B1 to B5](assets/diagrams/model-ladder.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/model-ladder-dark.svg">
+  <img alt="Shared architecture of models B1 to B5" src="assets/diagrams/model-ladder.svg">
+</picture>
 
 | Model | Inputs | mAP10 | mAP9 |
 |---|---|---|---|
@@ -138,7 +156,10 @@ More: [inputs and folds](docs/04-inputs-and-folds.md).
 
 Main protocol, mean and standard deviation over 5 folds.
 
-![Bar chart of mAP10 and mAP9 for B0 to B5](assets/diagrams/results.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/results-dark.svg">
+  <img alt="Bar chart of mAP10 and mAP9 for B0 to B5" src="assets/diagrams/results.svg">
+</picture>
 
 - Every learned model scores about twice the floor.
 - B2 is ahead of B1 on 4 of 5 folds. No pair is significant after correction.
@@ -151,7 +172,10 @@ More: [six models and the first run](docs/05-models-and-first-run.md).
 
 ## 6. The missing normalization
 
-![Flowchart from the first run to the second run](assets/diagrams/normalization.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/normalization-dark.svg">
+  <img alt="Flowchart from the first run to the second run" src="assets/diagrams/normalization.svg">
+</picture>
 
 - The first run fed raw positions, velocities and pair values into the network.
 - We [added z-score normalization](archive/vault/14_decisions/2026-10-23%20-%20Apply%20Z-Score%20Normalization%20To%20State%20And%20Relation%20Inputs.md) and retrained B2 to B5. B1 has no game-state input.
@@ -185,7 +209,10 @@ Fused model B3, change in mAP10 at test time:
 - Removing players step by step lowers B2 and B3 once more than half are gone. The video-only control stays flat.
 - These probes ran on the first-run models.
 
-![Line chart of mAP10 as players are removed from the game state](assets/diagrams/removal.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/removal-dark.svg">
+  <img alt="Line chart of mAP10 as players are removed from the game state" src="assets/diagrams/removal.svg">
+</picture>
 
 Relations, nine leave-one-match-out folds, normalized inputs:
 

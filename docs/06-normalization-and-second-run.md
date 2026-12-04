@@ -2,7 +2,10 @@
 
 [Roadmap](../README.md) | [Previous: Six models and the first run](05-models-and-first-run.md) | [Next: What the models use](07-what-the-models-use.md)
 
-![Flowchart from the first run to the second run](../assets/diagrams/normalization.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/normalization-dark.svg">
+  <img alt="Flowchart from the first run to the second run" src="../assets/diagrams/normalization.svg">
+</picture>
 
 ## The gap
 

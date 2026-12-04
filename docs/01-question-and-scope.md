@@ -4,7 +4,10 @@
 
 The task is ball action anticipation: a model observes 30 seconds of a match and predicts every ball action of 10 classes in the next 5 seconds.
 
-![Timeline of the thesis from 10 August to 16 November 2026](../assets/diagrams/journey.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/journey-dark.svg">
+  <img alt="Timeline of the thesis from 10 August to 16 November 2026" src="../assets/diagrams/journey.svg">
+</picture>
 
 ## How the scope narrowed
 

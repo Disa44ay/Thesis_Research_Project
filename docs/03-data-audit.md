@@ -2,7 +2,10 @@
 
 [Roadmap](../README.md) | [Previous: Feasibility](02-feasibility.md) | [Next: Inputs and folds](04-inputs-and-folds.md)
 
-![Flowchart of matches and windows removed by the audit](../assets/diagrams/audit.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/audit-dark.svg">
+  <img alt="Flowchart of matches and windows removed by the audit" src="../assets/diagrams/audit.svg">
+</picture>
 
 ## The dataset changed under us
 

@@ -17,7 +17,10 @@ Fused model B3, change in mAP10 at test time:
 
 ## Removing players
 
-![Line chart of mAP10 as players are removed from the game state](../assets/diagrams/removal.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/removal-dark.svg">
+  <img alt="Line chart of mAP10 as players are removed from the game state" src="../assets/diagrams/removal.svg">
+</picture>
 
 - B2 and B3 stay roughly level up to half of the players, then fall.
 - B1 never reads the game state and stays flat, so the probe changes only the game state.

@@ -2,7 +2,10 @@
 
 [Roadmap](../README.md) | [Previous: Data audit and cleaning](03-data-audit.md) | [Next: Six models and the first run](05-models-and-first-run.md)
 
-![Data flow from video, game state and ball actions to training windows](../assets/diagrams/pipeline.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/pipeline-dark.svg">
+  <img alt="Data flow from video, game state and ball actions to training windows" src="../assets/diagrams/pipeline.svg">
+</picture>
 
 ## One window
 
@@ -19,7 +22,10 @@
 
 ## Two test protocols
 
-![The five-fold protocol and the nine-match protocol](../assets/diagrams/protocols.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/protocols-dark.svg">
+  <img alt="The five-fold protocol and the nine-match protocol" src="../assets/diagrams/protocols.svg">
+</picture>
 
 - [Five folds grouped by match](../archive/vault/14_decisions/2026-09-30%20-%20Five%20Fold%20Grouped%20Cross%20Validation.md) for the main results.
 - With 5 folds a paired Wilcoxon test cannot go below p = 0.0625. We knew that when we chose it.
