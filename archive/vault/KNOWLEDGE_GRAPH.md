@@ -322,4 +322,4 @@ The final thesis monograph is structured strictly to match the **East Delta Univ
         R11 --> R112[v0.11.2 corrections] --> D4[[14_decisions/2026-12-04 - Dropout Claim Corrected In Drafts And v0.11.2]]
         R11 --> R113[v0.11.3 corrections] --> D5[[14_decisions/2026-12-05 - Retired Wording Removed From Drafts And v0.11.3]]
         R11 --> R114[v0.11.4 corrections] --> D6[[14_decisions/2026-12-05 - Current Title And Unsupported Claims Fixed In Drafts And v0.11.4]]
-        R11 --> R100[v1.0.0 planned]
+        R11 --> R100[v1.0.0 planned] --> D7[[14_decisions/2026-12-05 - v1.0.0 Research Repository Requirements]]
