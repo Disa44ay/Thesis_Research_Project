@@ -26,7 +26,7 @@ This vault is the research record of the thesis **"State Over Pixels? Data Pitfa
 4. **Core Discoveries:**
    - *Modality Asymmetry:* Video temporal shuffling induces negligible drop ($-0.8\%$), whereas coordinate shuffling induces collapse ($-14.3\%$). Video provides static spatial context; coordinates drive anticipatory physics.
    - *Relational Scale Dominance:* Unregularized flat relations regress significantly below flat state ($B_4 < B_3$, $p=0.0191$), swamped by 462 off-ball dyads ($1,848$ dimensions).
-   - *Structural Regularization Fix:* Relational branch dropout ($p=0.4$) suppresses off-ball noise, surging performance from $0.1121 \to 0.1497$ $\text{mAP}_{10}$.
+   - *Relation-Branch Dropout:* Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.
 5. **Status:** Manuscript & Defense Locked (2026-11-06). Full East Delta University LaTeX thesis (`main_edu.tex`), 8-page conference draft (`conference_paper.tex`), and interactive defense suite (`defense_presentation.html`, `mock_defense_simulator.html`) completed and packaged into one-click Overleaf ZIPs.
 
 ## Read in this order

@@ -21,7 +21,7 @@ Rather than presenting a defensive write-up of negative results, this thesis pro
    - We prove that naive all-to-all pairwise interaction modeling ($B_4$) regresses significantly below non-relational state ($B_3$): paired $t$-test $p = 0.0191$, Wilcoxon $p = 0.0195$.
    - Root cause diagnosed: 462 pairwise interaction vectors ($1,848$ dimensions) overwhelm the 88-dimensional coordinate state.
 3. **Methodological Resolution (Regularization):**
-   - We show that applying relation-branch dropout ($p=0.4$) filters out off-ball noise and recovers performance from $0.1121 \to 0.1497$ $\text{mAP}_{10}$ ($+33.5\%$ relative boost), while shrinking the generalization gap.
+   - Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.
 
 ---
 

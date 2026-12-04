@@ -12,7 +12,7 @@ Defense preparation is locked around a publication-grade diagnostic framing:
 * **Problem Statement:** Short-horizon ball action anticipation ($\tau \in [0.5\text{s}, 1.5\text{s}]$) on SoccerTrack v2 (9,928 instances).
 * **Core Discoveries:**
   1. *Modality Dominance Asymmetry:* Player coordinate kinematics carries >95% of dynamic sensitivity; visual features are redundant ($-0.8\%$ shuffle impact vs. $-14.3\%$ state shuffle impact).
-  2. *The Relational Scale-Dominance Trap:* Pairwise relational graphs regress below non-relational fusion ($p = 0.019$), but recover from $0.1121 \to 0.1497$ $\text{mAP}_{10}$ under branch dropout regularization ($p=0.4$).
+  2. *The Relational Scale-Dominance Trap:* Pairwise relational graphs regress below non-relational fusion ($p = 0.019$). Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.
   3. *Action Divergence:* Convergence actions (`DRIVE`/`TACKLE`) gain from spatial relations; open-field actions (`PASS`) suffer from field-wide graph noise.
 
 ---

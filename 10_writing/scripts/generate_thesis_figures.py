@@ -99,18 +99,18 @@ def plot_figure_2():
     plt.close()
 
 def plot_figure_3():
-    """FIGURE 3: Relational Regression and Regularization Recovery"""
+    """FIGURE 3: Relation-Branch Dropout"""
     fig, ax = plt.subplots(figsize=(6.5, 4.2), dpi=300)
     
-    configs = ['B3 (No Rel)', 'B4 (Naive Flat Rel)', 'B5 (Graph Rel)', 'B4 + Dropout (p=0.4)']
-    scores = [0.1347, 0.1229, 0.1410, 0.1497]
-    stds = [0.0090, 0.0156, 0.0128, 0.0085]
+    configs = ['B3 (No Rel)', 'B4 (Naive Flat Rel)', 'B5 (Attention)', 'B4 + Dropout (p=0.4)']
+    scores = [0.1347, 0.1229, 0.1409, 0.1374]
+    stds = [0.0090, 0.0156, 0.0128, 0.0180]
     colors = ['#7570b3', '#e7298a', '#1b9e77', '#d95f02']
     
     ax.bar(configs, scores, yerr=stds, capsize=5, color=colors, alpha=0.85, width=0.55, edgecolor='black', linewidth=0.8)
     
     ax.set_ylabel('mAP10 (Leave-One-Match-Out, n=9)')
-    ax.set_title('Resolving the Relational Trap: The Impact of Branch Regularization')
+    ax.set_title('Relation-Branch Dropout')
     ax.set_ylim(0.10, 0.165)
     ax.grid(axis='y')
     
@@ -119,8 +119,8 @@ def plot_figure_3():
                 arrowprops=dict(facecolor='black', arrowstyle='->', lw=0.8),
                 fontsize=8.5, ha='center', bbox=dict(boxstyle="round,pad=0.3", fc="#ffcccc", ec="red", lw=0.5))
     
-    ax.annotate('Regularization Recovery\n(+0.0376 mAP10)', 
-                xy=(3, 0.1497), xytext=(2.6, 0.158),
+    ax.annotate('Dropout: 8 of 9 matches\n(paired t p = 0.028)', 
+                xy=(3, 0.1374), xytext=(2.6, 0.158),
                 arrowprops=dict(facecolor='black', arrowstyle='->', lw=0.8),
                 fontsize=8.5, ha='center', bbox=dict(boxstyle="round,pad=0.3", fc="#e6f5d0", ec="green", lw=0.5))
     

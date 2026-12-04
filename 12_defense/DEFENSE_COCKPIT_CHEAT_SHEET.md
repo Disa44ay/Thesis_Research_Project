@@ -9,7 +9,7 @@
 
 We prove two foundational phenomena:
 1. **Modality Asymmetry:** Dynamic tracking physics carries >95% of anticipation sensitivity; visual frame features are largely redundant and act merely as static spatial anchors.
-2. **The Relational Scale-Dominance Trap:** Naive pairwise relational graphs actively degrade anticipation ($p = 0.019$) because dense 462-dyad matrices overwhelm global tracking vectors. We prove this can be systematically resolved using relational branch dropout ($p=0.4$), recovering performance from 0.1121 to 0.1497 mAP10."
+2. **The Relational Scale-Dominance Trap:** Naive pairwise relational graphs actively degrade anticipation ($p = 0.019$) because dense 462-dyad matrices overwhelm global tracking vectors. Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above."
 
 ---
 
@@ -17,7 +17,7 @@ We prove two foundational phenomena:
 
 | Variant | Modalities | Mean mAP10 | Mean mAP9 | Wins vs B1 | Core Takeaway |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **B0** | Prior Statistical Floor | $0.0677 \pm 0.0041$ | $0.0712 \pm 0.0045$ | 0 / 5 | Uninformative class distribution baseline |
+| **B0** | Prior Statistical Floor | $0.0677 \pm 0.0041$ | $0.0752 \pm 0.0045$ | 0 / 5 | Uninformative class distribution baseline |
 | **B1** | Visual-Only (ResNet-18) | $0.1270 \pm 0.0102$ | $0.1395 \pm 0.0110$ | Baseline | Frozen visual baseline |
 | **B2** | State-Only (22-Player Kinematics) | $\mathbf{0.1350} \pm 0.0129$ | $0.1429 \pm 0.0067$ | 4 / 5 | Highest mAP10; tracking physics dominates |
 | **B3** | Multimodal Fusion (Vis + State) | $0.1334 \pm 0.0059$ | $\mathbf{0.1439} \pm 0.0062$ | 4 / 5 | Simple bottleneck concatenation; ties B2 |
@@ -39,8 +39,8 @@ We prove two foundational phenomena:
 * **$B3$ (No Relations):** $0.1347 \pm 0.0090$
 * **$B4$ (Flat Relations):** $0.1229 \pm 0.0156$ $\rightarrow$ **$p = 0.0191$ (Statistically significant regression!)**
 * **$B5$ (Graph Relations):** $0.1410 \pm 0.0128$ $\rightarrow$ **$p = 0.0119$ vs $B4$**
-* **$B4$ + Branch Dropout ($p=0.4$):** Jumps from **$0.1121 \to 0.1497$ mAP10**!
-* *Mechanism:* 462 pairwise vectors (1,848 dimensions) overwhelm 22-player coordinates (88 dimensions). Branch dropout prevents gradient saturation on non-interacting off-ball dyads.
+* **$B4$ + Branch Dropout ($p=0.4$):** Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.
+* *Mechanism:* not isolated.
 
 ---
 

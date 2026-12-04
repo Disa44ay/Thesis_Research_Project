@@ -492,25 +492,25 @@
     </div>
 
     <!-- Slide 9: Solution - Relational Dropout -->
-    <div class="slide" data-slide="9" data-notes="Explain the structural regularization fix. Injecting branch dropout p=0.4 on the relation tensor prevents the optimizer from co-adapting to spurious off-ball distances. Performance jumps from 0.1121 to 0.1497 mAP10. This proves the hypothesis: the relational bias was sound, but scale dominance destroyed it without regularization.">
+    <div class="slide" data-slide="9" data-notes="Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above. The mechanism is not isolated.">
       <span class="slide-tag">Slide 09 &bull; 13:30 - 15:00</span>
-      <h2>The Fix: Structural Regularization via Dropout</h2>
+      <h2>Relation-Branch Dropout</h2>
       <div class="grid-2">
         <div class="figure-container">
           <img src="../10_writing/figures/fig3_relational_regularization.svg" alt="Relational Dropout Recovery">
-          <div class="figure-caption">Figure 3: Recovery of Relational Representation via Branch Dropout ($p=0.4$)</div>
+          <div class="figure-caption">Figure 3: Relation-branch dropout, nine held-out matches</div>
         </div>
         <div>
-          <h3>Targeted Stochastic Branch Dropout</h3>
+          <h3>Dropout on the relation branch of B4</h3>
           <ul>
-            <li>Injected stochastic Bernoulli mask on relational branch activations during training.</li>
-            <li>Screened dropout rates $p \in [0.1, 0.5]$; optimal operating point reached at <strong>$p = 0.4$</strong>.</li>
+            <li>Applied during training only.</li>
+            <li>Rate 0.4 was chosen on a single screening fold.</li>
           </ul>
           <div class="card card-highlight" style="margin-top: 20px;">
-            <div class="stat-number" style="color: var(--highlight);">0.1121 &rarr; 0.1497</div>
-            <p style="font-weight: 600;">$\text{mAP}_{10}$ increases by $+33.5\%$ relative to unregularized relations!</p>
+            <div class="stat-number" style="color: var(--highlight);">0.1229 &rarr; 0.1374</div>
+            <p style="font-weight: 600;">Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.</p>
             <p style="font-size: 0.9rem; margin-top: 8px; color: #d1d5db;">
-              Suppresses off-ball noise and forces the model to use relational pairs as conditional spatial modulations rather than an overparameterized memorization shortcut.
+              The mechanism is not isolated.
             </p>
           </div>
         </div>
@@ -575,7 +575,7 @@
         <ul style="margin-left: 24px; font-size: 1.05rem;">
           <li><strong>Empirical Discovery:</strong> Video features provide coarse presence context, while state trajectories carry action momentum.</li>
           <li><strong>Structural Diagnosis:</strong> Statistically confirmed the relational scale-dominance penalty ($B_4 < B_3, p=0.019$).</li>
-          <li><strong>Methodological Resolution:</strong> Recovered relational representation via targeted branch dropout ($0.1121 \to 0.1497$ $\text{mAP}_{10}$).</li>
+          <li><strong>Relation-Branch Dropout:</strong> Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.</li>
           <li><strong>Open Science:</strong> Fully reproducible suite pinned to dataset checksums and audit trails.</li>
         </ul>
       </div>
@@ -687,7 +687,7 @@
         target: "13:30 - 15:00",
         minSec: 810,
         maxSec: 900,
-        text: "\"To solve scale dominance, we introduced stochastic relation-branch dropout at p=0.4. As shown in Figure 3, test performance surges from 0.1121 to 0.1497 mAP10—a +33.5% relative recovery, while shrinking the generalization gap. Branch dropout acts as a stochastic sparsity filter, preventing co-adaptation to spurious distances and forcing the network to treat dyads as conditional spatial modulations.\""
+        text: "\"Rate 0.4 was chosen on a single screening fold. Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above. The mechanism is not isolated.\""
       },
       10: {
         target: "15:00 - 16:30",
@@ -705,7 +705,7 @@
         target: "18:30 - 20:00",
         minSec: 1110,
         maxSec: 1200,
-        text: "\"In conclusion, this thesis delivers: An empirical discovery of visual temporal redundancy; a structural diagnosis of the relational scale-dominance trap (p=0.019); a methodological fix recovering performance to 0.1497 mAP10; and an open, fully reproducible benchmark. All code, LaTeX manuscripts, figures, and audit logs are archived. Thank you, and I now welcome your questions.\""
+        text: "\"In conclusion, this thesis delivers: An empirical discovery of visual temporal redundancy; a structural diagnosis of the relational scale-dominance trap (p=0.019); a relation-branch dropout result that brings B4 to the level of B3 and B5, not above; and an open, fully reproducible benchmark. All code, LaTeX manuscripts, figures, and audit logs are archived. Thank you, and I now welcome your questions.\""
       }
     };
 

@@ -83,12 +83,11 @@
 
 ---
 
-### Slide 9: The Solution: Structural Regularization via Branch Dropout (13:30 - 15:00)
-* **[Show Figure 3: Relational Dropout Regularization]:**
-  * Implemented stochastic Bernoulli branch dropout on the relational latent tensor.
-  * At $p = 0.4$, performance jumps from **$0.1121 \to 0.1497$ $\text{mAP}_{10}$**!
-  * Shrunk the train-test generalization gap.
-* **Mechanism:** Branch dropout prevents the optimizer from co-adapting to spurious distant player distances, forcing it to use relations as conditional spatial modulations.
+### Slide 9: Relation-Branch Dropout (13:30 - 15:00)
+* **[Show Figure 3: Relation-Branch Dropout]:**
+  * Dropout applied to the relation branch of B4. Rate 0.4 was chosen on a single screening fold.
+  * Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.
+* **Mechanism:** not isolated.
 
 ---
 

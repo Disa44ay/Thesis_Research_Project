@@ -284,7 +284,7 @@
           Anticipating high-speed, multi-agent actions in broadcast sports is a foundational challenge at the intersection of computer vision and spatio-temporal modeling. While recent literature widely presumes that multimodal fusion—combining high-capacity visual backbones with geometric player tracking and relational Graph Neural Networks (GNNs)—is strictly advantageous, the actual functional contributions of these modalities remain poorly understood. In this work, we present a systematic empirical and causal diagnosis of multimodal fusion for short-horizon Ball Action Anticipation (BAA) on the benchmark SoccerTrack v2 dataset across 9,928 multi-camera instances.
         </p>
         <p>
-          Through a controlled spectrum of baseline architectures ($B_0$–$B_5$) evaluated under strict pre-flight data hygiene protocols, our findings reveal two critical structural phenomena: (1) <strong>Modality Asymmetry and Visual Redundancy</strong>: Causal perturbation and dose-response probes demonstrate that models develop an overwhelming functional reliance on coordinate tracking physics; shuffling player state induces a catastrophic $-14.3\%$ performance collapse, whereas shuffling visual features results in negligible ($-0.8\%$) degradation, showing that visual representations serve primarily as static spatial anchors rather than dynamic drivers. (2) <strong>The Relational Inductive Bias Trap</strong>: Naive pairwise relational encoding ($B_4$) actively degrades anticipation relative to flat state ($p = 0.019$, paired $t$-test / Wilcoxon), suffering from gradient scale-dominance where 462 dyads ($1,848$ dimensions) overwhelm the 88-dimensional coordinate state. We demonstrate that this representational collapse can be mitigated through targeted relation-branch dropout ($p=0.4$), recovering performance from $0.1121$ to $0.1497$ $\text{mAP}_{10}$. Furthermore, per-class decomposition reveals a sharp divergence: field-wide actions (<code>PASS</code>) suffer from dense relational noise, while local convergence actions (<code>DRIVE</code>, <code>TACKLE</code>) selectively benefit from explicit interaction modeling.
+          Through a controlled spectrum of baseline architectures ($B_0$–$B_5$) evaluated under strict pre-flight data hygiene protocols, our findings reveal two critical structural phenomena: (1) <strong>Modality Asymmetry and Visual Redundancy</strong>: Causal perturbation and dose-response probes demonstrate that models develop an overwhelming functional reliance on coordinate tracking physics; shuffling player state induces a catastrophic $-14.3\%$ performance collapse, whereas shuffling visual features results in negligible ($-0.8\%$) degradation, showing that visual representations serve primarily as static spatial anchors rather than dynamic drivers. (2) <strong>The Relational Inductive Bias Trap</strong>: Naive pairwise relational encoding ($B_4$) actively degrades anticipation relative to flat state ($p = 0.019$, paired $t$-test / Wilcoxon), suffering from gradient scale-dominance where 462 dyads ($1,848$ dimensions) overwhelm the 88-dimensional coordinate state. Relation-branch dropout at rate 0.4 improves $B_4$ on 8 of 9 held-out matches ($0.1229 \to 0.1374$ $\text{mAP}_{10}$, paired $t$ $p = 0.028$, exact Wilcoxon $p = 0.055$) and brings it to the level of $B_3$ and $B_5$, not above. Furthermore, per-class decomposition reveals a sharp divergence: field-wide actions (<code>PASS</code>) suffer from dense relational noise, while local convergence actions (<code>DRIVE</code>, <code>TACKLE</code>) selectively benefit from explicit interaction modeling.
         </p>
         <div style="margin-top: 14px; font-size: 0.9rem; color: var(--accent);">
           <strong>Keywords:</strong> Multi-Agent Systems, Ball Action Anticipation, Multimodal Fusion, Relational Inductive Biases, Graph Neural Networks.
@@ -378,7 +378,7 @@
             <tr><th>Variant</th><th>Modality Configuration</th><th>Mean $\text{mAP}_{10} \pm \sigma$</th><th>Mean $\text{mAP}_{9} \pm \sigma$</th><th>Wins vs $B_1$</th></tr>
           </thead>
           <tbody>
-            <tr><td>$B_0$</td><td>Statistical Floor</td><td>$0.0677 \pm 0.0041$</td><td>$0.0712 \pm 0.0045$</td><td>0 / 5</td></tr>
+            <tr><td>$B_0$</td><td>Statistical Floor</td><td>$0.0677 \pm 0.0041$</td><td>$0.0752 \pm 0.0045$</td><td>0 / 5</td></tr>
             <tr><td>$B_1$</td><td>Visual-Only (ResNet-18)</td><td>$0.1270 \pm 0.0102$</td><td>$0.1395 \pm 0.0110$</td><td>Reference</td></tr>
             <tr class="highlight-row"><td>$B_2$</td><td>State-Only Kinematics</td><td>$\mathbf{0.1350} \pm 0.0129$</td><td>$0.1429 \pm 0.0067$</td><td>4 / 5</td></tr>
             <tr><td>$B_3$</td><td>Multimodal Fusion</td><td>$0.1334 \pm 0.0059$</td><td>$\mathbf{0.1439} \pm 0.0062$</td><td>4 / 5</td></tr>
@@ -425,13 +425,13 @@
         <div class="figure-block">
           <img src="figures/fig3_relational_regularization.svg" alt="Relational Dropout Recovery">
           <div class="figure-caption">
-            <strong>Figure 4.3 &mdash; Structural Regularization via Relation Branch Dropout.</strong> Left: Unregularized dense dyads regress significantly below flat state ($p=0.019$). Right: Applying branch dropout ($p=0.4$) filters out off-ball noise, surging performance from $0.1121 \to 0.1497$ $\text{mAP}_{10}$.
+            <strong>Figure 4.3 &mdash; Relation-branch dropout, nine held-out matches.</strong> Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.
           </div>
         </div>
 
-        <h3 class="section-heading">4.4 Methodological Fix: Relation Branch Dropout</h3>
+        <h3 class="section-heading">4.4 Relation Branch Dropout</h3>
         <p>
-          Applying stochastic Bernoulli branch dropout at an aggressive rate of <strong>$p = 0.4$</strong> prevents the optimizer from co-adapting to spurious off-ball distances. Performance surges from <strong>$0.1121$ to $0.1497$ $\text{mAP}_{10}$</strong> ($+33.5\%$ relative boost), and shrinks the train-test generalization gap.
+          Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above. The mechanism is not isolated.
         </p>
       </section>
 
