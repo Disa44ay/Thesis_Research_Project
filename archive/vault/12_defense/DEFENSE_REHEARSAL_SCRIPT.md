@@ -35,7 +35,7 @@
 > 
 > *Before training we audited every half:*
 > *First, timing. The video start offset is about 1 s in 14 of 20 halves and absent in 6, so each half is aligned on the video's own frame clock. On two halves, image sharpness inside the game-state player boxes peaks at zero shift. Two night halves still look misaligned.*
-> *Second, cleaning. A player cell is masked if it lies more than 5 m outside the pitch or its team has more than 11 players present. Windows with a flagged frame are dropped (44 of 9,972); frames are never deleted.*
+> *Second, cleaning. A player cell is masked if it lies more than 5 m beyond a pitch line, or if it is outside the pitch (by more than one grid cell) while its team has more than 11 players present. A frame is flagged if a team is left with 8 or fewer players, or fewer than 20 remain in total. Windows with a flagged frame are dropped (44 of 9,972); frames are never deleted.*
 > *Third, one match. Match 132831 is excluded because two of its calibration keypoints are swapped."*
 
 ---

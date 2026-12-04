@@ -83,13 +83,13 @@ per_slot_team = tp[:, np.asarray(team_code).astype(int)]
 extra = outside & (per_slot_team > TEAM_MAX)
 ```
 
-- A cell is removed if it is more than 5 m past a line, or if it is outside the pitch while its team shows more than 11 players.
+- A cell is removed if it is more than 5 m past a line, or if it is outside the pitch (by more than one grid cell) while its team shows more than 11 players.
 - A frame is flagged if a team is left with 8 or fewer players, or fewer than 20 remain in total.
 - Windows with a flagged frame in the 30 s they observe are dropped: 9,972 became 9,928.
 - A third guard removes cells faster than 12 m/s. It flags nothing in the current data.
 - Frames are never deleted, so the video index still matches.
 
-Source: [preprocessing run](archive/vault/27_data_pipeline_execution/D9_PREPROCESSING_RUN.md). The thesis report words these rules differently. That difference is open and must be settled before release.
+Source: [preprocessing run](archive/vault/27_data_pipeline_execution/D9_PREPROCESSING_RUN.md). The thesis report words these rules differently. This page [follows the code](archive/vault/14_decisions/2026-12-05%20-%20Cleaning%20Rules%20Described%20As%20The%20Code%20Ran.md).
 
 Alignment limit: a box-sharpness check on two halves peaks at zero shift, but two night halves still look misaligned.
 

@@ -96,7 +96,7 @@ Video start offset & About 1~s in 14 of 20 halves, absent in 6 & Aligned per hal
 Missing tail video & About 10~s missing at the end of 10 of 20 halves & Recorded per half; windows follow the decoded video's own frame clock \\
 Calibration defect & Two swapped keypoints in match 132831 & Whole match excluded \\
 Ball-track leak & The ball track is interpolated between events, so it points at the next event & Ball track never used as a model input \\
-Off-pitch players & Player cells far outside the pitch or with too many players in a team & Masked by a fixed rule; flagged windows dropped \\
+Off-pitch players & Player cells far outside the pitch, or outside it while a team shows too many players & Masked by a fixed rule; windows with too few players left are dropped \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -119,8 +119,8 @@ This check supports the alignment but does not prove it for every half. Two nigh
 
 Two rules clean the game state without breaking the frame-by-frame alignment with the video:
 \begin{itemize}[itemsep=2pt,topsep=2pt]
-  \item \textbf{Off-pitch rule.} A player cell is masked if it lies more than 5~m outside the pitch, or if its team has more than 11 players present in that frame. Cells just outside the lines are kept, because they are real players at throw-ins, corners and the goal line.
-  \item \textbf{Flag, do not delete.} Extreme cells are masked, frames that contain them are flagged, and windows with a flagged frame in the observation span are dropped. Frames are never deleted, so the game-state index always matches the video index.
+  \item \textbf{Off-pitch rule.} A player cell is masked if it lies more than 5~m beyond a pitch line, or if it is outside the pitch (by more than one grid cell) while its team has more than 11 players present in that frame. Other cells just outside the lines are kept, because they are real players at throw-ins, corners and the goal line.
+  \item \textbf{Flag, do not delete.} Extreme cells are masked. A frame is flagged if a team is left with 8 or fewer players, or fewer than 20 remain in total, and windows with a flagged frame in the observation span are dropped. A speed guard above 12~m/s flags nothing in the current data. Frames are never deleted, so the game-state index always matches the video index.
 \end{itemize}
 These rules removed 44 of 9,972 windows (Table~\ref{tab:matches}).
 

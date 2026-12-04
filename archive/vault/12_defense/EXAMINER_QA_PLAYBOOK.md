@@ -65,7 +65,7 @@ This playbook prepares you for the exact questions defense committee members and
 > 
 > On two halves, image sharpness inside the game-state player boxes peaks at zero shift. Two night halves still look misaligned. The check covers those two halves only; it does not establish alignment for every half.
 > 
-> A player cell is masked if it lies more than 5 m outside the pitch or its team has more than 11 players present. Windows with a flagged frame are dropped (44 of 9,972); frames are never deleted. Match 132831 is excluded because two of its calibration keypoints are swapped."
+> A player cell is masked if it lies more than 5 m beyond a pitch line, or if it is outside the pitch (by more than one grid cell) while its team has more than 11 players present. A frame is flagged if a team is left with 8 or fewer players, or fewer than 20 remain in total. Windows with a flagged frame are dropped (44 of 9,972); frames are never deleted. Match 132831 is excluded because two of its calibration keypoints are swapped."
 
 ---
 
