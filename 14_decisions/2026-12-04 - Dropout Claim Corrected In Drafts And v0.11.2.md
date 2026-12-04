@@ -31,9 +31,14 @@ related:
 - `KNOWLEDGE_GRAPH.md`: the node "Fold-0: 0.1121 to 0.1497" is labelled as fold 0.
 - `CURRENT_STATE.md`: never edited. It still states the old figure.
 - `10_writing/LATEX_COMPILATION_AUDIT.md`: dated audit.
+- `WALKTHROUGH_2026-11-01.docx`: dated record, still states 0.1121 and 0.1497.
+- B5 nine-match mean: `29_results_and_evidence/LOMO9_FULL_TABLE_AND_DROPOUT_PAIRED_2026-11-08.md` and the thesis report give 0.1409. `29_results_and_evidence/RQ2_ANSWER.md`, `29_results_and_evidence/B2_B5_RETRAIN_2026-11-01.md`, `CURRENT_STATE.md` and the defence slides and notes give 0.1410. Only Figure 3 and its script were set to 0.1409, following the newer note. The rest are unchanged until the researcher confirms.
 
 ## Known open issues, not fixed here
 
+- The defence slides, rehearsal script, simulator, poster and thesis reader still give "branch dropout p of 0.4 or more" or similar graph-pruning advice as a guideline.
+- Some defence answers, for example in `12_defense/EXAMINER_QA_PLAYBOOK.md` and `12_defense/DEFENSE_COCKPIT_CHEAT_SHEET.md`, still assert "scale dominance" next to the new sentence that the mechanism is not isolated. Do not rehearse from them as they stand.
+- `10_writing/thesis_reader.html` still calls itself a "Master's Thesis Monograph" in its page title.
 - Other wording that the claim rules retire is still present in drafts, defence material, positioning notes, `START_HERE.md`, `10_writing/thesis_reader.html` and `12_defense/anticipation_visualizer.html`: "scale dominance", "462 dyads", frame-order or temporal "shuffle", "more than 95%", "2-layer GNN".
 - `11_publication/ACADEMIC_ANNOUNCEMENT_POSTS.md` still speaks of video "frame order". Do not post it as it stands.
 - `10_writing/latex/sections/05_discussion_conclusion.tex` has a guideline on "temporal permutation ablations" that has not been checked.
