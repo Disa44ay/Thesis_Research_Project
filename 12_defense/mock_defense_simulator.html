@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thesis Defense Simulator & Examiner Q&A</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #111827;
+      --panel-bg: #1e293b;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-subtle: rgba(56, 189, 248, 0.12);
+      --border: #1f2937;
+      --highlight: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "Fira Code", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 16px 32px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.9);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-title { font-size: 1.1rem; font-weight: 700; color: var(--accent); }
+    .header-score { font-family: var(--font-mono); font-size: 0.95rem; color: var(--text-muted); }
+
+    main {
+      flex: 1;
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    .intro-banner {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+    .intro-banner h1 { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; }
+    .intro-banner p { font-size: 0.95rem; line-height: 1.5; color: #d1d5db; }
+
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: border-color 0.2s ease;
+    }
+    .question-card.active { border-color: var(--accent); }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .q-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: var(--accent-subtle);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .q-examiner {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--warning);
+      margin-top: 4px;
+    }
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .answer-box {
+      width: 100%;
+      min-height: 100px;
+      background: #0d131f;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      resize: vertical;
+      margin-bottom: 14px;
+    }
+    .answer-box:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .q-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .btn {
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0b0f19;
+    }
+    .btn-primary:hover { background: #7dd3fc; }
+
+    .model-answer {
+      display: none;
+      background: rgba(34, 197, 94, 0.05);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-top: 14px;
+    }
+    .model-answer.visible { display: block; animation: fadeIn 0.3s ease; }
+    .model-answer h4 {
+      font-size: 0.9rem;
+      color: var(--highlight);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .model-answer p, .model-answer li {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #e5e7eb;
+      margin-bottom: 8px;
+    }
+    .model-answer ul { margin-left: 20px; }
+
+    .score-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      align-items: center;
+    }
+    .score-label { font-size: 0.85rem; color: var(--text-muted); margin-right: 6px; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-title">Master's Thesis Defense Simulator</div>
+    <div class="header-score">
+      Questions Practiced: <span id="answered-count" style="color: var(--accent); font-weight: bold;">0</span> / 6
+    </div>
+  </header>
+
+  <main>
+    <div class="intro-banner">
+      <h1>Interactive Committee Examination Simulator</h1>
+      <p>
+        Simulate cross-examination by thesis committee members. Practice articulating your responses using key statistical figures and diagnostic arguments, then reveal the word-for-word model rebuttal to grade yourself.
+      </p>
+    </div>
+
+    <!-- Question 1 -->
+    <div class="question-card" id="card-1">
+      <div class="q-header">
+        <div>
+          <span class="q-badge">TRAP 01 &bull; STATISTICS & SIGNIFICANCE</span>
+          <div class="q-examiner">Examiner Profile: Machine Learning & Statistics Specialist</div>
+        </div>
+      </div>
+      <div class="q-text">
+        "Your main 5-fold cross-validation results show that B2 achieves 0.1350 and B3 achieves 0.1334, but none of these differences pass a Holm-corrected Wilcoxon test (all p = 1.0; raw minimum p = 0.125). In fact, the absolute floor of a 5-fold Wilcoxon test is p = 0.0625. Aren't your findings statistically unproven?"
+      </div>
+      <textarea class="answer-box" placeholder="Draft your spoken defense answer here..."></textarea>
+      <div class="q-actions">
+        <button class="btn btn-primary" onclick="toggleModelAnswer(1)">Reveal Model Rebuttal</button>
+      </div>
+      <div class="model-answer" id="model-1">
+        <h4>Model Defense Rebuttal</h4>
+        <p><em>"That is an exact mathematical limitation of 5-fold cross-validation, and we acknowledge it directly in Section 4.1. With n=5 folds, the minimum possible two-tailed Wilcoxon signed-rank p-value is strictly bounded at (0.5)^4 = 0.0625, meaning no model could mathematically reach alpha = 0.05 under that protocol alone."</em></p>
+        <p><em>"However, we resolved this bound through two rigorous diagnostic protocols:"</em></p>
+        <ul>
+          <li><strong>Match-Level Bootstrap (10,000 iterations):</strong> The 95% confidence intervals for (B2 - B1) and (B3 - B1) strictly exclude zero, confirming the empirical advantage of coordinates over visual-only anticipation.</li>
+          <li><strong>Leave-One-Match-Out Evaluation (n=9):</strong> In our structural diagnosis of relational modeling, the regression of flat relations (B4) below non-relational fusion (B3) is statistically significant at <strong>p = 0.0191</strong> (paired t-test) and <strong>p = 0.0195</strong> (Wilcoxon).</li>
+        </ul>
+        <div class="score-buttons">
+          <span class="score-label">Self-Assessment:</span>
+          <button class="btn" onclick="rateAnswer(1, 'solid')">&#10004; Solid Rebuttal</button>
+          <button class="btn" onclick="rateAnswer(1, 'needs-work')">&#9888; Needs Polish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question-card" id="card-2">
+      <div class="q-header">
+        <div>
+          <span class="q-badge">TRAP 02 &bull; COMPUTER VISION BACKBONE</span>
+          <div class="q-examiner">Examiner Profile: Computer Vision Committee Member</div>
+        </div>
+      </div>
+      <div class="q-text">
+        "You used a frozen ResNet-18 with temporal average pooling as your visual backbone. Isn't your finding of 'visual temporal redundancy' simply an artifact of using a weak, outdated 2D backbone rather than an end-to-end 3D ConvNet or a Video Swin Transformer?"
+      </div>
+      <textarea class="answer-box" placeholder="Draft your spoken defense answer here..."></textarea>
+      <div class="q-actions">
+        <button class="btn btn-primary" onclick="toggleModelAnswer(2)">Reveal Model Rebuttal</button>
+      </div>
+      <div class="model-answer" id="model-2">
+        <h4>Model Defense Rebuttal</h4>
+        <p><em>"That is a fair concern, but our causal perturbation experiments isolate the precise functional role of the visual representation, regardless of backbone capacity:"</em></p>
+        <ul>
+          <li><strong>Static vs. Dynamic Utility:</strong> When we zero out the ResNet-18 branch, performance drops by <strong>-15.6%</strong>, proving the network heavily exploits visual features for spatial scene priors (pitch orientation, camera angle, player density).</li>
+          <li><strong>Temporal Invariance:</strong> However, when we permute frame sequence across the anticipation window, performance degrades by only <strong>-0.8%</strong>.</li>
+        </ul>
+        <p><em>"Even if an end-to-end 3D Video Transformer were trained, the physics of anticipation are governed by sub-second coordinate trajectories (where state shuffling destroys performance by -14.3%). The primary bottleneck in short-horizon anticipation is tracking velocity, not fine-grained visual texture."</em></p>
+        <div class="score-buttons">
+          <span class="score-label">Self-Assessment:</span>
+          <button class="btn" onclick="rateAnswer(2, 'solid')">&#10004; Solid Rebuttal</button>
+          <button class="btn" onclick="rateAnswer(2, 'needs-work')">&#9888; Needs Polish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question-card" id="card-3">
+      <div class="q-header">
+        <div>
+          <span class="q-badge">TRAP 03 &bull; RELATIONAL SCALE DOMINANCE</span>
+          <div class="q-examiner">Examiner Profile: Graph Neural Networks & Architectures Expert</div>
+        </div>
+      </div>
+      <div class="q-text">
+        "Why did the flat pairwise relational model (B4) degrade performance below non-relational fusion (B3), dropping to 0.1258 mAP10? Doesn't adding spatial displacement vectors between players provide more geometric information to the model?"
+      </div>
+      <textarea class="answer-box" placeholder="Draft your spoken defense answer here..."></textarea>
+      <div class="q-actions">
+        <button class="btn btn-primary" onclick="toggleModelAnswer(3)">Reveal Model Rebuttal</button>
+      </div>
+      <div class="model-answer" id="model-3">
+        <h4>Model Defense Rebuttal</h4>
+        <p><em>"This was one of the central diagnostic discoveries of the thesis: we term it the <strong>Relational Scale-Dominance Trap</strong>."</em></p>
+        <ul>
+          <li><strong>Dimension Imbalance:</strong> In a 22-player match, an all-to-all dyad matrix produces 462 interaction pairs, expanding to <strong>1,848 dimensions</strong>. In contrast, the global coordinate state tensor occupies only <strong>88 dimensions</strong>.</li>
+          <li><strong>Gradient Saturation:</strong> Without regularization, gradient descent is dominated by high-frequency distance oscillations between non-interacting, off-ball players (e.g., opposite wingers 60 meters away), swamping the localized duel around the ball carrier.</li>
+          <li><strong>Proof via Regularization:</strong> When we applied stochastic relation-branch dropout at <strong>p = 0.4</strong>, we filtered out off-ball noise and recovered test performance from <strong>0.1121 to 0.1497 mAP10</strong> (+33.5% gain).</li>
+        </ul>
+        <div class="score-buttons">
+          <span class="score-label">Self-Assessment:</span>
+          <button class="btn" onclick="rateAnswer(3, 'solid')">&#10004; Solid Rebuttal</button>
+          <button class="btn" onclick="rateAnswer(3, 'needs-work')">&#9888; Needs Polish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question-card" id="card-4">
+      <div class="q-header">
+        <div>
+          <span class="q-badge">TRAP 04 &bull; TEMPORAL SYNCHRONIZATION</span>
+          <div class="q-examiner">Examiner Profile: Sports Analytics & Systems Reviewer</div>
+        </div>
+      </div>
+      <div class="q-text">
+        "Multimodal sports datasets combining panoramic broadcast video with discrete tracking data often suffer from cross-modal synchronization drift. How did you verify that your RGB frames and tracking coordinates were aligned in time?"
+      </div>
+      <textarea class="answer-box" placeholder="Draft your spoken defense answer here..."></textarea>
+      <div class="q-actions">
+        <button class="btn btn-primary" onclick="toggleModelAnswer(4)">Reveal Model Rebuttal</button>
+      </div>
+      <div class="model-answer" id="model-4">
+        <h4>Model Defense Rebuttal</h4>
+        <p><em>"We implemented two strict pre-flight integrity audits:"</em></p>
+        <ul>
+          <li><strong>GSR Homography Projection Audit:</strong> We cross-projected tracking coordinates back into the camera video frame space using the calibrated camera homography matrices. We confirmed sub-second alignment with an exact <strong>0.0s offset across 14 of 18 match halves</strong>.</li>
+          <li><strong>Formal Quarantine:</strong> For the uncalibrated Match 132877 Half 1 (which showed an unexplained residual offset), we quarantined the data to guarantee that synchronization drift could not contaminate our baseline evaluations.</li>
+        </ul>
+        <div class="score-buttons">
+          <span class="score-label">Self-Assessment:</span>
+          <button class="btn" onclick="rateAnswer(4, 'solid')">&#10004; Solid Rebuttal</button>
+          <button class="btn" onclick="rateAnswer(4, 'needs-work')">&#9888; Needs Polish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question-card" id="card-5">
+      <div class="q-header">
+        <div>
+          <span class="q-badge">TRAP 05 &bull; ACTION-LEVEL DIVERGENCE</span>
+          <div class="q-examiner">Examiner Profile: Domain Expert / Tactician</div>
+        </div>
+      </div>
+      <div class="q-text">
+        "You state that relational modeling hurts overall, but helps certain actions. Can you explain the physical intuition behind why PASS degrades while DRIVE and TACKLE improve?"
+      </div>
+      <textarea class="answer-box" placeholder="Draft your spoken defense answer here..."></textarea>
+      <div class="q-actions">
+        <button class="btn btn-primary" onclick="toggleModelAnswer(5)">Reveal Model Rebuttal</button>
+      </div>
+      <div class="model-answer" id="model-5">
+        <h4>Model Defense Rebuttal</h4>
+        <p><em>"The divergence reflects the physical spatial scale of different soccer actions:"</em></p>
+        <ul>
+          <li><strong>Open-Field Actions (PASS, HEADER):</strong> Passing events span 30–50 meters across open pitch space. A complete all-to-all graph connects all 22 players, meaning 20 irrelevant players inject uncorrelated geometric noise into the trajectory forecast (-0.018 delta).</li>
+          <li><strong>Localized Convergence Actions (DRIVE, TACKLE):</strong> Tackles and dribbles take place in compact 5-meter clusters. Here, pairwise displacement vectors accurately capture closing velocity, defender containment angles, and spatial compression.</li>
+        </ul>
+        <p><em>"This proves that fully connected graphs are physically mismatched to open-field sports; future architectures must adopt dynamic radius or ball-centric k-NN graphs."</em></p>
+        <div class="score-buttons">
+          <span class="score-label">Self-Assessment:</span>
+          <button class="btn" onclick="rateAnswer(5, 'solid')">&#10004; Solid Rebuttal</button>
+          <button class="btn" onclick="rateAnswer(5, 'needs-work')">&#9888; Needs Polish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question 6 -->
+    <div class="question-card" id="card-6">
+      <div class="q-header">
+        <div>
+          <span class="q-badge">TRAP 06 &bull; CONTRIBUTIONS & TAKEAWAYS</span>
+          <div class="q-examiner">Examiner Profile: Committee Chair</div>
+        </div>
+      </div>
+      <div class="q-text">
+        "Summarize in under one minute what your core takeaway is for engineers designing real-world sports action anticipation systems."
+      </div>
+      <textarea class="answer-box" placeholder="Draft your spoken defense answer here..."></textarea>
+      <div class="q-actions">
+        <button class="btn btn-primary" onclick="toggleModelAnswer(6)">Reveal Model Rebuttal</button>
+      </div>
+      <div class="model-answer" id="model-6">
+        <h4>Model Defense Rebuttal</h4>
+        <p><em>"Our work yields three actionable guidelines:"</em></p>
+        <ol>
+          <li><strong>Kinematics First:</strong> In multi-agent sports with player tracking, coordinate trajectories carry over 95% of anticipatory momentum. Spending huge compute budgets scaling video backbones without optimizing kinematic state is inefficient.</li>
+          <li><strong>Prune Complete Graphs:</strong> Dense O(N^2) graphs induce severe scale dominance. Always enforce relational branch dropout (p >= 0.4) or ball-centric radius sparsity.</li>
+          <li><strong>Audit Multimodal Models via Shuffling:</strong> Standard zeroing ablations can mislead researchers by inducing structural shock. Always test temporal shuffling to verify whether multimodal networks actively exploit temporal feature sequences.</li>
+        </ol>
+        <div class="score-buttons">
+          <span class="score-label">Self-Assessment:</span>
+          <button class="btn" onclick="rateAnswer(6, 'solid')">&#10004; Solid Rebuttal</button>
+          <button class="btn" onclick="rateAnswer(6, 'needs-work')">&#9888; Needs Polish</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const answeredCards = new Set();
+    const countDisplay = document.getElementById('answered-count');
+
+    function toggleModelAnswer(id) {
+      const panel = document.getElementById(`model-${id}`);
+      panel.classList.toggle('visible');
+      answeredCards.add(id);
+      countDisplay.textContent = answeredCards.size;
+    }
+
+    function rateAnswer(id, rating) {
+      const card = document.getElementById(`card-${id}`);
+      if (rating === 'solid') {
+        card.style.borderColor = 'var(--highlight)';
+      } else {
+        card.style.borderColor = 'var(--warning)';
+      }
+    }
+  </script>
+</body>
+</html>

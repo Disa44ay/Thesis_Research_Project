@@ -1,0 +1,282 @@
+\renewcommand{\HeadingAlign}{\centering}
+\chapter*{Appendix}
+\addcontentsline{toc}{chapter}{Appendix}
+% Appendix items are numbered A.1, A.2, ... (numbering only; styles come from the layout file)
+\setcounter{section}{0}\setcounter{table}{0}\setcounter{figure}{0}
+\renewcommand{\thesection}{A.\arabic{section}}
+\renewcommand{\thetable}{A.\arabic{table}}
+\renewcommand{\thefigure}{A.\arabic{figure}}
+% unique PDF link anchors for appendix items
+\renewcommand{\theHsection}{app.\arabic{section}}
+\renewcommand{\theHtable}{app.\arabic{table}}
+\renewcommand{\theHfigure}{app.\arabic{figure}}
+
+This appendix gives the detailed numbers behind the summaries in Chapter~\ref{ch:results}, so that every reported mean and test can be checked against its parts.
+
+\section{Per-Fold Results of the Main Run}
+\label{sec:app_folds}
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Per-fold mAP10 and mAP9 of the main run]{mAP10 and mAP9 of every model on each of the five folds of the main run (main protocol).}
+\label{tab:app_folds}
+\begin{tabular}{llcccccc}
+\toprule
+Metric & Model & Fold 0 & Fold 1 & Fold 2 & Fold 3 & Fold 4 & Mean \\
+\midrule
+mAP10 & B0 & 0.0704 & 0.0678 & 0.0614 & 0.0668 & 0.0719 & 0.0677 \\
+ & B1 & 0.1146 & 0.1234 & 0.1360 & 0.1221 & 0.1391 & 0.1270 \\
+ & B2 & 0.1225 & 0.1542 & 0.1361 & 0.1238 & 0.1384 & 0.1350 \\
+ & B3 & 0.1272 & 0.1271 & 0.1394 & 0.1361 & 0.1374 & 0.1334 \\
+ & B4 & 0.1305 & 0.1111 & 0.1368 & 0.1184 & 0.1324 & 0.1258 \\
+ & B5 & 0.1309 & 0.1316 & 0.1331 & 0.1182 & 0.1287 & 0.1285 \\
+\midrule
+mAP9 & B0 & 0.0782 & 0.0754 & 0.0682 & 0.0742 & 0.0798 & 0.0752 \\
+ & B1 & 0.1256 & 0.1363 & 0.1475 & 0.1345 & 0.1534 & 0.1395 \\
+ & B2 & 0.1351 & 0.1488 & 0.1473 & 0.1360 & 0.1472 & 0.1429 \\
+ & B3 & 0.1397 & 0.1367 & 0.1523 & 0.1434 & 0.1472 & 0.1439 \\
+ & B4 & 0.1438 & 0.1230 & 0.1475 & 0.1263 & 0.1416 & 0.1364 \\
+ & B5 & 0.1452 & 0.1453 & 0.1413 & 0.1295 & 0.1397 & 0.1402 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Per-Match Results and Match-Level Tests}
+\label{sec:app_matches}
+
+Table~\ref{tab:app_matches} splits the main-run predictions by test match. Table~\ref{tab:app_pairs} gives the paired tests behind Figure~\ref{fig:res_forest}: the Wilcoxon signed-rank statistic $W$, the raw and Holm-corrected $p$-values, and the 95\% paired bootstrap interval (10,000 repetitions).
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Per-match mAP10 of the main run]{mAP10 of B1 to B5 on each of the nine test matches of the main run.}
+\label{tab:app_matches}
+\begin{tabular}{lccccc}
+\toprule
+Match & B1 & B2 & B3 & B4 & B5 \\
+\midrule
+117092 & 0.1282 & 0.1283 & 0.1328 & 0.1362 & 0.1420 \\
+117093 & 0.1391 & 0.1384 & 0.1374 & 0.1324 & 0.1287 \\
+118575 & 0.1178 & 0.1554 & 0.1379 & 0.1140 & 0.1346 \\
+118576 & 0.1162 & 0.1257 & 0.1269 & 0.1294 & 0.1308 \\
+118577 & 0.1296 & 0.1367 & 0.1338 & 0.1388 & 0.1317 \\
+118578 & 0.1363 & 0.1309 & 0.1440 & 0.1270 & 0.1311 \\
+128057 & 0.1166 & 0.1238 & 0.1319 & 0.1349 & 0.1113 \\
+128058 & 0.1505 & 0.1468 & 0.1548 & 0.1504 & 0.1465 \\
+132877 & 0.1353 & 0.1658 & 0.1265 & 0.1146 & 0.1345 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Match-level paired tests]{Match-level paired tests between B1 to B5 ($n = 9$). The difference is the second model minus the first.}
+\label{tab:app_pairs}
+\begin{tabular}{lccccc}
+\toprule
+Pair & Difference & $W$ & $p$ (raw) & $p$ (Holm) & 95\% bootstrap interval \\
+\midrule
+B1, B2 & $+0.0091$ & 9.0 & 0.129 & 1.000 & $(+0.0006,\ +0.0193)$ \\
+B1, B3 & $+0.0063$ & 7.0 & 0.074 & 0.742 & $(+0.0009,\ +0.0116)$ \\
+B1, B4 & $+0.0009$ & 21.0 & 0.910 & 1.000 & $(-0.0066,\ +0.0082)$ \\
+B1, B5 & $+0.0024$ & 19.0 & 0.734 & 1.000 & $(-0.0035,\ +0.0088)$ \\
+B2, B3 & $-0.0028$ & 21.0 & 0.910 & 1.000 & $(-0.0139,\ +0.0058)$ \\
+B2, B4 & $-0.0082$ & 19.0 & 0.734 & 1.000 & $(-0.0232,\ +0.0041)$ \\
+B2, B5 & $-0.0067$ & 12.0 & 0.250 & 1.000 & $(-0.0153,\ +0.0015)$ \\
+B3, B4 & $-0.0054$ & 11.0 & 0.203 & 1.000 & $(-0.0120,\ +0.0005)$ \\
+B3, B5 & $-0.0039$ & 14.0 & 0.359 & 1.000 & $(-0.0099,\ +0.0020)$ \\
+B4, B5 & $+0.0015$ & 20.0 & 0.820 & 1.000 & $(-0.0070,\ +0.0098)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Official Scorer Details}
+\label{sec:app_official}
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Official scorer, per fold]{mAP10 under the official SoccerNet scorer on each fold, with the fold mean and the score pooled over all test windows.}
+\label{tab:app_official_folds}
+\begin{tabular}{lccccccc}
+\toprule
+Model & Fold 0 & Fold 1 & Fold 2 & Fold 3 & Fold 4 & Mean & Pooled \\
+\midrule
+B1 & 0.1190 & 0.1321 & 0.1434 & 0.1235 & 0.1438 & 0.1323 & 0.1258 \\
+B2 & 0.1352 & 0.1504 & 0.1524 & 0.1431 & 0.1472 & 0.1457 & 0.1432 \\
+B3 & 0.1383 & 0.1359 & 0.1490 & 0.1477 & 0.1466 & 0.1435 & 0.1317 \\
+B4 & 0.1444 & 0.1180 & 0.1560 & 0.1319 & 0.1445 & 0.1389 & 0.1331 \\
+B5 & 0.1459 & 0.1430 & 0.1445 & 0.1317 & 0.1404 & 0.1411 & 0.1293 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Official scorer, per class]{Average precision per class under the official SoccerNet scorer, pooled over all test windows. Classes are ordered from most to least common.}
+\label{tab:app_official_class}
+\begin{tabular}{lccccc}
+\toprule
+Class & B1 & B2 & B3 & B4 & B5 \\
+\midrule
+PASS & 0.463 & 0.434 & 0.429 & 0.459 & 0.397 \\
+DRIVE & 0.446 & 0.473 & 0.434 & 0.487 & 0.466 \\
+HIGH PASS & 0.100 & 0.164 & 0.106 & 0.116 & 0.109 \\
+OUT & 0.067 & 0.081 & 0.080 & 0.068 & 0.075 \\
+CROSS & 0.054 & 0.094 & 0.108 & 0.057 & 0.099 \\
+THROW IN & 0.035 & 0.061 & 0.037 & 0.034 & 0.044 \\
+BALL PLAYER BLOCK & 0.028 & 0.030 & 0.034 & 0.029 & 0.033 \\
+PLAYER SUCCESSFUL TACKLE & 0.025 & 0.027 & 0.022 & 0.026 & 0.025 \\
+SHOT & 0.026 & 0.044 & 0.051 & 0.032 & 0.035 \\
+HEADER & 0.014 & 0.023 & 0.016 & 0.022 & 0.010 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Values Behind the Robustness Figures}
+\label{sec:app_robust}
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Values of the player-removal test]{mAP10 when a growing share of players is removed from the game state (values of Figure~\ref{fig:res_dose}).}
+\label{tab:app_dose}
+\begin{tabular}{lccccc}
+\toprule
+Model & 0\% & 25\% & 50\% & 75\% & 100\% \\
+\midrule
+B1, video (control) & 0.1270 & 0.1270 & 0.1270 & 0.1270 & 0.1270 \\
+B2, game state & 0.1350 & 0.1365 & 0.1361 & 0.1284 & 0.1210 \\
+B3, video + state & 0.1334 & 0.1324 & 0.1326 & 0.1280 & 0.1234 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Values of the training-data test]{Mean and standard deviation of B3's mAP10 over five folds for each share of training matches (values of Figure~\ref{fig:res_data}).}
+\label{tab:app_data}
+\begin{tabular}{lcccc}
+\toprule
+Share of training matches & 25\% & 50\% & 75\% & 100\% \\
+\midrule
+Mean mAP10 & 0.1245 & 0.1230 & 0.1266 & 0.1324 \\
+Standard deviation & 0.0110 & 0.0056 & 0.0030 & 0.0092 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As a secondary check, the fusion layer of B3, B4 and B5 was replaced by a gated layer and by a small MLP. Table~\ref{tab:app_fusion} shows that the choice of fusion layer changes mean mAP10 by at most 0.0057, well inside the spread across folds, so the main results do not depend on it.
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Alternative fusion layers]{Mean mAP10 over five folds with two alternative fusion layers. These values were computed from the raw result file and not cross-checked against a second source.}
+\label{tab:app_fusion}
+\begin{tabular}{lcc}
+\toprule
+Model & Gated fusion & MLP fusion \\
+\midrule
+B3, video + state & 0.1358 & 0.1301 \\
+B4, flat relations & 0.1218 & 0.1209 \\
+B5, attention relations & 0.1298 & 0.1295 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Code and Compute}
+\label{sec:app_code}
+
+Table~\ref{tab:app_code} lists the 31 notebooks that produced the data, models and results, grouped by stage. In total the work used about 40 hours of A100 GPU time on two Colab Pro subscriptions, about 80 hours of T4 GPU time, and about 220 hours of CPU time for data checks, preprocessing and feature extraction. The GPU type of the first training run was not recorded; the second run used an NVIDIA A100-SXM4-40GB.
+
+{\setstretch{1}
+\begin{longtable}{>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{7.1cm}}
+\caption[Notebooks used in this thesis]{Notebooks used in this thesis, grouped by stage, and what each one does.}
+\label{tab:app_code} \\
+\toprule
+Notebook & Purpose \\
+\midrule
+\endfirsthead
+\multicolumn{2}{l}{Table~\ref{tab:app_code} (continued)} \\
+\toprule
+Notebook & Purpose \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{2}{l}{\textit{Data acquisition and audit}} \\
+\addlinespace
+\texttt{SoccerTrack\_\allowbreak{}v2\_\allowbreak{}Feasibility\_\allowbreak{}01} & First feasibility and timing study of the released dataset \\
+\addlinespace
+\texttt{N1\_\allowbreak{}acquire\_\allowbreak{}validate} & Download and validation, first pipeline version (v1.0) \\
+\addlinespace
+\texttt{N1\_\allowbreak{}v12\_\allowbreak{}acquire\_\allowbreak{}validate} & Download and validation of dataset release v1.2 \\
+\addlinespace
+\texttt{N1\_\allowbreak{}N2\_\allowbreak{}v12\_\allowbreak{}independent\_\allowbreak{}checks} & Independent re-checks of the download and feature outputs \\
+\addlinespace
+\texttt{V12\_\allowbreak{}followup\_\allowbreak{}checks} & Follow-up checks, including where the ball track turns relative to the annotated events \\
+\addlinespace
+\texttt{V12\_\allowbreak{}N1c\_\allowbreak{}v2\_\allowbreak{}decision\_\allowbreak{}preprocess\_\allowbreak{}and\_\allowbreak{}visualize} & Held-match decision and preprocessing of the nine matches \\
+\addlinespace
+\texttt{DIAG\_\allowbreak{}quarantine\_\allowbreak{}feasibility} & Evidence for excluding or keeping matches 132877 and 132831 \\
+\addlinespace
+\texttt{multi\_\allowbreak{}match\_\allowbreak{}offset\_\allowbreak{}check} & Video start-offset check across all matches \\
+\addlinespace
+\texttt{alignment\_\allowbreak{}validation\_\allowbreak{}for\_\allowbreak{}132877's} & Alignment check for match 132877 \\
+\addlinespace
+\texttt{04\_\allowbreak{}gsr\_\allowbreak{}offset\_\allowbreak{}extended\_\allowbreak{}verification} & Extended check that video and game state need no time shift \\
+\addlinespace
+\texttt{Gsr\_\allowbreak{}box\_\allowbreak{}spatial\_\allowbreak{}audit\_\allowbreak{}v2} & Audit of where the game-state player boxes sit in the frames \\
+\addlinespace
+\multicolumn{2}{l}{\textit{Video features}} \\
+\addlinespace
+\texttt{N2\_\allowbreak{}visual\_\allowbreak{}features} & ResNet-18 video features at 5\,fps, first pipeline version \\
+\addlinespace
+\texttt{N2\_\allowbreak{}v12\_\allowbreak{}132877\_\allowbreak{}extract} & Video features for match 132877 on release v1.2 \\
+\addlinespace
+\texttt{N2\_\allowbreak{}Visual\_\allowbreak{}10fps\_\allowbreak{}Full} & Video features at the 10\,fps target (12.5\,fps actual) \\
+\addlinespace
+\texttt{Final\_\allowbreak{}PreFlight\_\allowbreak{}5fps\_\allowbreak{}Normalization\_\allowbreak{}PooledAP} & Unified 5\,fps features, normalization statistics and pooled-AP check before the second run \\
+\addlinespace
+\multicolumn{2}{l}{\textit{Training}} \\
+\addlinespace
+\texttt{N3\_\allowbreak{}Prep\_\allowbreak{}FIXED} & Windows, folds, game-state and relation inputs \\
+\addlinespace
+\texttt{N3\_\allowbreak{}Train} & Training and evaluation of B0 to B5 (first run) \\
+\addlinespace
+\texttt{N3\_\allowbreak{}Train\_\allowbreak{}B2B5\_\allowbreak{}ColabPro\_\allowbreak{}Retrain} & Second run of B2 to B5 with normalized inputs \\
+\addlinespace
+\texttt{N3\_\allowbreak{}B4\_\allowbreak{}Diagnostics\_\allowbreak{}T4\_\allowbreak{}FIXED} & Nine-match relation experiment and relation-branch dropout \\
+\addlinespace
+\texttt{Data\_\allowbreak{}Efficiency\_\allowbreak{}Study} & B3 trained on 25, 50, 75 and 100\% of the training matches \\
+\addlinespace
+\multicolumn{2}{l}{\textit{Analysis and probes}} \\
+\addlinespace
+\texttt{01\_\allowbreak{}checkpoint\_\allowbreak{}load\_\allowbreak{}check\_\allowbreak{}and\_\allowbreak{}modality\_\allowbreak{}ablation} & Checkpoint checks and remove and replace probes \\
+\addlinespace
+\texttt{02\_\allowbreak{}error\_\allowbreak{}analysis} & Error breakdown: missed, wrong class, wrong time, false alarm \\
+\addlinespace
+\texttt{03\_\allowbreak{}fusion\_\allowbreak{}hypothesis\_\allowbreak{}tests} & Tests of why fusion does not beat game state, including alternative fusion layers \\
+\addlinespace
+\texttt{05\_\allowbreak{}match\_\allowbreak{}level\_\allowbreak{}significance} & Match-level tests and bootstrap intervals \\
+\addlinespace
+\texttt{06\_\allowbreak{}statistical\_\allowbreak{}rigor\_\allowbreak{}pass} & Additional statistical checks on the match-level results \\
+\addlinespace
+\texttt{07\_\allowbreak{}per\_\allowbreak{}class\_\allowbreak{}per\_\allowbreak{}match\_\allowbreak{}breakdown} & Per-class and per-match comparison of B2 and B3 against B1 \\
+\addlinespace
+\texttt{08\_\allowbreak{}state\_\allowbreak{}perturbation\_\allowbreak{}probe} & Player-removal test \\
+\addlinespace
+\texttt{09\_\allowbreak{}shuffle\_\allowbreak{}ablation\_\allowbreak{}multiseed} & Five-seed replacement probes \\
+\addlinespace
+\texttt{10\_\allowbreak{}input\_\allowbreak{}scale\_\allowbreak{}audit} & Audit of raw input scales before normalization \\
+\addlinespace
+\texttt{11\_\allowbreak{}closeout\_\allowbreak{}audit} & Close-out checks: game-state coverage, normalization specification \\
+\addlinespace
+\texttt{12\_\allowbreak{}backbone\_\allowbreak{}fps\_\allowbreak{}yolo\_\allowbreak{}audit} & Backbone and frame-rate probe, and YOLO check of player boxes \\
+\addlinespace
+\end{longtable}
+\par}

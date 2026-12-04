@@ -1,0 +1,36 @@
+\documentclass[12pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\setlength{\textwidth}{6in}\setlength{\linewidth}{6in}%
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\linewidth, height=6.5cm,
+  ymin=0.09, ymax=0.17, ylabel={mAP10},
+  xtick={1,...,9},
+  xticklabels={117092,117093,118575,118576,118577,118578,128057,128058,132877},
+  x tick label style={rotate=40, anchor=east},
+  xlabel={Held-out match},
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, draw=none},
+  grid=major, grid style={gray!20},
+]
+\addplot[mark=*, thick, red!70!black] coordinates {(1,0.1131) (2,0.1440) (3,0.1266) (4,0.1237) (5,0.0962) (6,0.1196) (7,0.1146) (8,0.1515) (9,0.1164)};
+\addlegendentry{B4, flat}
+\addplot[mark=square*, thick, green!50!black] coordinates {(1,0.1401) (2,0.1597) (3,0.1055) (4,0.1375) (5,0.1147) (6,0.1264) (7,0.1397) (8,0.1604) (9,0.1523)};
+\addlegendentry{B4 + dropout}
+\addplot[dashed, gray, thick] coordinates {(0.7,0.1347) (9.3,0.1347)};
+\addlegendentry{B3 mean}
+\addplot[dotted, blue!70!black, thick] coordinates {(0.7,0.1409) (9.3,0.1409)};
+\addlegendentry{B5 mean}
+\end{axis}
+\end{tikzpicture}
+\end{document}

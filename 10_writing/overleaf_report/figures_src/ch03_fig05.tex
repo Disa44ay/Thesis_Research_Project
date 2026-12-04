@@ -1,0 +1,47 @@
+\documentclass[12pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\tikzset{
+  stage/.style={draw, rounded corners=3pt, align=center, inner sep=6pt, line width=0.6pt},
+  datab/.style={stage, fill=blue!6},
+  procb/.style={stage, fill=orange!8},
+  modelb/.style={stage, fill=green!7},
+  evalb/.style={stage, fill=violet!7},
+  flow/.style={-{Stealth[length=2.5mm]}, line width=0.7pt},
+  rqtag/.style={draw, fill=white, rounded corners=2pt, inner sep=2pt}
+}
+\begin{document}
+\setlength{\textwidth}{6in}\setlength{\linewidth}{6in}%
+\begin{tikzpicture}[node distance=4mm and 4mm]
+  \node[datab, text width=3.7cm] (v) {Video features\\$150 \times 512$};
+  \node[datab, text width=3.7cm, right=of v] (s) {Game state\\$150 \times 35 \times 4$};
+  \node[datab, text width=3.7cm, right=of s] (r) {Relations\\(B4 or B5 only)};
+  \node[procb, text width=3.7cm, below=of v] (ve) {Linear layer\\$512 \rightarrow 128$};
+  \node[procb, text width=3.7cm, below=of s] (se) {Per-player MLP,\\masked mean over players};
+  \node[procb, text width=3.7cm, below=of r] (re) {B4: MLP on 1,785 pair values\\B5: attention over players};
+  \draw[flow] (v) -- (ve);
+  \draw[flow] (s) -- (se);
+  \draw[flow] (r) -- (re);
+  \node[modelb, text width=12cm, below=8mm of se] (fuse) {Concatenate the branch outputs, linear fusion to 128, add learned position embedding};
+  \draw[flow] (ve.south) -- (ve.south |- fuse.north);
+  \draw[flow] (se.south) -- (fuse.north);
+  \draw[flow] (re.south) -- (re.south |- fuse.north);
+  \node[modelb, text width=12cm, below=of fuse] (enc) {Transformer encoder: 4 layers, 4 heads, width 128, over 150 time steps};
+  \node[modelb, text width=12cm, below=of enc] (dec) {Transformer decoder: 2 layers, reads the encoder output with $Q$ learned queries};
+  \draw[flow] (fuse) -- (enc);
+  \draw[flow] (enc) -- (dec);
+  \node[evalb, text width=3.7cm, below=8mm of dec] (h2) {Class\\which of 10 actions?};
+  \node[evalb, text width=3.7cm, left=of h2] (h1) {Actionness\\is there an event?};
+  \node[evalb, text width=3.7cm, right=of h2] (h3) {Time\\when, within 5 s?};
+  \draw[flow] (dec.south) -- ++(0,-0.35) -| (h1.north);
+  \draw[flow] (dec.south) -- (h2.north);
+  \draw[flow] (dec.south) -- ++(0,-0.35) -| (h3.north);
+\end{tikzpicture}
+\end{document}

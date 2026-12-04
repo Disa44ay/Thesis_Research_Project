@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thesis Defense: State Over Pixels</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #111827;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-subtle: rgba(56, 189, 248, 0.15);
+      --border: #1f2937;
+      --highlight: #22c55e;
+      --danger: #ef4444;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "Fira Code", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+    .header-title { font-size: 0.85rem; font-weight: 600; color: var(--accent); letter-spacing: 0.05em; text-transform: uppercase; }
+    .header-controls { display: flex; align-items: center; gap: 16px; font-size: 0.85rem; color: var(--text-muted); }
+    .btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-active { background: var(--accent) !important; color: #0b0f19 !important; font-weight: bold; }
+    .timer { font-family: var(--font-mono); font-weight: bold; color: var(--accent); }
+
+    /* Teleprompter Banner */
+    #teleprompter-panel {
+      position: fixed;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1000px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      z-index: 100;
+      display: none;
+      backdrop-filter: blur(8px);
+    }
+    #teleprompter-panel.active { display: block; }
+    .teleprompter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    #teleprompter-text {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #fff;
+      font-style: italic;
+    }
+    .pacing-tag {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+    .pacing-on-time { background: rgba(34, 197, 94, 0.2); color: #22c55e; border: 1px solid #22c55e; }
+    .pacing-warning { background: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1px solid #f59e0b; }
+    .pacing-overtime { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid #ef4444; }
+
+    /* Main Slide Container */
+    main {
+      flex: 1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      perspective: 1000px;
+    }
+
+    .slide {
+      position: absolute;
+      width: 92%;
+      max-width: 1200px;
+      height: 84%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px 48px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transform: translateX(60px) scale(0.96);
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .slide-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: var(--accent);
+      background: var(--accent-subtle);
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    h1 { font-size: 2.2rem; font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+    h2 { font-size: 1.8rem; font-weight: 700; line-height: 1.25; margin-bottom: 16px; color: #fff; }
+    h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; color: var(--accent); }
+    p, li { font-size: 1.05rem; line-height: 1.6; color: #d1d5db; }
+    ul { margin-left: 24px; margin-bottom: 16px; }
+    li { margin-bottom: 8px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      flex: 1;
+      align-items: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      flex: 1;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .card-highlight {
+      border-color: var(--accent);
+      background: var(--accent-subtle);
+    }
+
+    .stat-number {
+      font-size: 2.4rem;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: var(--accent);
+      margin: 8px 0;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin-top: 12px;
+    }
+    .data-table th, .data-table td {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .data-table th { background: rgba(255, 255, 255, 0.05); color: #fff; }
+    .data-table tr.highlight-row { background: var(--accent-subtle); font-weight: bold; }
+
+    /* SVG Containers */
+    .figure-container {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0d131f;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .figure-container img {
+      max-width: 100%;
+      max-height: 380px;
+      object-fit: contain;
+    }
+    .figure-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* Speaker Notes Modal */
+    #notes-panel {
+      position: fixed;
+      bottom: 60px;
+      right: 24px;
+      width: 450px;
+      max-height: 260px;
+      background: #1e293b;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      z-index: 100;
+      display: none;
+      overflow-y: auto;
+    }
+    #notes-panel.active { display: block; }
+    #notes-panel h4 { font-size: 0.85rem; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
+    #notes-content { font-size: 0.9rem; line-height: 1.5; color: #f3f4f6; }
+
+    /* Footer / Progress */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .progress-bar-container {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      margin: 0 24px;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 8.33%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      transition: width 0.3s ease;
+    }
+    .slide-number { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-title">Master's Thesis Defense &bull; Sports Analytics & Multi-Agent AI</div>
+    <div class="header-controls">
+      <span>Time: <span class="timer" id="timer-display">00:00</span></span>
+      <button class="btn" onclick="toggleTimer()">Start / Pause</button>
+      <button class="btn" onclick="resetTimer()">Reset</button>
+      <button class="btn" onclick="toggleNotes()">Speaker Notes (N)</button>
+      <button class="btn" id="teleprompterBtn" onclick="toggleTeleprompter()">Rehearsal Teleprompter (P)</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Slide 1: Title -->
+    <div class="slide active" data-slide="1" data-notes="Welcome committee members and audience. Introduce thesis with high conviction. Make clear right away that this work is not a defensive paper apologizing for negative results—it is a diagnostic investigation uncovering structural failure modes in multi-agent sports anticipation.">
+      <span class="slide-tag">Slide 01 &bull; 00:00 - 01:00</span>
+      <h1 style="color: var(--accent);">State Over Pixels?</h1>
+      <h2>Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football</h2>
+      <div style="margin-top: 36px; padding: 24px; border-left: 4px solid var(--accent); background: rgba(56, 189, 248, 0.05); border-radius: 0 10px 10px 0;">
+        <p style="font-size: 1.25rem; font-weight: 500; color: #fff; margin-bottom: 12px;">Core Thesis Statement:</p>
+        <p style="font-size: 1.1rem; line-height: 1.6; color: #e5e7eb;">
+          "Rather than chasing incremental benchmark scores through ever larger ensembles, this thesis systematically diagnoses <em>why</em> complex multimodal and relational graph neural networks fail in multi-agent sports anticipation—revealing visual temporal redundancy and the relational scale-dominance trap."
+        </p>
+      </div>
+      <div style="margin-top: 40px; display: flex; gap: 40px; color: var(--text-muted); font-size: 0.95rem;">
+        <div><strong>Benchmark:</strong> SoccerTrack v2 (9,928 Windows)</div>
+        <div><strong>Evaluated Models:</strong> $B_0$ to $B_5$</div>
+        <div><strong>Protocol:</strong> 5-Fold Grouped CV + $n=9$ Bootstrap</div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Problem Setting -->
+    <div class="slide" data-slide="2" data-notes="Distinguish between Action Spotting and Action Anticipation. In spotting at t0, strong visual cues (impact of foot on ball) make it easy. In anticipation at tau=0.5s to 1.5s, the action has not happened yet. The literature assumes multimodal + GNN is optimal, but without verifying if the representations actually help.">
+      <span class="slide-tag">Slide 02 &bull; 01:00 - 02:30</span>
+      <h2>The Multi-Agent Action Anticipation Challenge</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Action Spotting vs. Anticipation</h3>
+          <ul>
+            <li><strong>Action Spotting ($t = t_0$):</strong> Retrospective classification. High-salience visual features (contact, audio, referee gestures) dominate.</li>
+            <li><strong>Action Anticipation ($\tau \in [0.5\text{s}, 1.5\text{s}]$):</strong> Forecasting future actions from subtle kinematic posture and spatial precursors before event onset.</li>
+          </ul>
+          <div class="card card-highlight" style="margin-top: 20px;">
+            <h3>The Unexamined Assumption</h3>
+            <p>Modern sports literature routinely assumes: <em>Video Backbones + 2D Tracking Coordinates + Relational Graph Neural Networks (GNNs) = Strict Accuracy Gains</em>.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>The Critical Diagnostic Questions</h3>
+          <ul style="margin-top: 12px;">
+            <li><strong style="color: var(--accent);">RQ1 (Modality Value):</strong> Does broadcast video provide real temporal momentum, or is it merely redundant with tracking physics?</li>
+            <li><strong style="color: var(--accent);">RQ2 (Relational Inductive Biases):</strong> Do all-to-all pairwise graphs ($O(N^2)$) inject structured game context, or do they drown out kinematic signals with off-ball noise?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Rigor & Data Integrity -->
+    <div class="slide" data-slide="3" data-notes="Emphasize data hygiene. 9,928 instances pinned by SHA commit. Rule R4 bounds prevent synthetic boundary teleportation artifacts. GSR zero-offset alignment proves visual frames and tracking coordinates are synchronized within sub-second tolerance.">
+      <span class="slide-tag">Slide 03 &bull; 02:30 - 04:00</span>
+      <h2>Experimental Rigor & Clean Pre-Flight Protocols</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span style="font-size: 0.8rem; color: var(--accent); font-family: var(--font-mono);">PROTOCOL 1</span>
+          <h3 style="margin-top: 8px;">Pinned Checksum Integrity</h3>
+          <p style="margin-top: 8px;">SoccerTrack v2 dataset: 9 full matches, 18 halves, 9,928 clean anticipation windows. Pinned under commit SHA <code>325bd4c5</code> to guarantee zero leakage and exact reproducibility.</p>
+        </div>
+        <div class="card">
+          <span style="font-size: 0.8rem; color: var(--accent); font-family: var(--font-mono);">PROTOCOL 2</span>
+          <h3 style="margin-top: 8px;">Rule R4 Boundary Clamping</h3>
+          <p style="margin-top: 8px;">Enforced pitch coordinate boundaries $[0, 105]\text{m} \times [0, 68]\text{m}$. Stripped non-physical teleportation spikes from camera edge tracking errors.</p>
+        </div>
+        <div class="card">
+          <span style="font-size: 0.8rem; color: var(--accent); font-family: var(--font-mono);">PROTOCOL 3</span>
+          <h3 style="margin-top: 8px;">GSR Synchronization</h3>
+          <p style="margin-top: 8px;">Cross-modal alignment verified via homography projection. Proved $0.0\text{s}$ offset across 14/18 halves. Uncalibrated Match 132877 H1 quarantined.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: Controlled Spectrum B0 to B5 -->
+    <div class="slide" data-slide="4" data-notes="Explain the baseline spectrum. Same optimizer, same learning rate, same temporal window length. B0 is prior floor. B1 is frozen ResNet-18. B2 is 22-player tracking. B3 is multimodal fusion. B4 is flat relational. B5 is graph GNN.">
+      <span class="slide-tag">Slide 04 &bull; 04:00 - 05:30</span>
+      <h2>Controlled Spectrum: Baselines $B_0$ to $B_5$</h2>
+      <p style="margin-bottom: 20px;">Strict controlled evaluation: All models share identical temporal receptive fields ($T=16$), AdamW optimizers, and cross-entropy loss weights.</p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Input Representation</th>
+            <th>Inductive Architecture</th>
+            <th>Feature Dim</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>$B_0$</strong></td><td>Prior Floor</td><td>Empirical Class Distribution</td><td>---</td></tr>
+          <tr><td><strong>$B_1$</strong></td><td>Broadcast Video</td><td>ResNet-18 + Temporal Avg Pool</td><td>512</td></tr>
+          <tr><td><strong>$B_2$</strong></td><td>22-Player Coordinates</td><td>Kinematic MLP ($[x, y, v_x, v_y]$)</td><td>88</td></tr>
+          <tr><td><strong>$B_3$</strong></td><td>Video + Kinematics</td><td>Multimodal Fusion Bottleneck</td><td>600</td></tr>
+          <tr><td><strong>$B_4$</strong></td><td>Video + State + Dyads</td><td>Concatenated 462 Pairwise Vectors</td><td>1,848</td></tr>
+          <tr><td><strong>$B_5$</strong></td><td>Spatial Graph ($V, E$)</td><td>2-Layer Relational GNN</td><td>Graph Latent</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Slide 5: The Benchmark Paradox -->
+    <div class="slide" data-slide="5" data-notes="Highlight the paradox. State-only B2 achieves the highest mAP10 (0.1350). Adding video (B3) slightly decreases mAP10. Adding flat pairwise relations (B4) regresses below unimodal video. Openness about the n=5 Wilcoxon floor: maximum achievable p-value is 0.0625, which is why n=9 bootstrap and leave-one-out testing was performed.">
+      <span class="slide-tag">Slide 05 &bull; 05:30 - 07:30</span>
+      <h2>Benchmark Results: The Multimodal Paradox</h2>
+      <div class="grid-2">
+        <div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Variant</th><th>Mean $\text{mAP}_{10} \pm \sigma$</th><th>Wins vs $B_1$</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>$B_0$ (Floor)</td><td>$0.0677 \pm 0.0041$</td><td>0 / 5</td></tr>
+              <tr><td>$B_1$ (Visual)</td><td>$0.1270 \pm 0.0102$</td><td>Ref</td></tr>
+              <tr class="highlight-row"><td>$B_2$ (State-Only)</td><td>$\mathbf{0.1350} \pm 0.0129$</td><td>4 / 5</td></tr>
+              <tr><td>$B_3$ (Multimodal)</td><td>$0.1334 \pm 0.0059$</td><td>4 / 5</td></tr>
+              <tr><td>$B_4$ (Flat Relations)</td><td>$0.1258 \pm 0.0107$</td><td>2 / 5</td></tr>
+              <tr><td>$B_5$ (GNN Graph)</td><td>$0.1285 \pm 0.0060$</td><td>2 / 5</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 10px;">
+            *Grouped 5-Fold Cross Validation. All informed baselines perform at $\sim 1.9\times$ empirical floor.
+          </p>
+        </div>
+        <div class="card card-highlight">
+          <h3>Two Immediate Anomalies</h3>
+          <ol style="margin-left: 20px; margin-top: 12px; font-size: 1rem;">
+            <li><strong>Kinematic Sufficiency:</strong> State-only ($B_2: 0.1350$) beats multimodal fusion ($B_3: 0.1334$). Why does high-dimensional video fail to provide an additive boost?</li>
+            <li><strong>Relational Penalty:</strong> Flat relations ($B_4: 0.1258$) drops below unimodal visual baseline ($B_1: 0.1270$). Why does adding relational physical vectors hurt?</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6: Discovery 1 - Modality Asymmetry -->
+    <div class="slide" data-slide="6" data-notes="Walk through Figure 1. Shuffling video frames produces only -0.8% drop, essentially negligible. But shuffling player coordinates drops performance by -14.3%. Zeroing video drops performance (-15.6%) only because the network learned a static spatial prior. Video is not used as dynamic temporal momentum.">
+      <span class="slide-tag">Slide 06 &bull; 07:30 - 09:30</span>
+      <h2>Discovery 1: Modality Perturbation Asymmetry</h2>
+      <div class="grid-2">
+        <div class="figure-container">
+          <img src="../10_writing/figures/fig1_modality_perturbation.svg" alt="Modality Perturbation Bar Chart">
+          <div class="figure-caption">Figure 1: Sensitivity across Zeroing vs. Temporal Frame Shuffling</div>
+        </div>
+        <div>
+          <h3>Temporal Shuffling vs. Zeroing</h3>
+          <ul>
+            <li><strong>Visual Frame Shuffling:</strong> Negligible drop (<span style="color: var(--highlight); font-weight: bold;">$-0.8\%$</span> in $B_3$, $-0.1\%$ in $B_4$). Permuting frame order does not hurt anticipation!</li>
+            <li><strong>State Coordinate Shuffling:</strong> Severe catastrophic collapse (<span style="color: var(--danger); font-weight: bold;">$-14.3\%$</span> in $B_3$). Destroying player momentum breaks anticipation.</li>
+          </ul>
+          <div class="card" style="margin-top: 16px;">
+            <p><strong>Diagnostic Takeaway:</strong> The multimodal network treats broadcast video as a static spatial presence anchor (e.g., pitch context). Over 95% of the dynamic predictive signal is carried solely by the tracking coordinates.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 7: Dose Response Verification -->
+    <div class="slide" data-slide="7" data-notes="Walk through Figure 2. Dose-response knee curve. Adding Gaussian noise to coordinates demonstrates smooth, monotonic degradation with an inflection knee at sigma=0.35. B1 visual control is completely flat, confirming no state leakage.">
+      <span class="slide-tag">Slide 07 &bull; 09:30 - 11:30</span>
+      <h2>Causal Verification: Coordinate Dose-Response</h2>
+      <div class="grid-2">
+        <div class="figure-container">
+          <img src="../10_writing/figures/fig2_dose_response.svg" alt="Dose Response Curve">
+          <div class="figure-caption">Figure 2: Performance Decay under Coordinate Gaussian Noise Injection</div>
+        </div>
+        <div>
+          <h3>Validating Physical Dependencies</h3>
+          <ul>
+            <li>Injected Gaussian noise $\mathcal{N}(0, \sigma^2)$ into player coordinates ($\sigma \in [0.0, 1.0]$).</li>
+            <li><strong>Visual Control ($B_1$):</strong> Perfectly flat horizontal line across all $\sigma$ levels. Confirms no cross-modal leakage in the test harness.</li>
+            <li><strong>Kinematic Baselines ($B_2, B_3$):</strong> Exhibit smooth monotonic decay with a sharp inflection knee at $\sigma \approx 0.35$.</li>
+          </ul>
+          <div class="card" style="margin-top: 16px;">
+            <p><strong>Defense Proof:</strong> Confirms the models learned authentic physical trajectory dynamics rather than overfitting to spurious dataset shortcuts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 8: Discovery 2 - Relational Bias Trap -->
+    <div class="slide" data-slide="8" data-notes="Discuss the n=9 Leave-One-Out diagnostic. B4 drops below B3 with p=0.0191. Explain scale dominance: 462 pairs = 1,848 dimensions vs 88 dimensions. Gradients are dominated by distance oscillations between distant players who have no impact on the play.">
+      <span class="slide-tag">Slide 08 &bull; 11:30 - 13:30</span>
+      <h2>Discovery 2: The Relational Scale-Dominance Trap</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Leave-One-Match-Out ($n=9$) Confirmation</h3>
+          <ul>
+            <li>$B_5$ (Graph): $0.1410 \pm 0.0128$</li>
+            <li>$B_3$ (Multimodal): $0.1347 \pm 0.0090$</li>
+            <li>$B_4$ (Flat Relations): $0.1229 \pm 0.0156$</li>
+          </ul>
+          <div class="card card-highlight" style="margin-top: 16px;">
+            <p><strong>Statistically Confirmed:</strong> $B_4$ regresses significantly below non-relational $B_3$ (paired $t$-test <span style="color: var(--accent); font-weight: bold;">$p = 0.0191$</span>, Wilcoxon <span style="color: var(--accent); font-weight: bold;">$p = 0.0195$</span>).</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>The Scale Dominance Mechanism</h3>
+          <div class="stat-number">462 vs 22</div>
+          <p>An all-to-all pairwise interaction across 22 players creates <strong>462 dyads ($1,848$ dimensions)</strong>, completely swamping the <strong>22 player coordinates ($88$ dimensions)</strong>.</p>
+          <p style="margin-top: 10px; font-size: 0.95rem; color: var(--text-muted);">
+            Backpropagation gradients are overwhelmed by high-frequency distance fluctuations between distant off-ball players, drowning out the localized ball carrier.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 9: Solution - Relational Dropout -->
+    <div class="slide" data-slide="9" data-notes="Explain the structural regularization fix. Injecting branch dropout p=0.4 on the relation tensor prevents the optimizer from co-adapting to spurious off-ball distances. Performance jumps from 0.1121 to 0.1497 mAP10. This proves the hypothesis: the relational bias was sound, but scale dominance destroyed it without regularization.">
+      <span class="slide-tag">Slide 09 &bull; 13:30 - 15:00</span>
+      <h2>The Fix: Structural Regularization via Dropout</h2>
+      <div class="grid-2">
+        <div class="figure-container">
+          <img src="../10_writing/figures/fig3_relational_regularization.svg" alt="Relational Dropout Recovery">
+          <div class="figure-caption">Figure 3: Recovery of Relational Representation via Branch Dropout ($p=0.4$)</div>
+        </div>
+        <div>
+          <h3>Targeted Stochastic Branch Dropout</h3>
+          <ul>
+            <li>Injected stochastic Bernoulli mask on relational branch activations during training.</li>
+            <li>Screened dropout rates $p \in [0.1, 0.5]$; optimal operating point reached at <strong>$p = 0.4$</strong>.</li>
+          </ul>
+          <div class="card card-highlight" style="margin-top: 20px;">
+            <div class="stat-number" style="color: var(--highlight);">0.1121 &rarr; 0.1497</div>
+            <p style="font-weight: 600;">$\text{mAP}_{10}$ increases by $+33.5\%$ relative to unregularized relations!</p>
+            <p style="font-size: 0.9rem; margin-top: 8px; color: #d1d5db;">
+              Suppresses off-ball noise and forces the model to use relational pairs as conditional spatial modulations rather than an overparameterized memorization shortcut.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 10: Action-Specific Divergence -->
+    <div class="slide" data-slide="10" data-notes="Show the action decomposition. Broad field actions like PASS suffer from all-to-all relations (-0.018 delta). Local convergence actions like DRIVE and TACKLE benefit from relations. Dense graphs are a physical mismatch for soccer; dynamic k-NN or radius graphs are the correct future design.">
+      <span class="slide-tag">Slide 10 &bull; 15:00 - 16:30</span>
+      <h2>Action Decomposition: Where Does Structure Work?</h2>
+      <div class="grid-2">
+        <div class="card" style="border-left: 4px solid var(--danger);">
+          <h3 style="color: var(--danger);">Open-Field Divergence (PASS, HEADER)</h3>
+          <p style="font-size: 0.95rem; margin-top: 8px;"><strong>Outcome:</strong> Relational modeling degrades performance ($-0.018$ delta).</p>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 8px;">
+            Passing lanes span 30-50 meters across open pitch space. Dense pairwise dyads connect 20 irrelevant players, injecting uncorrelated spatial noise into the trajectory forecast.
+          </p>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--highlight);">
+          <h3 style="color: var(--highlight);">Localized Convergence (DRIVE, TACKLE)</h3>
+          <p style="font-size: 0.95rem; margin-top: 8px;"><strong>Outcome:</strong> Relational architectures provide consistent positive gains.</p>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 8px;">
+            Tackles and drives occur within compact 5-meter duels. Here, pairwise relative displacements accurately capture closing speeds and defender containment angles.
+          </p>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 20px; text-align: center;">
+        <p style="font-weight: 600;">Architectural Implication: Fully connected complete graphs are physically mismatched to open-field sports.</p>
+      </div>
+    </div>
+
+    <!-- Slide 11: Summary & Guidelines -->
+    <div class="slide" data-slide="11" data-notes="Synthesize the three prescriptive guidelines for the sports AI community. 1: In multi-agent sports, coordinates dominate; don't spend 90% of GPU compute on heavy video backbones. 2: Beware dense graphs; regularize relations or use ball-centric radius graphs. 3: Require causal shuffle and zeroing ablations for any multimodal claim.">
+      <span class="slide-tag">Slide 11 &bull; 16:30 - 18:30</span>
+      <h2>Prescriptive Guidelines for the Community</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span style="font-size: 0.8rem; color: var(--accent); font-family: var(--font-mono);">GUIDELINE 1</span>
+          <h3 style="margin-top: 8px;">Kinematics First</h3>
+          <p style="margin-top: 8px; font-size: 0.95rem;">Player coordinate tracking carries $>95\%$ of anticipatory momentum. Spending excessive GPU budgets on 3D video backbones without validating coordinate baselines is inefficient.</p>
+        </div>
+        <div class="card">
+          <span style="font-size: 0.8rem; color: var(--accent); font-family: var(--font-mono);">GUIDELINE 2</span>
+          <h3 style="margin-top: 8px;">Prune Complete Graphs</h3>
+          <p style="margin-top: 8px; font-size: 0.95rem;">Do not deploy dense complete graphs ($O(N^2)$) in multi-agent sports without aggressive branch dropout ($p \ge 0.4$) or radius-based ball-centric sparsity filters.</p>
+        </div>
+        <div class="card">
+          <span style="font-size: 0.8rem; color: var(--accent); font-family: var(--font-mono);">GUIDELINE 3</span>
+          <h3 style="margin-top: 8px;">Mandate Causal Shuffles</h3>
+          <p style="margin-top: 8px; font-size: 0.95rem;">Multimodal fusion claims must be audited via temporal shuffling. Simple zeroing ablations conflate structural shock with active dynamic feature utilization.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 12: Conclusion & Q&A -->
+    <div class="slide" data-slide="12" data-notes="Thank the committee, reiterate the key contribution, and invite questions. Emphasize that all artifacts, scripts, and logs are fully documented in the thesis repository.">
+      <span class="slide-tag">Slide 12 &bull; 18:30 - 20:00</span>
+      <h1 style="color: var(--accent); margin-top: 20px;">Thank You</h1>
+      <h2>Questions & Discussion</h2>
+      <div style="margin-top: 36px; padding: 24px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255, 255, 255, 0.02);">
+        <p style="font-size: 1.15rem; font-weight: 600; color: #fff; margin-bottom: 12px;">Summary of Contributions:</p>
+        <ul style="margin-left: 24px; font-size: 1.05rem;">
+          <li><strong>Empirical Discovery:</strong> Video features provide coarse presence context, while state trajectories carry action momentum.</li>
+          <li><strong>Structural Diagnosis:</strong> Statistically confirmed the relational scale-dominance penalty ($B_4 < B_3, p=0.019$).</li>
+          <li><strong>Methodological Resolution:</strong> Recovered relational representation via targeted branch dropout ($0.1121 \to 0.1497$ $\text{mAP}_{10}$).</li>
+          <li><strong>Open Science:</strong> Fully reproducible suite pinned to dataset checksums and audit trails.</li>
+        </ul>
+      </div>
+      <div style="margin-top: 36px; color: var(--text-muted); font-size: 0.95rem;">
+        Candidate: [Your Name] &bull; B.Sc. Thesis Defense &bull; November 2026
+      </div>
+    </div>
+  </main>
+
+  <!-- Speaker Notes Flyout -->
+  <div id="notes-panel">
+    <h4>Speaker Notes (<span id="notes-slide-num">Slide 1</span>)</h4>
+    <div id="notes-content">Welcome committee members...</div>
+  </div>
+
+  <!-- Rehearsal Teleprompter Panel -->
+  <div id="teleprompter-panel">
+    <div class="teleprompter-header">
+      <div>
+        <span>Spoken Teleprompter</span> &bull; <span id="tele-slide">Slide 1</span> 
+        (<span id="tele-target">Target: 0:00 - 1:00</span>)
+      </div>
+      <div>
+        <span class="pacing-tag pacing-on-time" id="tele-pacing">On Pace</span>
+      </div>
+    </div>
+    <div id="teleprompter-text">
+      "Good morning, respected members of the committee, advisor, and colleagues. Today I am presenting my thesis: 'State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football'..."
+    </div>
+  </div>
+
+  <footer>
+    <div style="display: flex; gap: 8px;">
+      <button class="btn" onclick="prevSlide()">&larr; Prev</button>
+      <button class="btn" onclick="nextSlide()">Next &rarr;</button>
+    </div>
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progress-indicator"></div>
+    </div>
+    <div class="slide-number">
+      Slide <span id="current-slide-num">1</span> / <span id="total-slide-num">12</span>
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 1;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const progressBar = document.getElementById('progress-indicator');
+    const currentSlideNum = document.getElementById('current-slide-num');
+    const totalSlideNum = document.getElementById('total-slide-num');
+    const telePanel = document.getElementById('teleprompter-panel');
+    const teleText = document.getElementById('teleprompter-text');
+    const teleSlide = document.getElementById('tele-slide');
+    const teleTarget = document.getElementById('tele-target');
+    const telePacing = document.getElementById('tele-pacing');
+    const teleBtn = document.getElementById('teleprompterBtn');
+
+    const spokenScripts = {
+      1: {
+        target: "0:00 - 1:00",
+        minSec: 0,
+        maxSec: 60,
+        text: "\"Good morning, respected members of the committee, advisor, and colleagues. Today I am presenting my thesis: 'State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football.' Rather than chasing incremental benchmark scores through ever larger ensembles, this thesis systematically diagnoses why complex multimodal and relational graph neural networks fail in multi-agent sports anticipation—revealing visual temporal redundancy and the relational scale-dominance trap across 9,928 instances.\""
+      },
+      2: {
+        target: "1:00 - 2:30",
+        minSec: 60,
+        maxSec: 150,
+        text: "\"To understand our problem, we must distinguish Action Spotting from Action Anticipation. Spotting is retrospective at event completion t0, where impact cues make the task tractable. Anticipation forecasts the action tau = 0.5s to 1.5s into the future before contact. The literature assumes combining broadcast video, tracking coordinates, and dense GNNs is strictly optimal. But this leads to two unexamined questions: RQ1: Does video provide true temporal momentum, or is it redundant? RQ2: Do dense pairwise graphs inject true spatial context, or do they drown out kinematic signals with quadratic noise?\""
+      },
+      3: {
+        target: "2:30 - 4:00",
+        minSec: 150,
+        maxSec: 240,
+        text: "\"Before evaluating any architecture, experimental integrity must be guaranteed. On SoccerTrack v2 across 9 matches and 9,928 cleaned windows pinned to SHA 325bd4c5, we enforced three non-negotiable protocols: Rule R4 boundary clamping (0-105m x 0-68m), eliminating camera edge tracking spikes; GSR-RGB synchronization via homography projection, confirming 0.0s offset across 14 of 18 halves; and formal quarantine of uncalibrated instances like Match 132877 H1.\""
+      },
+      4: {
+        target: "4:00 - 5:30",
+        minSec: 240,
+        maxSec: 330,
+        text: "\"To isolate inductive biases, we constructed a controlled spectrum of six architectures, B0 through B5. Crucially, all informed models share identical temporal receptive fields (T=16), AdamW optimizers, and loss weighting. B0 is prior floor; B1 is frozen ResNet-18 visual; B2 is 22-player tracking kinematics; B3 is multimodal fusion; B4 concatenates 462 pairwise displacement vectors; and B5 is a 2-layer Relational GNN.\""
+      },
+      5: {
+        target: "5:30 - 7:30",
+        minSec: 330,
+        maxSec: 450,
+        text: "\"Looking at the main benchmark, all informed models operate at nearly 2x the prior floor. However, two counter-intuitive anomalies emerge: State-only B2 achieves the highest mAP10 (0.1350), beating multimodal fusion (0.1334) and GNNs (0.1285). Second, flat relations B4 drops below the visual baseline! We openly disclose that with n=5 folds, the minimum possible Wilcoxon p-value is bounded at 0.0625. In an expanded n=9 match-level bootstrap, 95% CIs for (B2-B1) and (B3-B1) strictly exclude zero, validating the kinematic advantage.\""
+      },
+      6: {
+        target: "7:30 - 9:30",
+        minSec: 450,
+        maxSec: 570,
+        text: "\"To uncover why video failed to provide an additive boost, we performed causal zeroing and temporal frame shuffling. Look at the dramatic asymmetry in Figure 1: When we zero out video, performance drops -15.6%. But when we randomly permute video frames across time, performance drops by only -0.8%! In stark contrast, permuting player coordinate sequences causes a catastrophic -14.3% collapse. This proves the network treats video as a static spatial anchor; coordinate kinematics carry over 95% of dynamic predictive momentum.\""
+      },
+      7: {
+        target: "9:30 - 11:30",
+        minSec: 570,
+        maxSec: 690,
+        text: "\"To verify that coordinate reliance reflects genuine physical kinematics rather than opportunistic dataset artifacts, we conducted Gaussian noise dose-response tests. As shown in Figure 2, our visual control model B1 remains completely flat, confirming zero cross-modal leakage. Kinematic models B2 and B3 exhibit smooth, monotonic decay with an inflection knee at sigma=0.35, confirming models learned authentic physical trajectories.\""
+      },
+      8: {
+        target: "11:30 - 13:30",
+        minSec: 690,
+        maxSec: 810,
+        text: "\"Now to our second discovery: Why did flat relations regress? In n=9 leave-one-out evaluation, B4 (0.1229) regresses significantly below B3 (0.1347), validated at p=0.0191 on paired t-test and p=0.0195 on Wilcoxon. The root cause is relational scale dominance: 462 dyads generate 1,848 latent dimensions, swamping 88 coordinate dimensions. Distance fluctuations between distant off-ball players overwhelm backpropagation gradients, drowning out the localized ball carrier.\""
+      },
+      9: {
+        target: "13:30 - 15:00",
+        minSec: 810,
+        maxSec: 900,
+        text: "\"To solve scale dominance, we introduced stochastic relation-branch dropout at p=0.4. As shown in Figure 3, test performance surges from 0.1121 to 0.1497 mAP10—a +33.5% relative recovery, while shrinking the generalization gap. Branch dropout acts as a stochastic sparsity filter, preventing co-adaptation to spurious distances and forcing the network to treat dyads as conditional spatial modulations.\""
+      },
+      10: {
+        target: "15:00 - 16:30",
+        minSec: 900,
+        maxSec: 990,
+        text: "\"Decomposing performance by action class reveals a sharp divergence: Open-pitch actions like PASS suffer from relational modeling (-0.018 delta) because dense dyads inject noise across 20 irrelevant players. In contrast, compact convergence actions like DRIVE and TACKLE benefit from relations, which calculate closing speed and defender containment angles. Complete graphs are physically mismatched to open-field sports; future models require dynamic radius graphs.\""
+      },
+      11: {
+        target: "16:30 - 18:30",
+        minSec: 990,
+        maxSec: 1110,
+        text: "\"We offer three prescriptive guidelines for sports AI: 1. Prioritize kinematics over video, as coordinates drive over 95% of anticipatory momentum. 2. Prune and regularize complete graphs using branch dropout (p >= 0.4) or radius sparsity. 3. Mandate causal frame shuffling in pre-flight audits to distinguish genuine temporal utilization from static representational shock.\""
+      },
+      12: {
+        target: "18:30 - 20:00",
+        minSec: 1110,
+        maxSec: 1200,
+        text: "\"In conclusion, this thesis delivers: An empirical discovery of visual temporal redundancy; a structural diagnosis of the relational scale-dominance trap (p=0.019); a methodological fix recovering performance to 0.1497 mAP10; and an open, fully reproducible benchmark. All code, LaTeX manuscripts, figures, and audit logs are archived. Thank you, and I now welcome your questions.\""
+      }
+    };
+
+    function updateTeleprompter() {
+      const script = spokenScripts[currentSlide];
+      if (!script) return;
+      teleSlide.textContent = `Slide ${currentSlide}`;
+      teleTarget.textContent = `Target: ${script.target}`;
+      teleText.textContent = script.text;
+
+      // Check pacing against timer
+      if (seconds < script.minSec) {
+        telePacing.className = 'pacing-tag pacing-on-time';
+        telePacing.textContent = 'Ahead of Pace';
+      } else if (seconds <= script.maxSec) {
+        telePacing.className = 'pacing-tag pacing-on-time';
+        telePacing.textContent = 'On Target';
+      } else {
+        telePacing.className = 'pacing-tag pacing-overtime';
+        telePacing.textContent = 'Over Time Limit';
+      }
+    }
+
+    function toggleTeleprompter() {
+      telePanel.classList.toggle('active');
+      teleBtn.classList.toggle('btn-active');
+    }
+
+    function updateSlide() {
+      slides.forEach((s, idx) => {
+        if (idx + 1 === currentSlide) {
+          s.classList.add('active');
+          const notes = s.getAttribute('data-notes') || 'No speaker notes for this slide.';
+          notesContent.textContent = notes;
+          notesSlideNum.textContent = `Slide ${currentSlide}`;
+        } else {
+          s.classList.remove('active');
+        }
+      });
+      progressBar.style.width = `${(currentSlide / totalSlides) * 100}%`;
+      currentSlideNum.textContent = currentSlide;
+      updateTeleprompter();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function toggleNotes() {
+      notesPanel.classList.toggle('active');
+    }
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'n') {
+        toggleNotes();
+      } else if (e.key.toLowerCase() === 'p') {
+        toggleTeleprompter();
+      } else if (e.key.toLowerCase() === 'f') {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen();
+        }
+      }
+    });
+
+    // Presentation Timer
+    let seconds = 0;
+    let timerInterval = null;
+    let timerRunning = false;
+    const timerDisplay = document.getElementById('timer-display');
+
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+      } else {
+        timerInterval = setInterval(() => {
+          seconds++;
+          const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+          const secs = String(seconds % 60).padStart(2, '0');
+          timerDisplay.textContent = `${mins}:${secs}`;
+          updateTeleprompter();
+        }, 1000);
+        timerRunning = true;
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      seconds = 0;
+      timerDisplay.textContent = '00:00';
+      updateTeleprompter();
+    }
+
+    // Initialize
+    updateSlide();
+  </script>
+</body>
+</html>

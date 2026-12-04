@@ -1,0 +1,311 @@
+
+This chapter reports the results for each research question. All scores are mAP10 unless stated otherwise, computed with the main protocol of Section~\ref{sec:meth_eval}. Section~\ref{sec:res_summary} gives the answers in one table; the sections after it show the evidence behind each answer.
+
+\section{Results at a Glance}
+\label{sec:res_summary}
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Summary of the answers to the research questions]{Summary of the answers to the three research questions and the strength of the evidence behind each.}
+\label{tab:res_summary}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{7.6cm}>{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+Question & Answer & Evidence \\
+\midrule
+RQ1, data pitfalls & Video timing varies by half, tail video is missing in half of the halves, one match has a calibration defect, and the ball track leaks the next event. & Audit of all 20 halves \\
+\addlinespace
+RQ2, modality use & The fused model needs some video as general context, but takes the information about the current moment from the game state. & Remove and replace probes, player removal \\
+\addlinespace
+RQ3, relation encoding & A flat encoder of pair features is significantly worse than no relations; dropout brings it back to parity; learned attention is no different from no relations. & 9-match test, $p < 0.02$; dropout $p = 0.028$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{RQ1: Data Pitfalls}
+\label{sec:res_rq1}
+
+The audit of Section~\ref{sec:meth_audit} checked all 20 match halves of the ten matches. Figure~\ref{fig:res_audit} shows how often each timing problem occurred. The start offset of about one second appears in most halves but not all, so treating it as a fixed constant would have misaligned six halves. Missing tail video affects half of all halves.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch04_fig01.pdf}
+\caption[Timing defects across the 20 match halves]{Timing defects found by the audit across the 20 match halves of SoccerTrack v2. The start offset is not constant, and tail video is missing in half of the halves.}
+\label{fig:res_audit}
+\end{figure}
+
+Two further problems were structural. Match 132831 has two swapped calibration keypoints, a defect documented by the dataset maintainers (Figure~\ref{fig:intro_132831}), and was excluded entirely. The ball track is interpolated between annotated events, so near the end of a window it moves towards the next event; using it as an input would let a model read the answer from its input. After the cleaning rules, 44 of 9,972 windows were removed, all from four matches (Table~\ref{tab:matches}).
+
+\section{Main Benchmark}
+\label{sec:res_main}
+
+Table~\ref{tab:res_main} and Figure~\ref{fig:res_main} show the scores of the six models under 5-fold cross-validation. Every learned model scores about twice the statistical floor B0, so the task is learnable at this data size. The game-state-only model B2 has the highest mean mAP10, ahead of the video-only model B1 on four of five folds. This is the same ordering that player positions and video show for recognising football activities \cite{karki2025pixels}, now observed for anticipation, where the action lies after the observed window. Adding video to game state (B3) does not improve on B2, and neither relation model (B4, B5) improves on B3.
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Main benchmark results]{Main benchmark results over five folds (mean $\pm$ standard deviation). ``Folds ahead of B1'' counts the folds where the model beats the video-only model.}
+\label{tab:res_main}
+\begin{tabular}{lccc}
+\toprule
+Model & mAP10 & mAP9 & Folds ahead of B1 \\
+\midrule
+B0, floor & 0.0677 $\pm$ 0.0041 & 0.0752 $\pm$ 0.0045 & 0 of 5 \\
+B1, video & 0.1270 $\pm$ 0.0102 & 0.1395 $\pm$ 0.0110 & -- \\
+B2, game state & \textbf{0.1350} $\pm$ 0.0129 & 0.1429 $\pm$ 0.0067 & 4 of 5 \\
+B3, video + state & 0.1334 $\pm$ 0.0059 & \textbf{0.1439} $\pm$ 0.0062 & 4 of 5 \\
+B4, flat relations & 0.1258 $\pm$ 0.0107 & 0.1364 $\pm$ 0.0110 & 2 of 5 \\
+B5, attention relations & 0.1285 $\pm$ 0.0060 & 0.1402 $\pm$ 0.0065 & 2 of 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch04_fig02.pdf}
+\caption[Main benchmark mAP10 of the six models]{Mean mAP10 of the six models over five folds; error bars show one standard deviation. All learned models are about twice the floor B0, and the gaps among them are small compared with the spread across folds.}
+\label{fig:res_main}
+\end{figure}
+
+On mAP9, which leaves out the 27-event HEADER class, B3 is narrowly ahead of B2 (0.1439 against 0.1429). The order of these two models therefore depends on a single rare class. This is the reason mAP9 is reported next to mAP10.
+
+\subsection{Statistical Significance}
+
+With five folds, no comparison can reach $p < 0.05$ (Equation~\eqref{eq:pmin}), and after Holm correction every fold-level $p$-value is 1.0. To gain power, each model's predictions were also scored separately on each of the nine test matches. Figure~\ref{fig:res_forest} shows the mean difference and the 95\% bootstrap interval for all ten pairs. No pair is significant after Holm correction; the smallest raw $p$-value is 0.074, for B3 against B1. Two intervals exclude zero: game state alone and game state with video are both ahead of video alone. This supports the direction of the result without confirming it formally.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch04_fig03.pdf}
+\caption[Pairwise differences with bootstrap intervals]{Pairwise differences in mAP10 across the nine test matches, with 95\% paired bootstrap intervals (10,000 repetitions). Only B2 $-$ B1 and B3 $-$ B1 have intervals that stay above zero.}
+\label{fig:res_forest}
+\end{figure}
+
+\subsection{Cross-Check with the Official Scorer}
+
+Table~\ref{tab:res_official} repeats the comparison with the official SoccerNet evaluation code, reported as a labelled reference. Both scorers put B2 first. Below that the order changes with the scorer and with how folds are combined, so no ranking among B1, B3, B4 and B5 should be read as stable.
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Main protocol compared with the official scorer]{mAP10 under our main protocol and under the official SoccerNet scorer, as a mean over folds and pooled over all test windows.}
+\label{tab:res_official}
+\begin{tabular}{lccc}
+\toprule
+Model & Main protocol & Official, fold mean & Official, pooled \\
+\midrule
+B1, video & 0.1270 & 0.1323 & 0.1258 \\
+B2, game state & \textbf{0.1350} & \textbf{0.1457} & \textbf{0.1432} \\
+B3, video + state & 0.1334 & 0.1435 & 0.1317 \\
+B4, flat relations & 0.1258 & 0.1389 & 0.1331 \\
+B5, attention relations & 0.1285 & 0.1411 & 0.1293 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{RQ2: What the Fused Model Uses}
+\label{sec:res_rq2}
+
+Figure~\ref{fig:res_probe_b3} shows the two probes on the fused model B3. Removing the video costs 15.6\% of mAP10, so the model does need video. Replacing the video with that of a nearby window costs only 0.8\%, so it barely uses what the video shows about the current moment. The game state behaves the other way: replacing it costs 14.3\%, almost twice as much as removing it. A wrong but realistic game state misleads the model, which shows that it relies on the specific moment the game state describes.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch04_fig04.pdf}
+\caption[Remove and replace probes on the fused model]{Remove and replace probes on the fused model B3. The model needs video to be present but barely notices when it comes from another moment; replacing the game state costs almost as much as removing the video.}
+\label{fig:res_probe_b3}
+\end{figure}
+
+Table~\ref{tab:res_probes} gives the probes for all models. Two points need care. First, removing an input is not the same as never having it: the decoder's learned queries still encode general class and timing patterns, which is why even B1 keeps most of its score with the video removed. Second, B4 barely reacts when its video is removed ($-0.3\%$), which suggests that its relation branch dominates its fused representation.
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Probe results for all models]{Change in mAP10 (\%) when an input is removed or replaced at test time. A dash means the model does not have that input. All probes use the main-run models.}
+\label{tab:res_probes}
+\begin{tabular}{lcccc}
+\toprule
+Model & Remove state & Remove video & Replace state & Replace video \\
+\midrule
+B1, video & -- & $-4.5$ & -- & -- \\
+B2, game state & $-9.8$ & -- & -- & -- \\
+B3, video + state & $-7.5$ & $-15.6$ & $-14.3$ & $-0.8$ \\
+B4, flat relations & $-4.7$ & $-0.3$ & $-10.7$ & $-0.1$ \\
+B5, attention relations & $-5.5$ & $-9.4$ & $-12.8$ & $+1.6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The replacement result for B4 and B5 was repeated with five random seeds, this time swapping inputs across the whole test set rather than within a batch. Replacing the game state cost B4 0.0171 and B5 0.0269 mAP10 on average, with every seed negative. Replacing the video cost B4 0.0000 and B5 0.0008, which is indistinguishable from zero. The single-seed $+1.6\%$ for B5 in Table~\ref{tab:res_probes} is therefore noise.
+
+\subsection{Removing Players Step by Step}
+
+Figure~\ref{fig:res_dose} shows what happens when an increasing share of the players is removed from the game state. B2 and B3 stay roughly level up to half of the players and then fall. B1, which never reads the game state, stays exactly flat, which confirms that the probe changes only the game state. The graded fall shows that the models use the content of the game state, not merely whether it is present.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch04_fig05.pdf}
+\caption[Effect of removing players from the game state]{Effect of removing a growing share of players from the game state. Models that use the game state lose accuracy gradually; the video-only control does not change.}
+\label{fig:res_dose}
+\end{figure}
+
+\section{RQ3: Relation Encoding}
+\label{sec:res_rq3}
+
+On five folds, neither relation model improves on B3 (Table~\ref{tab:res_main}), but five folds cannot show significance. B3, B4 and B5 were therefore retrained and compared on nine leave-one-match-out folds, each holding out one match, all with the same input normalization (Section~\ref{sec:res_run2}). Table~\ref{tab:res_lomo} gives the score on each held-out match, and Table~\ref{tab:res_lomo_tests} gives the paired tests.
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Nine-match results for the relation models]{mAP10 on each held-out match in the 9-fold experiment. ``B4 + dropout'' is the flat relation model with dropout of 0.4 on its relation branch.}
+\label{tab:res_lomo}
+\begin{tabular}{lcccc}
+\toprule
+Held-out match & B3, no relations & B4, flat & B5, attention & B4 + dropout \\
+\midrule
+117092 & 0.1188 & 0.1131 & 0.1238 & 0.1401 \\
+117093 & 0.1418 & 0.1440 & 0.1602 & 0.1597 \\
+118575 & 0.1350 & 0.1266 & 0.1405 & 0.1055 \\
+118576 & 0.1290 & 0.1237 & 0.1326 & 0.1375 \\
+118577 & 0.1284 & 0.0962 & 0.1407 & 0.1147 \\
+118578 & 0.1458 & 0.1196 & 0.1304 & 0.1264 \\
+128057 & 0.1345 & 0.1146 & 0.1307 & 0.1397 \\
+128058 & 0.1491 & 0.1515 & 0.1467 & 0.1604 \\
+132877 & 0.1299 & 0.1164 & 0.1629 & 0.1523 \\
+\midrule
+Mean & 0.1347 & 0.1229 & \textbf{0.1409} & 0.1374 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Paired tests in the nine-match experiment]{Paired tests over the nine held-out matches. Significant results at $p < 0.05$ are in bold.}
+\label{tab:res_lomo_tests}
+\begin{tabular}{lcccc}
+\toprule
+Comparison & Mean difference & Matches ahead & $t$-test $p$ & Wilcoxon $p$ \\
+\midrule
+B3 minus B4 & $+0.0118$ & 7 of 9 & \textbf{0.019} & \textbf{0.020} \\
+B5 minus B4 & $+0.0181$ & 8 of 9 & \textbf{0.012} & \textbf{0.008} \\
+B5 minus B3 & $+0.0062$ & 6 of 9 & 0.216 & 0.203 \\
+B4 + dropout minus B4 & $+0.0145$ & 8 of 9 & \textbf{0.028} & 0.055 \\
+B4 + dropout minus B3 & $+0.0027$ & 6 of 9 & 0.684 & 0.734 \\
+B4 + dropout minus B5 & $-0.0036$ & 4 of 9 & 0.558 & 0.820 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The flat encoder B4 is significantly worse than both the no-relation model and the attention encoder, under both tests. This holds even though B4 receives more information than B5, namely team membership. The attention encoder does not differ significantly from using no relations at all. Recognition work on football shows the same sensitivity to encoding: role-based graph edges outperform fully connected and distance-based ones \cite{karki2025pixels}. In both settings, how relations are encoded changes the result.
+
+Figure~\ref{fig:res_dropout} shows the effect of dropout on the flat encoder match by match. With dropout, B4 improves on eight of the nine matches and reaches the level of B3 and B5, but not above them. The $t$-test is significant ($p = 0.028$), while the exact Wilcoxon test is borderline ($p = 0.055$). The dropout rate of 0.4 was chosen on fold 0 of the 5-fold split, whose test matches 117092 and 118576 are two of these nine. On the other seven matches, dropout still improves B4 on six.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch04_fig06.pdf}
+\caption[Effect of relation-branch dropout on each held-out match]{Flat relation model with and without dropout on each held-out match. Dropout lifts B4 on eight of nine matches, close to the mean level of B3 and B5.}
+\label{fig:res_dropout}
+\end{figure}
+
+\subsection{Effect of Relations per Action Class}
+
+Overall scores hide differences between classes. Table~\ref{tab:res_class} shows the change in average precision when relations are added to B3, for the three classes where the two scorers agree or clearly disagree. Relations help DRIVE and PLAYER SUCCESSFUL TACKLE under both scorers. A plausible reason, not tested here, is that both actions depend on where one player is relative to another. For PASS the sign depends on the scorer, so no claim about PASS is made.
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Per-class change in AP when relations are added]{Change in average precision from B3 when relations are added, under both scorers (B4 / B5).}
+\label{tab:res_class}
+\begin{tabular}{lcc}
+\toprule
+Class & Main protocol & Official scorer, pooled \\
+\midrule
+DRIVE & $+0.024$ / $+0.027$ & $+0.053$ / $+0.032$ \\
+PLAYER SUCCESSFUL TACKLE & $+0.009$ / $+0.007$ & $+0.004$ / $+0.003$ \\
+PASS & $-0.025$ / $-0.052$ & $+0.030$ / $-0.032$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Robustness Checks}
+\label{sec:res_robust}
+
+\subsection{Second Training Run}
+\label{sec:res_run2}
+
+The models were trained twice. The first run, used throughout this chapter as the main run, fed raw positions, velocities and relation values into the network with no normalization, so inputs with large values could dominate the fused representation. The second run fixed two things at once. First, every game-state and relation input was z-score normalized with statistics computed from the training matches of each fold only. Second, the video features were re-extracted as one unified 5\,fps set made with a single code version. B2 to B5 were retrained under the same folds and settings; B1 has no game-state input and was not retrained.
+
+Table~\ref{tab:res_retrain} and Figure~\ref{fig:res_runs} compare the two runs. The order of the four models is the same in both, B2 $>$ B3 $>$ B5 $>$ B4, and every change is smaller than the spread across folds in the main run. B2 gains the most ($+0.0102$), and B4 and B5 end slightly lower than before, so fixing the input scale did not make either relation model overtake B3.
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Per-fold results of the two training runs]{mAP10 per fold in the second run (normalized inputs, unified 5\,fps video features), with the mean of both runs.}
+\label{tab:res_retrain}
+\begin{tabular}{lccccccc}
+\toprule
+Model & Fold 0 & Fold 1 & Fold 2 & Fold 3 & Fold 4 & Run 2 mean & Run 1 mean \\
+\midrule
+B2 & 0.1260 & 0.1353 & 0.1503 & 0.1350 & 0.1795 & \textbf{0.1452} & 0.1350 \\
+B3 & 0.1324 & 0.1299 & 0.1336 & 0.1277 & 0.1363 & 0.1320 & 0.1334 \\
+B4 & 0.1131 & 0.1145 & 0.1242 & 0.1139 & 0.1365 & 0.1204 & 0.1258 \\
+B5 & 0.1204 & 0.1159 & 0.1262 & 0.1318 & 0.1396 & 0.1268 & 0.1285 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch04_fig07.pdf}
+\caption[Mean mAP10 in the two training runs]{Mean mAP10 of B2 to B5 in the two training runs. The ranking is unchanged; only B2 gains noticeably.}
+\label{fig:res_runs}
+\end{figure}
+
+What did change is how much each branch contributes to the fused representation, measured as the share of each branch's weighted output (Table~\ref{tab:res_share}). In the first run the relation branch of B4 carried 72\% of the fused signal while video carried 6\%; after normalization the three branches are much closer. For B5 the shift went the other way, and its relation share rose to a majority. The two relation models therefore reacted in opposite directions to the same fix, while their scores barely moved. Why this happens was not isolated, so no causal claim is made.
+
+\begin{table}[htbp]
+\centering
+\setstretch{1}
+\caption[Branch contribution shares in the two runs]{Share of the fused representation contributed by each branch, first run to second run. First-run values come from an earlier diagnostic and were not re-derived.}
+\label{tab:res_share}
+\begin{tabular}{lccc}
+\toprule
+Model & Video & Game state & Relations \\
+\midrule
+B4, flat relations & 0.060 $\rightarrow$ 0.442 & 0.221 $\rightarrow$ 0.162 & 0.719 $\rightarrow$ 0.396 \\
+B5, attention relations & 0.361 $\rightarrow$ 0.301 & 0.431 $\rightarrow$ 0.111 & 0.208 $\rightarrow$ 0.588 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The probes of Section~\ref{sec:res_rq2} use the first-run models. The 9-match relation experiment of Section~\ref{sec:res_rq3} uses normalized inputs, so its conclusions about B4 do not depend on the scale problem of the first run.
+
+\subsection{Amount of Training Data}
+
+Figure~\ref{fig:res_data} shows B3 trained on 25, 50, 75 and 100\% of the training matches. The score is still rising between 75\% and 100\%, which suggests the models are not saturated. A second B3 run differed from the first by up to 0.009 on a single fold, so the small steps in this curve are within run-to-run noise; only the overall upward trend should be read. Gaps between models may change with more data.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch04_fig08.pdf}
+\caption[Score of the fused model against training data size]{Score of the fused model B3 against the share of training matches. The curve has not flattened at 100\%.}
+\label{fig:res_data}
+\end{figure}
+
+\subsection{Where the Errors Are}
+
+PASS and DRIVE account for most of the targets, so they dominate the scores. Figure~\ref{fig:res_errors} shows how often each model correctly detects and classifies them at an adaptive confidence threshold. DRIVE is found correctly 82 to 85\% of the time by every model, while PASS is found correctly only 18 to 24\% of the time. Between 60 and 69\% of PASS events are detected at the right time but given the wrong class, rather than missed. In the ground truth, a PASS is followed by a DRIVE within two seconds 63.8\% of the time, so the two actions sit very close together, which makes them easy to confuse.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch04_fig09.pdf}
+\caption[Detection rate for DRIVE and PASS]{Share of DRIVE and PASS events that each model detects with the right class, pooled over the five folds at an adaptive confidence threshold. PASS is mostly confused with other classes rather than missed.}
+\label{fig:res_errors}
+\end{figure}

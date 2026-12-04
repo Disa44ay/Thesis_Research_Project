@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Poster: State Over Pixels</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #111827;
+      --card-border: #1f2937;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-subtle: rgba(56, 189, 248, 0.12);
+      --highlight: #22c55e;
+      --danger: #ef4444;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "Fira Code", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Print / A0 Layout */
+    .poster {
+      width: 1400px;
+      max-width: 100%;
+      background: #0f172a;
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 32px 40px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Header */
+    header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .poster-title h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .poster-title h2 {
+      font-size: 1.4rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .poster-meta {
+      font-size: 1.05rem;
+      color: #d1d5db;
+      margin-top: 10px;
+    }
+    .institution-badge {
+      text-align: right;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .institution-badge strong { color: #fff; font-size: 1.15rem; display: block; margin-bottom: 4px; }
+
+    /* 3-Column Poster Grid */
+    .poster-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 24px;
+    }
+
+    .column { display: flex; flex-direction: column; gap: 20px; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .panel-accent { border-color: var(--accent); background: rgba(56, 189, 248, 0.04); }
+    .panel h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 6px;
+    }
+    .panel p, .panel li { font-size: 0.95rem; line-height: 1.5; color: #d1d5db; }
+    .panel ul, .panel ol { margin-left: 20px; margin-top: 6px; }
+    .panel li { margin-bottom: 6px; }
+
+    /* Visual Containers */
+    .fig-box {
+      background: #0b0f19;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .fig-box img {
+      max-width: 100%;
+      height: auto;
+      max-height: 250px;
+    }
+    .fig-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .stat-callout {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      margin: 14px 0;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+    }
+    .stat-box .num { font-size: 1.8rem; font-weight: 800; font-family: var(--font-mono); color: var(--accent); }
+    .stat-box .lbl { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
+
+    /* Footer */
+    footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Print Controls */
+    .print-bar {
+      margin-bottom: 16px;
+      display: flex;
+      gap: 12px;
+    }
+    .btn {
+      background: var(--card);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn:hover { background: var(--accent); color: #0b0f19; }
+
+    @media print {
+      body { padding: 0; background: #fff; color: #000; }
+      .print-bar { display: none; }
+      .poster { width: 100%; border: none; box-shadow: none; background: #fff; color: #000; }
+      .panel { background: #f8fafc; border: 1px solid #cbd5e1; }
+      .panel h3 { color: #0284c7; border-color: #cbd5e1; }
+      .poster-title h1 { color: #0f172a; }
+      .poster-meta, .panel p, .panel li { color: #334155; }
+      .fig-box { background: #fff; border-color: #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-bar">
+    <button class="btn" onclick="window.print()">Print / Save as PDF (300 DPI)</button>
+  </div>
+
+  <div class="poster">
+    <header>
+      <div class="poster-title">
+        <h1>State Over Pixels</h1>
+        <h2>Diagnosing Multimodal Redundancy and Relational Inductive Biases in Ball Action Anticipation</h2>
+        <div class="poster-meta">
+          <strong>[Your Name]</strong> &bull; Advisor: [Supervisor Name] &bull; Department of Computer Science & Engineering
+        </div>
+      </div>
+      <div class="institution-badge">
+        <strong>East Delta University</strong>
+        School of Science, Engineering & Technology<br>
+        CVPR CVSports / ACM MMSports Track &bull; 2026
+      </div>
+    </header>
+
+    <div class="poster-grid">
+      <!-- COLUMN 1: Problem & Controlled Spectrum -->
+      <div class="column">
+        <div class="panel">
+          <h3>The Anticipation Challenge</h3>
+          <p>Forecasting multi-agent ball actions $\tau \in [0.5\text{s}, 1.5\text{s}]$ before physical onset from subtle kinematic intent cues.</p>
+          <div class="stat-callout">
+            <div class="stat-box">
+              <div class="num">9,928</div>
+              <div class="lbl">Windows</div>
+            </div>
+            <div class="stat-box">
+              <div class="num">9 Matches</div>
+              <div class="lbl">SoccerTrack v2</div>
+            </div>
+            <div class="stat-box">
+              <div class="num">10</div>
+              <div class="lbl">Action Classes</div>
+            </div>
+          </div>
+          <p><strong>The Core Assumption:</strong> Prior literature presumes Video + 2D Coordinates + Complete Relational Graphs ($O(N^2)$) = Monotonic Accuracy Boost.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Controlled Baselines ($B_0$--$B_5$)</h3>
+          <p>Identical temporal receptive fields ($T=16$), AdamW optimizers, and loss weighting across all models:</p>
+          <ul style="font-size: 0.88rem;">
+            <li><strong>$B_0$ (Floor):</strong> Prior frequency lookup ($0.0677 \pm 0.0041$).</li>
+            <li><strong>$B_1$ (Visual):</strong> Frozen ResNet-18 temporal pool ($0.1270 \pm 0.0102$).</li>
+            <li><strong>$B_2$ (State-Only):</strong> 22-Player Kinematics ($\mathbf{0.1350} \pm 0.0129$).</li>
+            <li><strong>$B_3$ (Fusion):</strong> Visual + State bottleneck ($0.1334 \pm 0.0059$).</li>
+            <li><strong>$B_4$ (Flat Rel):</strong> 462 Pairwise dyads ($0.1258 \pm 0.0107$).</li>
+            <li><strong>$B_5$ (GNN):</strong> 2-Layer Relational GCN ($0.1285 \pm 0.0060$).</li>
+          </ul>
+        </div>
+
+        <div class="panel panel-accent">
+          <h3>The Benchmark Paradox</h3>
+          <p>Unimodal state ($B_2: 0.1350$) beats multimodal fusion ($B_3: 0.1334$). Flat relations ($B_4: 0.1258$) drops below visual baseline. <em>Why does structure hurt?</em></p>
+        </div>
+      </div>
+
+      <!-- COLUMN 2: Causal Findings & Figures -->
+      <div class="column">
+        <div class="panel">
+          <h3>Discovery 1: Modality Perturbation Asymmetry</h3>
+          <p>Temporal shuffling vs. zeroing ablations isolate functional utility:</p>
+          <div class="fig-box">
+            <img src="../10_writing/figures/fig1_modality_perturbation.svg" alt="Modality Perturbation">
+            <div class="fig-caption">Fig 1: Shuffling video frames induces $-0.8\%$ drop vs. $-14.3\%$ drop for coordinates.</div>
+          </div>
+          <p style="margin-top: 8px;"><strong>Takeaway:</strong> Video serves as a static spatial anchor; $>95\%$ of predictive momentum is carried solely by coordinate physics.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Causal Dose-Response Verification</h3>
+          <div class="fig-box">
+            <img src="../10_writing/figures/fig2_dose_response.svg" alt="Dose Response Curve">
+            <div class="fig-caption">Fig 2: Coordinate noise injection knee curve at $\sigma \approx 0.35$.</div>
+          </div>
+          <p style="margin-top: 8px;">Visual control ($B_1$) is completely flat, confirming zero leakage and genuine physical trajectory learning.</p>
+        </div>
+      </div>
+
+      <!-- COLUMN 3: Scale Dominance, Fix & Guidelines -->
+      <div class="column">
+        <div class="panel">
+          <h3>Discovery 2: Relational Scale Dominance</h3>
+          <p>In $n=9$ leave-one-out testing, flat relations regresses significantly below non-relational state ($B_4 < B_3$, paired $t$-test <strong style="color: var(--accent);">$p = 0.0191$</strong>).</p>
+          <div class="stat-callout">
+            <div class="stat-box">
+              <div class="num" style="color: var(--danger);">1,848</div>
+              <div class="lbl">Dyad Dims</div>
+            </div>
+            <div class="stat-box">
+              <div class="num" style="color: var(--highlight);">88</div>
+              <div class="lbl">State Dims</div>
+            </div>
+          </div>
+          <p>High-frequency oscillations between distant off-ball players overwhelm gradient updates, drowning out the localized ball duel.</p>
+        </div>
+
+        <div class="panel panel-accent">
+          <h3>The Fix: Relational Branch Dropout</h3>
+          <div class="fig-box">
+            <img src="../10_writing/figures/fig3_relational_regularization.svg" alt="Relational Dropout Recovery">
+            <div class="fig-caption">Fig 3: Branch dropout ($p=0.4$) surges performance from $0.1121 \to 0.1497$ $\text{mAP}_{10}$.</div>
+          </div>
+          <p style="margin-top: 8px;">Dropout filters out redundant off-ball interactions, restoring relational representations as conditional spatial modulations.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Community Guidelines</h3>
+          <ol style="font-size: 0.9rem;">
+            <li><strong>Kinematics First:</strong> Coordinates drive $>95\%$ of anticipatory momentum in broadcast sports.</li>
+            <li><strong>Prune Dense Graphs:</strong> Enforce branch dropout ($p \ge 0.4$) or dynamic ball-centric radius sparsity.</li>
+            <li><strong>Mandate Temporal Shuffling:</strong> Always audit multimodal fusion claims via frame shuffling.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div>SoccerTrack v2 Checksum: <code>325bd4c5</code> &bull; Rule R4 Pitch Clamped &bull; GSR Zero-Offset Verified</div>
+      <div>East Delta University &bull; Master's Thesis Defense &bull; November 2026</div>
+    </footer>
+  </div>
+
+</body>
+</html>

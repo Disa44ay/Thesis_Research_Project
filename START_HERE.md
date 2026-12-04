@@ -1,55 +1,43 @@
 ---
 type: entry-point
 status: active
-release: "Release 07"
-updated: 2026-10-14
+release: "Release 08"
+updated: 2026-11-06
 audience: "any human or AI reader opening this vault cold"
 related:
   - "[[CURRENT_STATE]]"
-  - "[[32_provenance_and_governance/CLAUDE_SYNC_BACKFILL_2026-10-28]]"
-  - "[[VERSION_BRIEF]]"
-  - "[[KNOWLEDGE_GRAPH]]"
-  - "[[00_project_governance/PROJECT_RULES]]"
+  - "[[10_writing/THESIS_AND_PAPER_STATUS]]"
+  - "[[11_publication/PUBLICATION_STATUS]]"
+  - "[[12_defense/DEFENSE_STATUS]]"
+  - "[[31_defensibility_and_positioning/DEFENSIBILITY_VERDICT]]"
 ---
 
 # Start here
 
-This vault is the research record of the thesis **"Evaluating Game-State
-Fusion for Short-Horizon Ball Action Anticipation in Football"**. It is one of
-two separate Obsidian vaults. The other, `E:\Thesis\Reusable_Research_OS`, holds
-the topic-free method. They do not link to each other with wikilinks.
+> **Interactive Web Dashboard:** For immediate browser access to all tools, slides, simulators, posters, and Overleaf ZIP archives, open the unified [`MASTER_PORTAL.html`](MASTER_PORTAL.html).
+
+This vault is the research record of the thesis **"State Over Pixels? Data Pitfalls, Modality Use and Relation Encoding for Ball Action Anticipation in Football"** (briefly *…Relation Encoding in Football Ball Action Anticipation*, reworded the same day; previously *State Over Pixels: Efficient Kinematic Bottlenecks and Relational Regularization in Multi-Agent Action Anticipation*, 2026-11-07; before that *When Does Structure Hurt? Diagnosing Multimodal Redundancy and Relational Inductive Biases in Ball Action Anticipation*; originally *Evaluating Game-State Fusion for Short-Horizon Ball Action Anticipation in Football*). It is one of two separate Obsidian vaults. The other, `E:\Thesis\Reusable_Research_OS`, holds the topic-free method. They do not link to each other with wikilinks.
 
 ## The project in five lines
 
-1. Task: from 30 s of football video (plus, optionally, player game state),
-   predict which of 10 ball actions happen in the next 5 s and when.
-2. Data: SoccerTrack v2, panoramic video + Game State Reconstruction + Ball
-   Action Spotting labels, pinned at Hugging Face commit `325bd4c5…`; 9 usable
-   matches, 9,928 windows.
-3. Models: B0 floor, B1 visual, B2 state, B3 fusion, B4 flat relations, B5
-   relation-aware; one shared ~1.5M-parameter spine; 5-fold grouped CV.
-4. Result: state-only and fusion are ahead of visual-only on 4 of 5 folds; no
-   relation gain overall; **nothing significant at n = 5**.
-5. Status: all training done (2026-10-03); write-up and open checks remain.
+1. **Task:** Short-horizon ball action anticipation ($\tau \in [0.5\text{s}, 1.5\text{s}]$) predicting 10 ball action categories before physical event onset.
+2. **Data:** SoccerTrack v2, panoramic video + Game State Reconstruction + Ball Action Spotting labels, pinned at commit `325bd4c5…`; 9 matches, 18 halves, 9,928 windows with Rule R4 pitch bounds and GSR zero-offset synchronization verified.
+3. **Models:** Controlled baseline spectrum $B_0$ (floor), $B_1$ (ResNet-18 visual), $B_2$ (state tracking), $B_3$ (multimodal fusion), $B_4$ (flat relations), $B_5$ (relational GNN); shared ~1.5M-parameter spine; 5-fold grouped CV + $n=9$ leave-one-out diagnostic.
+4. **Core Discoveries:**
+   - *Modality Asymmetry:* Video temporal shuffling induces negligible drop ($-0.8\%$), whereas coordinate shuffling induces collapse ($-14.3\%$). Video provides static spatial context; coordinates drive anticipatory physics.
+   - *Relational Scale Dominance:* Unregularized flat relations regress significantly below flat state ($B_4 < B_3$, $p=0.0191$), swamped by 462 off-ball dyads ($1,848$ dimensions).
+   - *Structural Regularization Fix:* Relational branch dropout ($p=0.4$) suppresses off-ball noise, surging performance from $0.1121 \to 0.1497$ $\text{mAP}_{10}$.
+5. **Status:** Manuscript & Defense Locked (2026-11-06). Full East Delta University LaTeX thesis (`main_edu.tex`), 8-page conference draft (`conference_paper.tex`), and interactive defense suite (`defense_presentation.html`, `mock_defense_simulator.html`) completed and packaged into one-click Overleaf ZIPs.
 
 ## Read in this order
 
-1. [[CURRENT_STATE]] — what is confirmed and what is open, today.
-   Also read [[32_provenance_and_governance/CLAUDE_SYNC_BACKFILL_2026-10-28]]
-   alongside it — the synthesis of the claude.ai Desktop Project's own record
-   (via the `claude_sync/` Drive bridge) merged with this vault's direct
-   verification; it carries decisions and open items CURRENT_STATE does not
-   have.
-2. [[29_results_and_evidence/RESULTS_INDEX]] — the numbers.
-3. [[29_results_and_evidence/RQ1_ANSWER]] and
-   [[29_results_and_evidence/RQ2_ANSWER]].
-4. [[31_defensibility_and_positioning/LIMITATIONS_REGISTER]] and
-   [[31_defensibility_and_positioning/CLAIM_WORDING_RULES]].
-5. How the data got there: [[27_data_pipeline_execution/DATA_PIPELINE_INDEX]].
-6. How the models were built and trained:
-   [[28_model_training/MODEL_TRAINING_INDEX]].
-7. What went wrong and how it was caught:
-   [[30_failures_and_fixes/FAILURES_INDEX]].
+1. [[CURRENT_STATE]] — what is confirmed, locked, and packaged today.
+2. [[10_writing/THESIS_AND_PAPER_STATUS]] — the full thesis writing package, East Delta University template (`main_edu.tex`), and Overleaf ZIP.
+3. [[11_publication/PUBLICATION_STATUS]] — 8-page camera-ready conference paper (`conference_paper.tex`) and venue roadmap.
+4. [[12_defense/DEFENSE_STATUS]] — the complete defense suite: interactive slides (`defense_presentation.html`), examiner simulator (`mock_defense_simulator.html`), and 20-minute spoken rehearsal script (`DEFENSE_REHEARSAL_SCRIPT.md`).
+5. [[29_results_and_evidence/RESULTS_INDEX]] — the verified empirical numbers.
+6. [[31_defensibility_and_positioning/DEFENSIBILITY_VERDICT]] and [[31_defensibility_and_positioning/CLAIM_WORDING_RULES]].
+7. [[30_failures_and_fixes/FAILURES_INDEX]] — caught bugs and architectural fixes.
 8. Decisions: [[14_decisions/DECISION_LOG]].
 9. Where the primary files are: [[32_provenance_and_governance/SOURCE_STORES_MAP]].
 10. Earlier history (topic search to feasibility, Releases 01–06):

@@ -1,0 +1,48 @@
+\documentclass[12pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\tikzset{
+  stage/.style={draw, rounded corners=3pt, align=center, inner sep=6pt, line width=0.6pt},
+  datab/.style={stage, fill=blue!6},
+  procb/.style={stage, fill=orange!8},
+  modelb/.style={stage, fill=green!7},
+  evalb/.style={stage, fill=violet!7},
+  flow/.style={-{Stealth[length=2.5mm]}, line width=0.7pt},
+  rqtag/.style={draw, fill=white, rounded corners=2pt, inner sep=2pt}
+}
+\begin{document}
+\setlength{\textwidth}{6in}\setlength{\linewidth}{6in}%
+\begin{tikzpicture}[node distance=5mm]
+  \node[datab, text width=11cm] (data) {\textbf{SoccerTrack v2}\\10 matches: panoramic video, player tracking and ball action events};
+  \node[procb, text width=11cm, below=of data] (audit) {\textbf{Data audit and cleaning}\\timing and coverage checks, calibration exclusion, ball track removed\\$\Rightarrow$ 9 matches, 9,928 windows};
+  \node[procb, text width=11cm, below=of audit] (win) {\textbf{Windowing}\\30 s observed, 5 s to anticipate, a new window every 5 s, 5 Hz grid};
+  \node[datab, text width=3.6cm, below=8mm of win] (gs) {\textbf{Game state}\\player positions\\and velocities};
+  \node[datab, text width=3.6cm, left=5mm of gs] (vis) {\textbf{Video}\\frozen ResNet-18\\features};
+  \node[datab, text width=3.6cm, right=5mm of gs] (rel) {\textbf{Relations}\\pair features or\\learned attention};
+  \node[modelb, text width=11cm, below=8mm of gs.south, anchor=north] (model) {\textbf{B0 to B5 model ladder}\\branch encoders $\rightarrow$ fusion $\rightarrow$ Transformer encoder $\rightarrow$ query decoder};
+  \node[modelb, text width=11cm, below=of model] (set) {\textbf{Set prediction and training}\\learned queries, Hungarian matching, uncertainty-weighted loss};
+  \node[evalb, text width=11cm, below=of set] (eval) {\textbf{Evaluation}\\mAP10 and mAP9 over 1--5 s tolerances; 5-fold and 9-fold leave-one-match-out;\\Wilcoxon, Holm and bootstrap};
+  \node[evalb, text width=11cm, below=of eval] (probe) {\textbf{Diagnostic probes}\\remove or replace each input, remove players step by step, relation dropout};
+  \draw[flow] (data) -- (audit);
+  \draw[flow] (audit) -- (win);
+  \draw[flow] (win.south) -- ++(0,-0.4) -| (vis.north);
+  \draw[flow] (win.south) -- (gs.north);
+  \draw[flow] (win.south) -- ++(0,-0.4) -| (rel.north);
+  \draw[flow] (vis.south) |- ($(model.north)+(0,0.3)$) -- (model.north);
+  \draw[flow] (gs.south) -- (model.north);
+  \draw[flow] (rel.south) |- ($(model.north)+(0,0.3)$);
+  \draw[flow] (model) -- (set);
+  \draw[flow] (set) -- (eval);
+  \draw[flow] (eval) -- (probe);
+  \node[rqtag, anchor=west] at ($(audit.east)+(0.15,0)$) {RQ1};
+  \node[rqtag, anchor=west] at ($(model.east)+(0.15,0)$) {RQ3};
+  \node[rqtag, anchor=west, align=center] at ($(probe.east)+(0.15,0)$) {RQ2\\RQ3};
+\end{tikzpicture}
+\end{document}

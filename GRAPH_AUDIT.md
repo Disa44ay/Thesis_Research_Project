@@ -198,6 +198,28 @@ Duplicate-stem check: unchanged (`CURRENT_STATE`, pre-existing).
 
 Validation status: PASS with the 9 known exceptions (`04_literature/RELATED_WORK_MATRIX.md`, carried over unchanged from Release 05 and Release 07).
 
-# Graph Audit — v0.10.0 packaging note (2026-12-04)
+---
 
-Tracked files at packaging: 438. Original commits attached since the previous release: 28. Wikilinks were not re-audited during packaging.
+# Graph Audit — Release 11 Addition (2026-11-07)
+
+**Audit Scope:** Full audit of `KNOWLEDGE_GRAPH.md` following the integration of the Release 11 Spine (Diagnostic Reframing, Overleaf LaTeX Architecture, and Master Defense Bridge).
+
+| Check | Release 08 | Release 11 (Current) |
+|---|---|---|
+| Wikilinks inspected in Knowledge Graph | 107 | 127 |
+| Unresolved wikilinks in Knowledge Graph | 0 | 0 |
+| New Release 11 Hubs & Bridges linked | — | 14 (all resolve to disk) |
+| LaTeX Overleaf Monograph target files verified | — | 7 (`main_edu.tex`, sections 01–06) |
+| Cross-workspace file links verified | — | 5 (`Work/` walkthroughs, guides, PDFs) |
+
+### Key Integrity Verifications in Release 11:
+1. **Decision Links:** Direct resolution to [[14_decisions/2026-09-24 - D6 Ten Class Primary Nine Class Secondary]] (dual-metric protocol) and [[14_decisions/2026-10-23 - Apply Z-Score Normalization To State And Relation Inputs]].
+2. **Experimental Proof Links:** Direct resolution to [[29_results_and_evidence/B0_B5_MAIN_PROTOCOL_RESULTS]], [[29_results_and_evidence/B2_B5_RETRAIN_2026-11-01]], and [[29_results_and_evidence/MATCH_LEVEL_SIGNIFICANCE_N9]].
+3. **Overleaf Package Assets:** Direct resolution to `Thesis_Project/10_writing/EDU_Thesis_Overleaf_Package.zip`, `main_edu.tex`, and 6 modular chapter `.tex` files.
+4. **Defense Bridges:** Direct resolution to [[12_defense/DEFENSE_COCKPIT_CHEAT_SHEET]], [[12_defense/DEFENSE_SLIDES_BLUEPRINT]], and [[12_defense/EXAMINER_QA_PLAYBOOK]].
+
+Validation status: **100% PASS (0 broken links).**
+
+# Graph Audit — v0.11.0 packaging note (2026-12-04)
+
+Tracked files at packaging: 590. Original commits attached since the previous release: 11. Wikilinks were not re-audited during packaging.

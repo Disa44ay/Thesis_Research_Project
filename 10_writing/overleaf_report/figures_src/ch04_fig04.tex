@@ -1,0 +1,29 @@
+\documentclass[12pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\setlength{\textwidth}{6in}\setlength{\linewidth}{6in}%
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=0.7\linewidth, height=6.5cm,
+  ymin=-17, ymax=0, ylabel={Change in mAP10 (\%)},
+  symbolic x coords={Video,Game state}, xtick=data,
+  bar width=24pt, enlarge x limits=0.5,
+  legend style={at={(0.5,-0.18)}, anchor=north, legend columns=2, draw=none},
+  nodes near coords, nodes near coords style={anchor=north, /pgf/number format/fixed, /pgf/number format/precision=1},
+  axis x line*=top, axis y line*=left,
+]
+\addplot[fill=red!45, draw=red!70!black] coordinates {(Video,-15.6) (Game state,-7.5)};
+\addplot[fill=blue!40, draw=blue!70!black] coordinates {(Video,-0.8) (Game state,-14.3)};
+\legend{Removed, Replaced with a nearby window's input}
+\end{axis}
+\end{tikzpicture}
+\end{document}

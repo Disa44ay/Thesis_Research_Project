@@ -1,0 +1,31 @@
+\documentclass[12pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\setlength{\textwidth}{6in}\setlength{\linewidth}{6in}%
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=0.8\linewidth, height=6cm,
+  ymin=0.11, ymax=0.15, ylabel={Mean mAP10},
+  symbolic x coords={B2,B3,B4,B5}, xtick=data,
+  bar width=14pt, enlarge x limits=0.18,
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3},
+  scaled y ticks=false,
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, draw=none},
+  axis x line*=bottom, axis y line*=left,
+  grid=major, grid style={gray!20}, xmajorgrids=false,
+]
+\addplot[fill=gray!45, draw=gray!70!black] coordinates {(B2,0.1350) (B3,0.1334) (B4,0.1258) (B5,0.1285)};
+\addplot[fill=blue!45, draw=blue!70!black] coordinates {(B2,0.1452) (B3,0.1320) (B4,0.1204) (B5,0.1268)};
+\legend{Run 1, raw inputs; Run 2, normalized inputs}
+\end{axis}
+\end{tikzpicture}
+\end{document}

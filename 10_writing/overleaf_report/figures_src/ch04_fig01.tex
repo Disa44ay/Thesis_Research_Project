@@ -1,0 +1,29 @@
+\documentclass[12pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\setlength{\textwidth}{6in}\setlength{\linewidth}{6in}%
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, width=0.6\linewidth, height=5cm,
+  xmin=0, xmax=22, xlabel={Number of match halves (out of 20)},
+  symbolic y coords={TAIL,NOOFF,OFF},
+  ytick=data,
+  yticklabels={About 10 s of tail video missing, No start offset, Video starts about 1 s late},
+  y tick label style={align=right},
+  bar width=12pt, enlarge y limits=0.3,
+  nodes near coords, nodes near coords style={anchor=west},
+  axis x line*=bottom, axis y line*=left,
+]
+\addplot[fill=orange!55, draw=orange!70!black] coordinates {(10,TAIL) (6,NOOFF) (14,OFF)};
+\end{axis}
+\end{tikzpicture}
+\end{document}

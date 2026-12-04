@@ -13,7 +13,7 @@ related:
   - "[[29_results_and_evidence/RESULTS_INDEX]]"
 ---
 
-# Version Brief — v0.10.0
+# Version Brief — v0.11.0
 
 ## Release 07 corrections - Release 07 Corrections (`v0.7.1`)
 
@@ -51,6 +51,18 @@ Period: 2026-11-01 to 2026-11-02. Notes written 2026-12-04.
 - Supervisor brief of 2026-10-19 cross-checked against the vault.
 - B5 redundancy recorded as a limitation.
 - Entry points: `AUDIT_TIMELINE_2026-11-01.md`, `INSTRUCTOR_CRITIQUE_2026-11-01.md`, the Release 10 spine in `KNOWLEDGE_GRAPH.md`.
+
+## Release 11 - Diagnostic Reframing, Thesis Report and Defense (`v0.11.0`)
+
+Period: 2026-11-03 to 2026-11-16. Notes written 2026-12-04.
+
+- Leave-one-match-out validation (n = 9) of B3, B4 and B5, and a paired relation-dropout test. What may be claimed is set by `31_defensibility_and_positioning/CLAIM_WORDING_RULES.md`.
+- Research questions reframed to three diagnostic questions (2026-11-08).
+- Current title (2026-11-11): *Positions Over Pixels? What a Fused Model Uses to Anticipate Football Actions*. Older notes that show *State Over Pixels?* are superseded.
+- Thesis report sources in `10_writing/overleaf_report/`, audited on 2026-11-16. The older copy in `10_writing/latex/` was not updated by that audit.
+- Publication drafts in `11_publication/` and defense materials in `12_defense/`.
+- Not included: work after 2026-11-16 and generated `.zip` packages.
+- Entry points: `14_decisions/`, `29_results_and_evidence/RQ2_ANSWER.md`, `29_results_and_evidence/LOMO9_FULL_TABLE_AND_DROPOUT_PAIRED_2026-11-08.md`, the Release 11 spine in `KNOWLEDGE_GRAPH.md`.
 
 ---
 

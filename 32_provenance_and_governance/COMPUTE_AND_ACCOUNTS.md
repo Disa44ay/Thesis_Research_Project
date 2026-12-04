@@ -47,3 +47,7 @@ have been executed in total. Supersedes this session's own derived
 ~35–45 hour GPU-time estimate in
 [[THESIS_INSTRUCTOR_SUMMARY_2026-11-01]], which was a lower bound computed
 from a single timed fold, not a measured total.
+
+## Update 2026-11-09 — researcher-stated totals (supersede the 2026-11-02 CPU figure)
+
+Researcher-stated, not logged (REPORTED): about 40 hours of A100 GPU time (two Colab Pro subscriptions), about 80 hours of T4 GPU time, and about 220 hours of CPU time. The 2026-11-02 note said "over 250 hours" of CPU; the researcher's 2026-11-09 figure of about 220 hours is used in the thesis (Chapter 5, Appendix A.5).

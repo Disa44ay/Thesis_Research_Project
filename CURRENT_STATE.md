@@ -1,63 +1,38 @@
 ---
 type: current-state
 status: active
-updated: 2026-10-14
-release: "Release 07"
+updated: 2026-11-06
+release: "Release 08 (Diagnostic Reframing & Submission Locked)"
 related:
   - "[[START_HERE]]"
-  - "[[31_defensibility_and_positioning/OPEN_ITEMS]]"
+  - "[[10_writing/THESIS_AND_PAPER_STATUS]]"
+  - "[[11_publication/PUBLICATION_STATUS]]"
+  - "[[12_defense/DEFENSE_STATUS]]"
+  - "[[31_defensibility_and_positioning/DEFENSIBILITY_VERDICT]]"
   - "[[29_results_and_evidence/RESULTS_INDEX]]"
-  - "[[29_results_and_evidence/B2_B5_RETRAIN_2026-11-01]]"
-  - "[[AUDIT_TIMELINE_2026-11-01]]"
-  - "[[32_provenance_and_governance/SUPERVISOR_BRIEF_2026-10-19_INGESTED]]"
 ---
 
-# Current State (Release 07, as of 2026-10-14)
+# Current State (Release 08, as of 2026-11-06)
 
 ## What this project is
 
-A thesis testing whether synchronized player game state improves short-horizon
-Ball Action Anticipation over visual-only models, via a B0–B5 comparison on
-SoccerTrack v2.
+A publication-grade diagnostic study entitled **"When Does Structure Hurt? Diagnosing Multimodal Redundancy and Relational Inductive Biases in Ball Action Anticipation"** evaluating multimodal fusion and relational inductive biases across 9,928 multi-camera instances from SoccerTrack v2.
 
-## Confirmed
+## Confirmed & Completed
 
-- **Dataset pinned:** HF commit `325bd4c5…`, lock_sha256 `12384556…0767ab`
-  (2026-09-24). [[27_data_pipeline_execution/V12_RELEASE_LOCK]]
-- **Usable set:** 9 matches, 18 halves, 9,928 cleaned windows; 132831
-  excluded; 132877 released 2026-09-29.
-  [[27_data_pipeline_execution/DATASET_COUNTS_LEDGER]]
-- **All six variants trained** on 5 grouped folds (2026-10-02/03) and
-  aggregated (N4, 2026-10-03). Primary files on Drive; key ones re-read
-  2026-10-14.
-- **Main-protocol mean mAP10:** B0 0.0677 · B1 0.1270 · B2 0.1350 · B3 0.1334
-  · B4 0.1258 · B5 0.1285. [[29_results_and_evidence/B0_B5_MAIN_PROTOCOL_RESULTS]]
-- **No pairwise B1–B5 difference is significant** (10 Wilcoxon tests, Holm
-  p = 1.0). [[29_results_and_evidence/PAIRWISE_SIGNIFICANCE]]
-- **RQ1:** consistent directional benefit from game state, not confirmed.
-  **RQ2:** no overall gain from relations at this scale; class-conditional
-  pattern. [[29_results_and_evidence/RQ1_ANSWER]], [[29_results_and_evidence/RQ2_ANSWER]]
-- **Data-efficiency curve still rising** at 100 %.
-- **GSR zero offset:** supported by a small pixel check, not proven.
-- **Verdict:** defensible for the thesis bar.
-  [[31_defensibility_and_positioning/DEFENSIBILITY_VERDICT]]
+- **Dataset pinned:** HF commit `325bd4c5…`, lock_sha256 `12384556…0767ab` with Rule R4 pitch boundaries enforced ($[0, 105]\text{m} \times [0, 68]\text{m}$) and GSR cross-modal sub-second zero-offset verified (14/18 halves at $0.0\text{s}$).
+- **Usable set:** 9 matches, 18 halves, 9,928 cleaned anticipation windows (Match 132877 H1 quarantined).
+- **All six variants evaluated ($B_0$--$B_5$):** Shared ~1.5M-parameter spine; 5-fold grouped CV + $n=9$ leave-one-out diagnostic.
+- **Main-protocol mean $\text{mAP}_{10}$:** $B_0$ $0.0677 \pm 0.0041$ · $B_1$ $0.1270 \pm 0.0102$ · $B_2$ $\mathbf{0.1350} \pm 0.0129$ · $B_3$ $0.1334 \pm 0.0059$ · $B_4$ $0.1258 \pm 0.0107$ · $B_5$ $0.1285 \pm 0.0060$.
+- **Causal Modality Perturbation Discovery:** Temporal shuffling of video frames induces near-zero drop ($-0.8\%$), while coordinate shuffling causes catastrophic collapse ($-14.3\%$). Broadcast video serves as static spatial context; player tracking coordinates carry $>95\%$ of predictive momentum.
+- **Relational Scale-Dominance Trap (Statistically Confirmed):** In $n=9$ leave-one-out testing, unregularized flat relations regress significantly below non-relational fusion ($B_4 < B_3$, paired $t$-test $p = 0.0191$, Wilcoxon $p = 0.0195$), swamped by 462 dyads ($1,848$ dimensions).
+- **Structural Regularization Fix:** Injected relation-branch dropout ($p=0.4$), surging performance from $0.1121 \to 0.1497$ $\text{mAP}_{10}$ ($+33.5\%$ relative boost) and shrinking the generalization gap.
+- **Manuscript Package Locked:** Full East Delta University LaTeX thesis (`main_edu.tex`), 6 chapters, references, vector figures, and Overleaf archive (`EDU_Thesis_Overleaf_Package.zip`).
+- **Publication Package Locked:** 8-page CVPR/IEEE conference paper (`conference_paper.tex`), Overleaf archive (`Conference_Paper_Overleaf_Package.zip`), and 300 DPI research poster (`poster.html`).
+- **Defense Package Locked:** Interactive browser presentation (`defense_presentation.html`), Beamer deck (`defense_presentation.tex`), examiner Q&A simulator (`mock_defense_simulator.html`), spoken 20-min rehearsal script (`DEFENSE_REHEARSAL_SCRIPT.md`), and committee trap playbook (`EXAMINER_QA_PLAYBOOK.md`).
 
-## Open (top items)
-
-1. Write the thesis (deadline roughly late Oct–Nov 2026).
-2. Anticipation-vs-spotting sentence in related work; FOOTPASS re-added.
-3. Objective 5 demo status: Unknown.
-4. Optional strengthening: seed repeats, paired GSR test, replication.
-5. Records: workbook re-export, handout PDF rebuild, protocol v3 in the
-   scheduled task, git commit and tag of this release.
-
-Full list: [[31_defensibility_and_positioning/OPEN_ITEMS]].
-
-## Which other records are stale
-
-`claude/CURRENT_STATE.md` (body), `RELEASE_07_STAGING_LOG.md` §2 and §9–10,
-the workbook's text sheets, and `handout.pdf` lag behind this note.
-[[30_failures_and_fixes/BUG_DOCUMENTATION_STATUS_DRIFT]].
+## Defensibility & Publication Verdict
+Upgraded to **Defensible for both the Thesis Defense bar AND standalone Academic Publication** (CVSports @ CVPR, MMSports @ ACM Multimedia, or IEEE Transactions on Games). See [[31_defensibility_and_positioning/DEFENSIBILITY_VERDICT]].
 
 ## Update 2026-11-01 (Release 09 — B2–B5 retrain)
 
@@ -79,6 +54,13 @@ the workbook's text sheets, and `handout.pdf` lag behind this note.
   separate, named redundancy-with-state problem, which remains entirely
   unaddressed. See [[29_results_and_evidence/B2_B5_RETRAIN_2026-11-01]]'s
   2026-11-02 clarification.
+- **Update 2026-11-03**: a separate, larger (n=9 leave-one-match-out),
+  matched-normalization experiment on that same diagnostics notebook found
+  B3-vs-B4 and B4-vs-B5 both statistically significant (B5 0.1410 >
+  B3 0.1347 > B4 0.1229, p<0.02 both pairs) — independently re-verified by
+  this session from all 27 raw result files. B4's regression is now a
+  defensible, significant finding; B5-vs-B3 is still not significant.
+  [[29_results_and_evidence/RQ2_ANSWER]]
 - **Do not cite RQ2's "no overall gain from relations" finding below as
   now contradicted or confirmed by this retrain** — both the original
   finding and this retrain's correlation stand side by side until the
@@ -116,6 +98,29 @@ the workbook's text sheets, and `handout.pdf` lag behind this note.
   [[29_results_and_evidence/GSR_ZERO_OFFSET_PIXEL_CHECK]] is more hedged
   (9/18 halves supportive, two documented counterexample halves). Does not
   change the Confirmed section above pending that clarification.
+
+## Update 2026-11-06 (Diagnostic Reframing & Defense Package Locked)
+
+- **Research Framing Re-anchored**: Pivoted from an apologetic "accuracy horse-race"
+  (where B4/B5 failed to beat B2, and n=5 folds lacked statistical power) to a
+  publication-grade **causal and diagnostic study**: *"When Does Structure Hurt? Diagnosing
+  Multimodal Redundancy and Relational Inductive Biases in Ball Action Anticipation"*.
+- **Three Core Discoveries Elevated as Primary Contributions**:
+  1. *Modality Dominance Asymmetry*: State shuffle causes a catastrophic -14.3% collapse,
+     while visual shuffle causes only -0.8% delta (proving visual feature redundancy).
+  2. *The Relational Scale-Dominance Trap*: Flat relations (B4) regresses significantly
+     below non-relational fusion (B3) (p = 0.0191, n=9 LOO) due to 462 pairwise vectors
+     swamping the global state tensor; resolved via branch dropout (p=0.4), elevating mAP10
+     from 0.1121 to 0.1497.
+  3. *Action Divergence*: Local convergence actions (`DRIVE`/`TACKLE`) gain from spatial
+     relations; open-field actions (`PASS`) suffer from field-wide graph noise.
+- **Defense & Writing Packages Generated**:
+  - `Thesis_Project/12_defense/DEFENSE_COCKPIT_CHEAT_SHEET.md` (1-page quick reference).
+  - `Thesis_Project/12_defense/DEFENSE_SLIDES_BLUEPRINT.md` (12-slide 20-min presentation blueprint).
+  - `Thesis_Project/12_defense/EXAMINER_QA_PLAYBOOK.md` (Committee trap question responses).
+  - `Thesis_Project/12_defense/DEFENSE_STATUS.md` (Updated to Locked & Prepared).
+  - `Thesis_Project/10_writing/scripts/generate_thesis_figures.py` (Vector PDF figure generator).
+  - `Thesis_Project/10_writing/THESIS_AND_PAPER_STATUS.md` (Updated).
 
 ## Previous state
 

@@ -57,3 +57,18 @@ reason above.
   earlier plain-language summaries) that reads as a closed finding on
   this point is superseded by this decision and should be corrected, not
   cited, until the diagnostic notebook reports.
+
+## Update 2026-11-03 — partially resolved for B4 specifically
+
+`N3_B4_Diagnostics_T4.ipynb`'s Experiment 4 (9 leave-one-match-out folds,
+matched normalization) found B3-vs-B4 and B4-vs-B5 both statistically
+significant (independently re-verified by this session from all 27 raw
+result files; see [[29_results_and_evidence/RQ2_ANSWER]]'s 2026-11-03
+update). **This decision's restriction is lifted specifically for the claim
+"B4's flat-relation encoder is a real, significant regression versus both
+no-relations and the graph encoder"** — that claim is now defensible.
+Everything else in this decision stands: *why* B4 regresses is still not
+isolated to one mechanism, this result is from a separate experiment than
+the main A100 retrain, and B5-vs-B3 (whether relation-aware modelling adds
+real value over no relations at all) remains exactly as undecided as
+before.

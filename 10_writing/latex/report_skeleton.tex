@@ -1,0 +1,96 @@
+% =====================================================================
+%   REPORT SKELETON -- this file only ties pieces together with
+%   \input{}; it should almost never need editing itself. Everything
+%   else lives in its own file, grouped by how often it changes:
+%
+%     preamble/00_details.tex        title, authors, supervisor, date
+%     preamble/01_layout_settings.tex  fixed EDU format -- do not edit
+%     front_matter/01_title_pages.tex  outer + inner title page
+%     front_matter/02_abbreviations.tex  abbreviations table
+%     report_sections/00_declaration.tex, 00_acknowledgments.tex,
+%       00_ai_disclosure.tex, 00_abstract.tex, 01_introduction.tex ...
+%       05_conclusion.tex, 06_appendix.tex  (one chapter/section each)
+%
+%   Built from the official EDU template (../../../Format/main.tex),
+%   same LAYOUT SETTINGS block, so formatting matches once content is
+%   added. Upload this file plus the preamble/, front_matter/ and
+%   report_sections/ folders (keep them as subfolders), and
+%   references.bib, edu_logo.jpg, edu_logo_inner.png (all already in
+%   this same latex/ folder) into one Overleaf project.
+% =====================================================================
+
+\documentclass[12pt]{report}
+
+\input{preamble/00_details}
+\input{preamble/01_layout_settings}
+
+\begin{document}
+
+% =====================================================================
+%  FRONT MATTER  (small roman page numbers)
+% =====================================================================
+\pagenumbering{roman}
+
+% ---------------------------------------------------------------------
+%  TITLE PAGES (outer + inner)  -- own file, edit there
+% ---------------------------------------------------------------------
+\input{front_matter/01_title_pages}
+
+% ---------------------------------------------------------------------
+%  DECLARATION, ACKNOWLEDGMENTS, AI DISCLOSURE  (own files, edit there)
+% ---------------------------------------------------------------------
+\input{report_sections/00_declaration}
+\clearpage
+\input{report_sections/00_acknowledgments}
+\clearpage
+\input{report_sections/00_ai_disclosure}
+
+% ---------------------------------------------------------------------
+%  TABLE OF CONTENTS, LIST OF TABLES, LIST OF FIGURES
+% ---------------------------------------------------------------------
+\begingroup
+\setlength{\cftparskip}{0pt}
+\setstretch{1}
+\tableofcontents
+\listoftables
+\listoffigures
+\endgroup
+
+% ---------------------------------------------------------------------
+%  LIST OF ABBREVIATIONS  -- own file, edit there
+% ---------------------------------------------------------------------
+\input{front_matter/02_abbreviations}
+
+% ---------------------------------------------------------------------
+%  ABSTRACT  (own file, edit there)
+% ---------------------------------------------------------------------
+\input{report_sections/00_abstract}
+
+% =====================================================================
+%  MAIN BODY  (page numbers restart at 1). Each chapter is its own
+%  file under report_sections/ -- edit that file, not this one.
+% =====================================================================
+\clearpage
+\pagenumbering{arabic}
+
+\input{report_sections/01_introduction}
+\input{report_sections/02_literature_review}
+\input{report_sections/03_methodology}
+\input{report_sections/04_results}
+\input{report_sections/05_conclusion}
+
+% =====================================================================
+%  REFERENCES (IEEE style; cite with \cite{key}, entries in references.bib)
+% =====================================================================
+\renewcommand{\HeadingAlign}{\raggedright}
+{\WordSpacing{1.5}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\par}
+
+% =====================================================================
+%  APPENDIX  (own file, edit there)
+% =====================================================================
+\input{report_sections/06_appendix}
+
+\end{document}

@@ -48,3 +48,13 @@ text about this project.
 VERIFIED (primary file read), SECONDARY (recorded from run output in a
 document), HYPOTHESIS, UNKNOWN, SUPERSEDED — consistent with
 [[00_project_governance/PROJECT_RULES]] rule 5.
+
+---
+
+## Post-Diagnostic Reframing Additions (Release 08 - 2026-11-06)
+
+*Corrected 2026-11-08: the original three lines here claimed ">95% of dynamic anticipatory momentum" (no source found), "driven by relational scale dominance (462 dyads swamping 22 coordinates)" (mechanism not isolated per [[14_decisions/2026-11-01 - No Defensible Claim On B4-B5 Relations Regression Yet]]; real relation size is 595 pairs × 3 = 1,785 dims) and an unqualified dropout "recovery" (fold 0 only). See [[14_decisions/2026-11-08 - Research Questions Reframed To Three Diagnostic RQs]].*
+
+* **On Modality Contributions (corrected 2026-11-08):** the "shuffle" ablation swaps an input with another window's, not frame order. Say: *"Removing the video costs 15.6% mAP10, but replacing it with a nearby window's video costs only 0.8%; replacing the game state costs 14.3%. Video works as general scene context; the moment-specific information comes from the game state."* Never say "frame order", "temporal shuffle" or a percentage share of "momentum".
+* **On Relational Inductive Biases:** Say: *"The 5-fold ceiling is $p = 0.0625$; in a separate 9-fold leave-one-match-out experiment with matched normalization, B4 is significantly worse than B3 ($t$-test $p = 0.0191$) and than B5 ($p = 0.0119$); B3 vs B5 is not significant. The mechanism is not isolated."* Relational scale may be named as a candidate explanation only.
+* **On Regularization (updated 2026-11-08):** Say: *"Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above."* Do not quote 0.1121 → 0.1497 as the headline (single screening fold, rate chosen on it).

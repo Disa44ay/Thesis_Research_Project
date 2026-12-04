@@ -25,11 +25,17 @@ related:
 **No overall gain at this model size and data size. A class-conditional
 pattern underneath, which depends on the scorer. Nothing is significant.**
 
+**Partially superseded, 2026-11-03 — see the dated update near the bottom of
+this file.** The "nothing is significant" part of this statement no longer
+holds for B3-vs-B4 and B4-vs-B5 specifically: a separate, larger (n=9),
+matched comparison found both pairs statistically significant. Read the
+2026-11-03 update before citing this answer's significance claim.
+
 | Comparison | Main mAP10 | Folds | p (raw / Holm) |
 |---|---|---|---|
 | B4 flat relations vs B3 | 0.1258 vs 0.1334 (−0.0076) | B4 ahead 1/5 | 0.1875 / 1.0 |
 | B5 relation-aware vs B3 | 0.1285 vs 0.1334 (−0.0049) | B5 ahead 2/5 | 0.3125 / 1.0 |
-| B5 vs B4 (the information-matched pair) | +0.0027 | B5 ahead 2/5 | 1.0 / 1.0 |
+| B5 vs B4 (NOT information-matched — corrected 2026-11-08: B4 has pair features incl. same-team, B5 only raw pos/vel) | +0.0027 | B5 ahead 2/5 | 1.0 / 1.0 |
 
 Official scorer: fold-mean puts B3 (0.1435) above B4 (0.1389) and B5 (0.1411);
 pooled puts B4 (0.1331) above B3 (0.1317). The B3/B4 order depends on the
@@ -83,3 +89,51 @@ gain" verdict below is unchanged and, if anything, reinforced.
 windows)." Not "relations do not help". The data curve was still rising
 ([[29_results_and_evidence/DATA_EFFICIENCY_STUDY]]), so the variants may not
 have had enough data to separate.
+
+## Update 2026-11-03 — Experiment 4: a verified, statistically significant result
+
+**This upgrades the verdict above for the B3-vs-B4 and B4-vs-B5 comparisons
+specifically.** `N3_B4_Diagnostics_T4.ipynb` ran a separate, larger,
+matched-normalization comparison of B3/B4/B5 across 9 leave-one-match-out
+folds (one fold per match, independent of the main 5-fold split). This
+session independently downloaded and decoded all 27 raw
+`VALIDATE_EXP4_{B3,B4,B5}_matched_fold{0-8}_result.json` files directly from
+Drive, verified the arithmetic identity `train_map10 − map_10class ==
+train_test_gap` on every one (27/27 pass), and recomputed every statistic
+from scratch in a fresh Python process — not taken from any chat-reported
+summary.
+
+| Variant | Mean mAP10 (n=9, leave-one-match-out) |
+|---|---|
+| B5 (graph) | 0.1410 ± 0.0128 |
+| B3 (no relations) | 0.1347 ± 0.0090 |
+| B4 (flat) | 0.1229 ± 0.0156 |
+
+Paired significance (n=9, independently recomputed, `scipy.stats.ttest_rel` /
+`wilcoxon`):
+
+| Pair | t-test p | Wilcoxon p | Significant? |
+|---|---|---|---|
+| B3 vs B4 | 0.0191 | 0.0195 | **yes** |
+| B4 vs B5 | 0.0119 | 0.0078 | **yes** |
+| B3 vs B5 | 0.2165 | 0.2031 | no |
+
+**What this does and does not establish:**
+- The flat encoder (B4) is now a real, significant regression versus both
+  no-relations (B3) and the graph encoder (B5) — a 9-fold, two-test-agreeing
+  result, not a single-fold observation. This is the first statistically
+  significant pairwise result in the whole B0–B5/diagnostic effort.
+- Whether the graph encoder (B5) adds real value over no-relations (B3) at
+  all remains **unresolved** — not significant even at n=9. Consistent with,
+  but not proof of, B5's separately-documented redundancy with the state
+  branch (see the 2026-11-02 clarification below and
+  [[32_provenance_and_governance/SUPERVISOR_BRIEF_2026-10-19_INGESTED]]).
+- This is a **separate experiment** (the diagnostics notebook's own
+  from-scratch pipeline, 9 leave-one-match-out folds) from the main A100
+  retrain's own 5-fold checkpoints
+  ([[29_results_and_evidence/B2_B5_RETRAIN_2026-11-01]]). It does **not**
+  causally explain that retrain's own B4/B5-vs-B3 regression by itself —
+  the two results are consistent in direction but were produced by
+  different training runs.
+- The per-class pattern (DRIVE/TACKLE helped, PASS hurt) from the n=5
+  main-protocol result has **not** been recomputed on this n=9 data.

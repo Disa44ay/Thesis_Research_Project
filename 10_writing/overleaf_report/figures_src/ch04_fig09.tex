@@ -1,0 +1,29 @@
+\documentclass[12pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\setlength{\textwidth}{6in}\setlength{\linewidth}{6in}%
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=0.85\linewidth, height=6cm,
+  ymin=0, ymax=100, ylabel={Correctly detected and classified (\%)},
+  symbolic x coords={B1,B2,B3,B4,B5}, xtick=data,
+  bar width=12pt, enlarge x limits=0.15,
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, draw=none},
+  nodes near coords, nodes near coords style={/pgf/number format/fixed, /pgf/number format/precision=1},
+  axis x line*=bottom, axis y line*=left,
+]
+\addplot[fill=blue!45, draw=blue!70!black] coordinates {(B1,82.5) (B2,85.2) (B3,82.2) (B4,84.9) (B5,82.2)};
+\addplot[fill=orange!55, draw=orange!70!black] coordinates {(B1,20.6) (B2,20.8) (B3,23.6) (B4,17.8) (B5,22.6)};
+\legend{DRIVE, PASS}
+\end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,27 @@
+\documentclass[12pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\tikzset{
+  stage/.style={draw, rounded corners=3pt, align=center, inner sep=6pt, line width=0.6pt},
+  datab/.style={stage, fill=blue!6},
+  procb/.style={stage, fill=orange!8},
+  modelb/.style={stage, fill=green!7},
+  evalb/.style={stage, fill=violet!7},
+  flow/.style={-{Stealth[length=2.5mm]}, line width=0.7pt},
+  rqtag/.style={draw, fill=white, rounded corners=2pt, inner sep=2pt}
+}
+\begin{document}
+\setlength{\textwidth}{6in}\setlength{\linewidth}{6in}%
+\begin{tikzpicture}[node distance=4mm]
+  \node[procb, text width=3.7cm, minimum height=2.6cm] (rm) {\textbf{Remove}\\set one input to zero\\[2pt] tests whether the model needs the input at all};
+  \node[procb, text width=3.7cm, minimum height=2.6cm, right=of rm] (rp) {\textbf{Replace}\\give the window another nearby window's input\\[2pt] tests whether the model uses what is specific to this moment};
+  \node[procb, text width=3.7cm, minimum height=2.6cm, right=of rp] (pr) {\textbf{Remove players}\\mask 0, 25, 50, 75 and 100\% of players\\[2pt] tests whether accuracy falls gradually};
+\end{tikzpicture}
+\end{document}

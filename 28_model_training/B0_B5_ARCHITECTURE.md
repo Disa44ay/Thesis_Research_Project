@@ -40,12 +40,12 @@ query decoder in every variant:
 |---|---|---|
 | B0 statistical floor | none; class frequencies and per-class mean time from training data | — (no learned weights) |
 | B1 visual-only | N2 features (5 FPS ResNet-18, 512-d) | 1,410,191 |
-| B2 game-state-only | per-player positions, velocity, presence, role, team via a player-state encoder with mask pooling | 1,349,967 |
+| B2 game-state-only | per-player position and velocity (4 values) through a small per-player MLP, masked-mean pooled over present players; presence is the mask only, role and team are NOT inputs (corrected 2026-11-08 from `N3_Train.ipynb` `PlayerStateEncoder`) | 1,349,967 |
 | B3 simple fusion | B1 + B2 inputs concatenated | 1,448,527 |
 | B4 flat relations | B3 + 1,785-d pairwise relation vector (595 pairs × distance, same-team, relative speed; padded to 35 slots; validity mask), projected down before fusion | 1,587,535 |
-| B5 relation-aware | B3 + the same relation information through a graph/attention relation encoder on native variable slots | 1,531,855 |
+| B5 relation-aware | B3 + one masked multi-head self-attention layer (+ residual LayerNorm) over each present player's position and velocity, mean-pooled; no precomputed pair features and no team information (corrected 2026-11-08 from `GraphRelationEncoder`) | 1,531,855 |
 
-B4 and B5 see the same information; only its structure differs. That is the
+**Corrected 2026-11-08:** B4 and B5 do NOT see the same information. B4 gets hand-crafted pair features including a same-team flag; B5 learns relations from raw position/velocity only. They differ in input and encoder. (Previous text: "B4 and B5 see the same information; only its structure differs.") That is the
 controlled pair RQ2 needs ([[14_decisions/2026-09-30 - All Six Variants Required]]).
 
 Parameter counts were read from the Drive result JSONs (B*_fold0) by the

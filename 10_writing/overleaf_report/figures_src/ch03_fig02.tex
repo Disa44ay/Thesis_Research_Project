@@ -1,0 +1,40 @@
+\documentclass[12pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\tikzset{
+  stage/.style={draw, rounded corners=3pt, align=center, inner sep=6pt, line width=0.6pt},
+  datab/.style={stage, fill=blue!6},
+  procb/.style={stage, fill=orange!8},
+  modelb/.style={stage, fill=green!7},
+  evalb/.style={stage, fill=violet!7},
+  flow/.style={-{Stealth[length=2.5mm]}, line width=0.7pt},
+  rqtag/.style={draw, fill=white, rounded corners=2pt, inner sep=2pt}
+}
+\begin{document}
+\setlength{\textwidth}{6in}\setlength{\linewidth}{6in}%
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, width=0.55\linewidth, height=8cm,
+  xmode=log, log basis x=10, xmin=10, xmax=40000,
+  xlabel={Number of targets in the 9,928 windows (log scale)},
+  symbolic y coords={HEADER,SHOT,TACKLE,BLOCK,THROWIN,CROSS,OUT,HIGHPASS,DRIVE,PASS},
+  ytick=data,
+  yticklabels={HEADER,SHOT,PLAYER SUCCESSFUL TACKLE,BALL PLAYER BLOCK,THROW IN,CROSS,OUT,HIGH PASS,DRIVE,PASS}, y tick label style={align=right},
+  bar width=9pt, enlarge y limits=0.07,
+  nodes near coords, point meta=rawx,
+  nodes near coords style={anchor=west},
+  axis x line*=bottom, axis y line*=left,
+]
+\addplot[fill=blue!45, draw=blue!70!black] coordinates {
+  (27,HEADER) (230,SHOT) (278,TACKLE) (313,BLOCK)
+  (325,THROWIN) (365,CROSS) (673,OUT) (998,HIGHPASS) (7208,DRIVE) (8097,PASS)};
+\end{axis}
+\end{tikzpicture}
+\end{document}

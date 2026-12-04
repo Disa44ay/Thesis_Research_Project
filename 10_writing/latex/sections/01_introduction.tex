@@ -1,0 +1,144 @@
+
+\section{Background}
+\label{sec:intro_background}
+
+Anticipating an action before it happens is harder than recognizing it afterwards, because the model has to read intent from small early cues. Football is a demanding case. Twenty-two players in two opposing teams move at the same time, and a pass, drive or tackle can unfold in under a second.
+
+Most sports video research has focused on action spotting, which finds an event at or just after the moment it occurs. Coaching tools, tactical analysis and automatic camera control are more useful when they can look ahead. This thesis studies that harder task, known as Ball Action Anticipation (BAA): predicting which ball actions will happen in the next few seconds of a match, and when.
+
+Two kinds of input are available for this task. Video shows the scene as pixels. The game state describes the same scene compactly, as the position and movement of each player on the pitch. For recognising football actions after they happen, player positions have recently been shown to outperform video \cite{karki2025pixels}. The title of this thesis, \textit{Positions Over Pixels?}, asks whether the same holds when the action has not happened yet, and what a model does when it is given both inputs at once. Answering that requires three further steps: fixing the data so that the two inputs can be combined, testing what a combined model takes from each, and testing whether modelling the relations between players helps.
+
+\section{Motivation}
+\label{sec:intro_motivation}
+
+A natural design is to give the model everything: video features, player tracking data, and a module that relates every pair of players \cite{battaglia2018relational}. Each added part is expected to bring new information. Three practical problems stand between that expectation and a trustworthy result, and they define the three research questions of this thesis.
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+  \item \textbf{Data pitfalls.} Fusing two streams assumes they are aligned in time and free of hidden shortcuts. If the video and the game state are offset, or if an input secretly reveals the answer, every later comparison is unreliable.
+  \item \textbf{Modality use.} A fused model that scores well may still use one of its inputs only as general background. For example, it may need some video to be present without using what that video shows about the current moment. A good overall score does not show which input carries the information the model relies on.
+  \item \textbf{Relation encoding.} Pairwise relation features grow with the square of the number of players. In our data, up to 35 player slots appear in one half because substitutes add slots, which gives $\binom{35}{2} = 595$ pairs. Relations can be given to a model as hand-crafted pair features or learned from the players' states, and this choice may decide whether relations help or hurt.
+\end{itemize}
+
+The question mark in \textit{Positions Over Pixels?} is deliberate. This thesis tests whether player positions carry what is needed to anticipate an action, rather than assuming it from recognition results.
+
+\section{Problem Formulation}
+\label{sec:intro_formulation}
+
+\subsection{Dataset, Task and Windows}
+
+Ball action anticipation was introduced for broadcast football video together with FAANTRA, a video-only transformer baseline \cite{dalal2025faantra}. We study the task on SoccerTrack v2 \cite{soccertrack_v2}, which provides fixed-camera, full-pitch panoramic video synchronized with per-frame player positions, identities, roles and teams from a commercial tracking provider, plus ball action events. This makes it possible to compare video and game state on the same footage.
+
+We follow the SoccerNet 2026 BAA protocol. Each sample gives the model 30~seconds of match history and asks it to predict every ball action in the following 5~seconds. Windows start every 5~seconds and never cross a half. Inputs are sampled on a 5~Hz grid, so one window contains $K = 150$ time steps.
+
+The raw data cannot be used as it comes. The video and the game state are two separate recordings of the same half, and they have to be lined up frame by frame before a model can combine them. A check of all 20 match halves found two timing problems, shown in Figure~\ref{fig:intro_timing}. First, in 14 of the 20 halves the video file labels its first frame as starting about 1~second late, while in the other 6 it does not. If the two streams were matched by these time labels, every game-state frame in those 14 halves would be paired with video that is 1~second off. A useful comparison is two copies of the same song, one of which has a counter that reads 0:01 at the first note: matching the copies by the counter puts them a second apart, while counting beats from the first note keeps them together. We therefore match frame $k$ of the game state to frame $k$ of the decoded video in every half, and never apply one fixed correction to all halves. Second, in 10 of the 20 halves about the last 10~seconds of video are missing, while the game state and the event labels continue. This is like a film whose last scene was cut while the subtitles keep running: windows are built only where video exists, so the events in the missing tail are not used.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch01_fig01.pdf}
+\caption[The two timing problems in the raw data]{The two timing problems found in the raw data. (a) In 14 of 20 halves the video's first frame carries a time label of about 1~s; the streams are therefore paired by frame number, not by time label. (b) In 10 of 20 halves about 10~s of video are missing at the end of the half, so windows stop where the video stops. Drawings are schematic, not to scale.}
+\label{fig:intro_timing}
+\end{figure}
+
+One match had to be removed entirely. The dataset's maintainers document that two calibration keypoints of match 132831 were swapped. Calibration is what converts a player's position in the camera image into a position on the pitch, so a wrong calibration puts every player of that match in the wrong place. Figure~\ref{fig:intro_132831} shows the size of the error: the shipped calibration has an RMS error of about 1,261 pixels, against about 18 pixels after the maintainers' correction. The game state of this match was produced with the faulty calibration and has not been regenerated, so we excluded the whole match and use the other nine.
+
+\begin{figure}[htbp]
+\centering
+\setstretch{1}
+\includegraphics{figures/tikz/ch01_fig02.pdf}
+
+\vspace{6pt}
+\includegraphics{figures/tikz/ch01_fig03.pdf}
+\caption[Why match 132831 is excluded]{Why match 132831 is excluded. Top: swapping two calibration keypoints folds the pitch map, so player positions land in the wrong place (schematic). Bottom: the shipped calibration error is about 70 times the corrected one, as documented by the dataset maintainers.}
+\label{fig:intro_132831}
+\end{figure}
+
+\subsection{Inputs}
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+  \item \textbf{Visual stream.} Frame features from a frozen ImageNet ResNet-18 with its classification head removed:
+  \begin{equation}
+    \mathbf{X}_{\text{vis}} \in \mathbb{R}^{K \times 512}.
+  \end{equation}
+  \item \textbf{Game-state stream.} For each time step and player slot, with up to $S = 35$ slots per half, the model receives the player's pitch position and velocity. A presence mask marks which slots hold a player. Role and team are not given to the state encoder.
+  \item \textbf{Relation stream.} The two relation models receive different inputs. The flat encoder (B4) receives hand-crafted features for every pair of slots: their distance, whether the two players are on the same team, and their relative speed. Padded to 35 slots, this gives $595 \times 3 = 1{,}785$ values per time step. The graph encoder (B5) receives no pair features. It applies masked self-attention over the players' positions and velocities and learns the relations itself.
+\end{itemize}
+
+\subsection{Outputs, Labels and Metrics}
+
+The model predicts a set of events. A fixed set of learned queries each outputs an actionness score, an action class and a normalized time inside the 5-second horizon, and predictions are matched to ground-truth events with the Hungarian algorithm. There are $C = 10$ classes: \texttt{PASS}, \texttt{DRIVE}, \texttt{HIGH PASS}, \texttt{OUT}, \texttt{CROSS}, \texttt{THROW IN}, \texttt{BALL PLAYER BLOCK}, \texttt{PLAYER SUCCESSFUL TACKLE}, \texttt{SHOT} and \texttt{HEADER}. Performance is mean Average Precision averaged over temporal tolerances of 1 to 5~seconds. We report it over all 10 classes (mAP10, primary) and over 9 classes without the rare \texttt{HEADER} class (mAP9), which has only 27 events across the dataset.
+
+\section{Research Questions}
+\label{sec:intro_rqs}
+
+This thesis is a controlled diagnostic study, not an attempt to set a leaderboard record. It asks three questions:
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+  \item \textbf{RQ1 (Data pitfalls):} Which data problems in SoccerTrack v2 must be fixed before video and game state can be used together for anticipation?
+  \item \textbf{RQ2 (Modality use):} What does a model that combines video and game state actually use from each input: information about the current moment, or only general context?
+  \item \textbf{RQ3 (Relation encoding):} Does adding player-to-player relations help, and does the answer depend on how they are encoded?
+\end{itemize}
+
+\section{Approach}
+\label{sec:intro_approach}
+
+We first audit the dataset for timing, coverage and leakage problems and fix them before training. We then build a ladder of six models in one shared codebase, each adding one component:
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+  \item B0: a statistical floor with no learned weights.
+  \item B1: video only.
+  \item B2: game state only.
+  \item B3: video and game state fused.
+  \item B4: B3 plus a flat encoder over hand-crafted pair features.
+  \item B5: B3 plus an attention-based relation encoder over the players' positions and velocities.
+\end{itemize}
+
+All models are trained on 9 matches and 9,928 cleaned windows with 5-fold cross-validation grouped by match. With 5 folds, a paired two-sided Wilcoxon test cannot give a $p$-value below 0.0625, so the relation comparisons also use a 9-fold leave-one-match-out protocol, where the smallest possible $p$-value is about 0.0039. To see what each model uses, we test each input in three ways: we remove it, we replace it with the same input from a nearby window, and we remove an increasing share of the players.
+
+\section{Contributions}
+\label{sec:intro_contributions}
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+  \item \textbf{Data pitfalls in SoccerTrack v2 (RQ1).}
+  \begin{itemize}[itemsep=1pt,topsep=1pt]
+    \item Across 10 matches, the video stream started about 1~second late in 14 of 20 halves but not in the other 6, so the offset cannot be treated as a constant.
+    \item About 10~seconds of video were missing at the end of 10 of 20 halves.
+    \item One match had two swapped calibration keypoints and was excluded.
+    \item The ball track is interpolated between annotated events, so at the end of an observation window it points towards the next event. Using it as an input would leak the label, so all models use players only.
+    \item After alignment, a pixel-level check supports zero offset between video and game state, but two night halves still show visible misalignment.
+  \end{itemize}
+  \item \textbf{What a fused model uses (RQ2).}
+  \begin{itemize}[itemsep=1pt,topsep=1pt]
+    \item In the fused model, removing the video lowers mAP10 by 15.6\%, but replacing it with the video of a nearby window lowers it by only 0.8\%.
+    \item Replacing the game state with that of a nearby window lowers mAP10 by 14.3\%.
+    \item The model therefore needs video as general scene context, but takes the information about the current moment from the game state.
+    \item Removing an increasing share of the players lowers accuracy in a graded way, while a video-only control stays exactly flat.
+    \item On its own, game state is ahead of video on 4 of 5 folds (0.1350 against 0.1270 mAP10), but this difference is not statistically significant.
+  \end{itemize}
+  \item \textbf{How relations are encoded decides the outcome (RQ3).}
+  \begin{itemize}[itemsep=1pt,topsep=1pt]
+    \item In the 9-match test, the flat encoder of hand-crafted pair features (B4) is significantly worse than both the no-relation model (B3) and the attention-based encoder (B5), with $p < 0.02$ for both pairs.
+    \item B4 is worse even though it receives more information than B5, namely team membership.
+    \item The attention-based encoder does not differ significantly from the no-relation model.
+    \item Adding dropout to the flat relation branch improves B4 on 8 of the 9 held-out matches (0.1229 to 0.1374 mAP10, paired $t$-test $p = 0.028$) and brings it to the level of B3 and B5, but not above them.
+    \item Concluding that relations do not help from an unregularized flat baseline would therefore be misleading.
+  \end{itemize}
+\end{itemize}
+
+Player positions are known to outperform video for recognising group activities \cite{karki2025pixels}, game state is known to help action detection \cite{ochin2025gamestate}, and the SoccerTrack v2 authors train a spotting baseline on player trajectories \cite{soccertrack_v2}. All three study events that are visible in the input. This thesis moves the question to anticipation, where the event lies in the future, and its new contributions, to our knowledge, are:
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+  \item a controlled comparison of video, game state, their fusion and two relation encoders for anticipation, where the existing baseline uses video only \cite{dalal2025faantra} and the closest modality comparison keeps the two inputs separate \cite{karki2025pixels};
+  \item the remove-versus-replace probe, which looks inside a fused model and separates the general context an input provides from the information it carries about the current moment;
+  \item the finding that an unregularized flat encoder of pair features is worse than using no relations at all, and that regularization recovers it;
+  \item the timing defects and the ball-track leak in SoccerTrack v2 when it is used for anticipation.
+\end{itemize}
+
+\section{Scope}
+\label{sec:intro_scope}
+
+All experiments use 9 usable university-level matches of SoccerTrack v2, with game state from the dataset's commercial tracking provider. The visual input comes from a single frozen ImageNet ResNet-18, and all trained models are small, with 1.35 to 1.59 million parameters. The findings are claimed for this setting only. Our scores are not compared with published leaderboard numbers, because those use different video and different matches. The limitations of the study are discussed in Chapter~5.
+
+\section{Thesis Organization}
+\label{sec:intro_organization}
+
+Chapter~2 reviews related work on action spotting, action anticipation, game state reconstruction and relational models. Chapter~3 describes the dataset audit, the B0 to B5 models and the evaluation protocol. Chapter~4 reports the results and the diagnostic experiments for each research question. Chapter~5 discusses the findings and their limitations and concludes the thesis.

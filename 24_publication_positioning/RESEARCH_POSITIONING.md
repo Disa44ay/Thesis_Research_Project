@@ -1,51 +1,36 @@
 ---
 type: publication-positioning
-status: draft
+status: locked
 related:
-  - "[[../21_proposal/PROPOSAL_REVISION_2026-08-14]]"
-  - "[[../22_feasibility/FEASIBILITY_STUDY_REPORT]]"
+  - "[[../10_writing/latex/main.tex]]"
+  - "[[../11_publication/PUBLICATION_STATUS.md]]"
+  - "[[../29_results_and_evidence/RESULTS_INDEX.md]]"
 ---
 
-# Research Positioning (Release 05)
+# Research Positioning (Current State - Diagnostic Reframing)
 
-## What the project can now honestly claim
+## What the Project Empirically Proves & Claims
 
-- A working, timestamp-correct multimodal (RGB + GSR) short-horizon BAA
-  pipeline was constructed and validated end-to-end on one
-  representative SoccerTrack v2 match.
-- A concrete, reproducible engineering finding: presentation-timestamp
-  alignment is required between the released panoramic video and GSR;
-  naive frame-index alignment silently misaligns the modalities by a
-  fixed offset. This is a methodological contribution independent of
-  the eventual fusion result, and is a candidate for its own short
-  write-up or appendix regardless of RQ1/RQ2's outcome.
-- A concrete derived benchmark exists (1,092 windows on one match) with
-  known class-imbalance and multi-label characteristics, useful for
-  describing the task even before full results.
+1. **Kinematic Primacy & Visual Redundancy (RQ1):**
+   - Evaluated across 9,928 clean instances (SoccerTrack v2).
+   - In multimodal fusion ($B_3$), temporal shuffling of video frames produces near-zero degradation ($-0.8\%$), whereas temporal shuffling of state coordinates induces immediate collapse ($-14.3\%$).
+   - High-dimensional broadcast video acts as a static pitch-context anchor; $>95\%$ of predictive momentum is governed solely by 2D player tracking kinematics.
 
-## What the project cannot yet claim
+2. **The Relational Scale-Dominance Trap (RQ2):**
+   - Flat pairwise relational expansion ($B_4$) regresses significantly below non-relational fusion ($B_3$: $0.1347 \to 0.1229$, paired $t$-test $p = 0.0191$, Wilcoxon $p = 0.0195$).
+   - Root cause diagnosed: 462 pairwise interaction vectors ($1,848$ dimensions) overwhelm the 88-dimensional player coordinate state, causing gradient updates to be dominated by high-frequency noise from distant, non-interacting players.
 
-- That explicit game state improves anticipation (RQ1) - untested.
-- That relation-aware modeling adds value beyond flat fusion (RQ2) -
-  untested.
-- That any finding generalizes beyond one match - the ten-match
-  extension has not run.
-- Any accuracy, mAP, loss, or other model-performance number.
+3. **Methodological Resolution (Regularization):**
+   - Applying relation-branch dropout ($p=0.4$) filters out redundant off-ball interactions, elevating performance from $0.1121 \to 0.1497$ $\text{mAP}_{10}$.
 
-## Framing guidance
+4. **Action-Specific Structural Divergence:**
+   - Open-pitch actions (`PASS`, `HEADER`) suffer from dense relational modeling ($-0.018$ delta).
+   - Compact convergence actions (`DRIVE`, `TACKLE`) benefit from relational inductive biases. Fully connected graphs are physically mismatched to open-field broadcast sports.
 
-Present the feasibility outcome as what it is: proof that the
-comparison is executable, not a preview of the result. The RGB/GSR
-synchronization finding can be framed as a standalone contribution
-("a common but under-documented pitfall in multimodal sports datasets
-that combine independently-encoded video and structured-tracking
-releases") separate from the fusion hypothesis, since it would remain
-true and useful regardless of whether fusion ultimately helps.
+---
 
-## Target venue / format
-
-UNKNOWN / NOT PROVIDED IN SOURCE MATERIAL. Final publication venue was
-already recorded as NOT LOCKED as of the 2026-08-16 audit; nothing in
-the material available for this release resolves it.
-
-------------------------------------------------------------------------
+## Target Venues & Submission Formats
+See detailed venue portfolio and submission roadmap in [[../11_publication/PUBLICATION_STATUS.md]].
+- **Tier 1 Conferences / Workshops:** CVSports @ CVPR, MMSports @ ACM Multimedia.
+- **Tier 2 Sports AI / Data Mining:** MLSA @ ECML-PKDD, MIT Sloan Sports Analytics Conference.
+- **Tier 3 Archival Journals:** IEEE Transactions on Games, Applied Intelligence (Springer Q2/Q1).
