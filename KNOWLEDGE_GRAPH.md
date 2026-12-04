@@ -308,3 +308,13 @@ The final thesis monograph is structured strictly to match the **East Delta Univ
 -   Publication-Ready PDF: [`Work/MASTER_THESIS_RESEARCH_GUIDE_AND_WALKTHROUGH.pdf`](../Work/MASTER_THESIS_RESEARCH_GUIDE_AND_WALKTHROUGH.pdf)
 -   Academic Framing & Defense Blueprint: [`Work/RESEARCH_FRAMING_CRITIQUE_AND_DEFENSE.md`](../Work/RESEARCH_FRAMING_CRITIQUE_AND_DEFENSE.md)
 -   Venue Ranking & Acceptance Verdict: [`Work/publication/possibilieties_ranking_and_verdict.md`](../Work/publication/possibilieties_ranking_and_verdict.md)
+
+------------------------------------------------------------------------
+
+## Release packaging spine (added 2026-12-04)
+
+    flowchart TD
+        R07[Release 07 tag v0.7.0] --> R071[v0.7.1 corrections]
+        R071 --> R08[v0.8.0] --> R09[v0.9.0] --> R10[v0.10.0] --> R11[v0.11.0]
+        R11 --> D[[14_decisions/2026-12-04 - Public Release Structure v0.7.1 To v0.11.0]]
+        R11 --> R100[v1.0.0 planned]
