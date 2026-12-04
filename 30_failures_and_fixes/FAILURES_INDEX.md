@@ -49,6 +49,13 @@ by a crash. The earlier feasibility-stage errors are in
 | [[30_failures_and_fixes/BUG_GSR_CHECK_SEEK_ANCHOR]] | pixel check ignored the 1 s PTS start | Run 1 invalidated |
 | [[30_failures_and_fixes/BUG_DOCUMENTATION_STATUS_DRIFT]] | stale status lines and a wrong parameter count carried across documents | corrected in documents |
 
+## B2–B5 retrain, 2026-11-01 (Release 09)
+
+| Note | One line | Affected a reported result? |
+|---|---|---|
+| [[30_failures_and_fixes/BUG_NO_NORMALIZATION_STATE_RELATION_SCALE]] | state/relation inputs had no normalization at all, causing fusion scale-dominance | yes — fixed, outcome under diagnosis |
+| [[30_failures_and_fixes/BUG_COLAB_DRIVE_FUSE_WRITE_VERIFICATION]] | one fold's files silently lost on Drive sync mid-run | no (caught, fold re-run before completion) |
+
 ## Pattern
 
 Three times a run "succeeded" while being wrong: B0 with the wrong time field,

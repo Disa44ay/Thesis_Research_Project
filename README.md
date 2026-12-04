@@ -1,6 +1,6 @@
-# Thesis Research Project — Release 08
+# Thesis Research Project — Release 09
 
-Latest version in this snapshot: `v0.8.0`, Post-Release Verification.
+Latest version in this snapshot: `v0.9.0`, B2-B5 Retrain on Normalized Inputs.
 
 The notes below are cumulative since Release 07. The text after them is the Release 07 overview, kept as written; its results are the Release 07 results.
 
@@ -22,6 +22,15 @@ Period: 2026-10-28 to 2026-11-01. Notes written 2026-12-04.
 - N2 5 fps full re-extraction recorded as complete (18 of 18 halves).
 - Bridge to the claude.ai Desktop Project record (`claude_sync/`).
 - Entry points: `29_results_and_evidence/RESULTS_INDEX.md`, `32_provenance_and_governance/CLAUDE_SYNC_BACKFILL_2026-10-28.md`, the Release 08 spine in `KNOWLEDGE_GRAPH.md`.
+
+## Release 09 - B2-B5 Retrain on Normalized Inputs (`v0.9.0`)
+
+Period: 2026-11-01. Notes written 2026-12-04.
+
+- B2-B5 retrained after finding that state and relation inputs had no normalization.
+- The vault records the same model ranking, with every change inside the original run's noise.
+- No claim yet on the B4/B5 relations result at this point.
+- Entry points: `29_results_and_evidence/B2_B5_RETRAIN_2026-11-01.md`, `30_failures_and_fixes/`, the Release 09 spine in `KNOWLEDGE_GRAPH.md`.
 
 ---
 

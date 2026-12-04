@@ -136,3 +136,36 @@ every number checked), whether the significance result holds at the
 stronger n = 9 match level (same verdict, still not significant), and
 where this vault's blind spot was (the claude.ai Desktop Project's own
 record, now bridged via `claude_sync/` on Drive).
+
+------------------------------------------------------------------------
+
+## Release 09 spine (added 2026-11-01) — the B2–B5 retrain and its open question
+
+    flowchart TD
+        RS[[29_results_and_evidence/B0_B5_MAIN_PROTOCOL_RESULTS]] --> RT[[29_results_and_evidence/B2_B5_RETRAIN_2026-11-01]]
+        D23[[14_decisions/2026-10-23 - Apply Z-Score Normalization To State And Relation Inputs]] --> RT
+        RT --> BN[[30_failures_and_fixes/BUG_NO_NORMALIZATION_STATE_RELATION_SCALE]]
+        RT --> BS[[30_failures_and_fixes/BUG_COLAB_DRIVE_FUSE_WRITE_VERIFICATION]]
+        RT --> D11[[14_decisions/2026-11-01 - No Defensible Claim On B4-B5 Relations Regression Yet]]
+        D11 --> Q2[[29_results_and_evidence/RQ2_ANSWER]]
+        CSB[[32_provenance_and_governance/CLAUDE_SYNC_BACKFILL_2026-10-28]] --> RT
+
+Release 09 hubs
+
+-   [[29_results_and_evidence/B2_B5_RETRAIN_2026-11-01]] — the retrain
+    itself: per-fold numbers, task-weight shift, fusion-contribution
+    shift, and the open diagnostic status
+-   [[14_decisions/2026-11-01 - No Defensible Claim On B4-B5 Relations Regression Yet]]
+    — the standing instruction that overrides any premature reading of
+    the above
+-   [[CURRENT_STATE]] — now carries a dated update section for this
+    release
+
+What this spine answers that Release 08's didn't: whether the original
+B0–B5 ranking survives a second, independent retrain on fixed inputs (yes,
+same ranking, every delta within the original run's noise), what was
+actually wrong with the input pipeline before (no normalization existed
+for state/relation channels), and — explicitly — what is *not* yet
+answered (whether relation-aware modelling's apparent regression after the
+fix means anything, which stays open pending a running diagnostic
+notebook).
