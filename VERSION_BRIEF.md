@@ -13,7 +13,7 @@ related:
   - "[[29_results_and_evidence/RESULTS_INDEX]]"
 ---
 
-# Version Brief — v0.11.1
+# Version Brief — v0.11.2
 
 ## Release 07 corrections - Release 07 Corrections (`v0.7.1`)
 
@@ -73,6 +73,14 @@ Period: 2026-12-04.
 - B4 "remove video" probe corrected from -0.3% to -0.4%. The conclusion is unchanged.
 - Known open issues, including unsupported figures in `MASTER_PORTAL.html`, are listed in `14_decisions/2026-12-04 - B4 Remove Video Probe Corrected And v0.11.1.md`.
 - Wikilinks resolve in Obsidian. GitHub shows them as plain text.
+
+## Release 11 corrections (`v0.11.2`)
+
+Period: 2026-12-04.
+
+- The one-fold dropout figure (0.1121 to 0.1497) is replaced in the portal, drafts, slides and Figure 3 by the nine-match result: 0.1229 to 0.1374 mAP10, 8 of 9 matches, paired t p = 0.028, exact Wilcoxon p = 0.055.
+- B0 mAP9 corrected to 0.0752. Portal title, column names and several unsupported statements corrected.
+- Other retired wording is still present in some drafts. It is listed in `14_decisions/2026-12-04 - Dropout Claim Corrected In Drafts And v0.11.2.md`.
 
 ---
 

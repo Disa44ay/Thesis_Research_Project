@@ -289,7 +289,7 @@
         <ul>
           <li><strong>Dimension Imbalance:</strong> In a 22-player match, an all-to-all dyad matrix produces 462 interaction pairs, expanding to <strong>1,848 dimensions</strong>. In contrast, the global coordinate state tensor occupies only <strong>88 dimensions</strong>.</li>
           <li><strong>Gradient Saturation:</strong> Without regularization, gradient descent is dominated by high-frequency distance oscillations between non-interacting, off-ball players (e.g., opposite wingers 60 meters away), swamping the localized duel around the ball carrier.</li>
-          <li><strong>Proof via Regularization:</strong> When we applied stochastic relation-branch dropout at <strong>p = 0.4</strong>, we filtered out off-ball noise and recovered test performance from <strong>0.1121 to 0.1497 mAP10</strong> (+33.5% gain).</li>
+          <li><strong>Dropout result:</strong> Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above. The mechanism is not isolated.</li>
         </ul>
         <div class="score-buttons">
           <span class="score-label">Self-Assessment:</span>

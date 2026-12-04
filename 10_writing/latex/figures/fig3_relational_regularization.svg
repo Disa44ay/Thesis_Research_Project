@@ -9,8 +9,8 @@
 
   <rect width="800" height="450" fill="#ffffff" rx="8" />
 
-  <text x="400" y="32" class="title">Figure 3: Resolving the Relational Trap</text>
-  <text x="400" y="52" class="subtitle">Impact of Branch Regularization (Leave-One-Match-Out, n=9)</text>
+  <text x="400" y="32" class="title">Figure 3: Relation-Branch Dropout</text>
+  <text x="400" y="52" class="subtitle">Leave-One-Match-Out, n=9</text>
 
   <!-- Y range: 0.100 (y=370) to 0.160 (y=100) -> 45 px per 0.01 mAP -->
   <line x1="120" y1="100" x2="720" y2="100" class="grid" />
@@ -40,14 +40,14 @@
   <text x="345" y="253" class="val">0.1229</text>
   <text x="345" y="395" class="label">B4 (Naive Flat)</text>
 
-  <!-- Bar 3: B5 (Graph GNN): 0.1410 -> y = 370 - (41 * 4.5) = 185.5 px, h = 184.5 -->
-  <rect x="450" y="185" width="70" height="185" fill="#1b9e77" rx="4" />
-  <text x="485" y="171" class="val">0.1410</text>
-  <text x="485" y="395" class="label">B5 (Graph GNN)</text>
+  <!-- Bar 3: B5 (Attention): 0.1409 -> y = 370 - (40.9 * 4.5) = 186 px, h = 184 -->
+  <rect x="450" y="186" width="70" height="184" fill="#1b9e77" rx="4" />
+  <text x="485" y="172" class="val">0.1409</text>
+  <text x="485" y="395" class="label">B5 (Attention)</text>
 
-  <!-- Bar 4: B4 + Dropout (p=0.4): 0.1497 -> y = 370 - (49.7 * 4.5) = 146 px, h = 224 -->
-  <rect x="590" y="146" width="70" height="224" fill="#d95f02" rx="4" />
-  <text x="625" y="132" class="val">0.1497</text>
+  <!-- Bar 4: B4 + Dropout (p=0.4): 0.1374 -> y = 370 - (37.4 * 4.5) = 202 px, h = 168 -->
+  <rect x="590" y="202" width="70" height="168" fill="#d95f02" rx="4" />
+  <text x="625" y="188" class="val">0.1374</text>
   <text x="625" y="395" class="label">B4 + Drop (p=0.4)</text>
 
   <!-- Callouts -->
@@ -59,7 +59,7 @@
 
   <g transform="translate(560, 80)">
     <rect x="0" y="0" width="150" height="42" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2" rx="6" />
-    <text x="75" y="17" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#15803d">+0.0268 Regularization</text>
-    <text x="75" y="31" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#166534">Overcomes scale dominance</text>
+    <text x="75" y="17" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#15803d">8 of 9 matches vs B4</text>
+    <text x="75" y="31" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#166534">p = 0.028 (paired t)</text>
   </g>
 </svg>

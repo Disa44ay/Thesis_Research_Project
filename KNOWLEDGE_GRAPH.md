@@ -319,4 +319,5 @@ The final thesis monograph is structured strictly to match the **East Delta Univ
         R11 --> D[[14_decisions/2026-12-04 - Public Release Structure v0.7.1 To v0.11.0]]
         D --> D2[[14_decisions/2026-12-04 - Dead Links Marked And Result Notes Backlinked]]
         R11 --> R111[v0.11.1 corrections] --> D3[[14_decisions/2026-12-04 - B4 Remove Video Probe Corrected And v0.11.1]]
+        R11 --> R112[v0.11.2 corrections] --> D4[[14_decisions/2026-12-04 - Dropout Claim Corrected In Drafts And v0.11.2]]
         R11 --> R100[v1.0.0 planned]

@@ -20,8 +20,8 @@ related:
    - Flat pairwise relational expansion ($B_4$) regresses significantly below non-relational fusion ($B_3$: $0.1347 \to 0.1229$, paired $t$-test $p = 0.0191$, Wilcoxon $p = 0.0195$).
    - Root cause diagnosed: 462 pairwise interaction vectors ($1,848$ dimensions) overwhelm the 88-dimensional player coordinate state, causing gradient updates to be dominated by high-frequency noise from distant, non-interacting players.
 
-3. **Methodological Resolution (Regularization):**
-   - Applying relation-branch dropout ($p=0.4$) filters out redundant off-ball interactions, elevating performance from $0.1121 \to 0.1497$ $\text{mAP}_{10}$.
+3. **Relation-Branch Dropout:**
+   - Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.
 
 4. **Action-Specific Structural Divergence:**
    - Open-pitch actions (`PASS`, `HEADER`) suffer from dense relational modeling ($-0.018$ delta).

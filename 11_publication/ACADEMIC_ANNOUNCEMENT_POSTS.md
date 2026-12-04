@@ -35,7 +35,7 @@ We built a controlled ladder of six models on SoccerTrack v2 (9 matches, 9,928 w
 - Zero and shuffle each input separately to see what your model really uses.
 - Don't conclude "relations don't help" from a flat baseline.
 
-**Limits:** one dataset, a frozen ResNet-18 backbone, a single seed, and small models (1.35–1.59M parameters). A relation-branch dropout result (0.1121 → 0.1497 mAP10) comes from one fold and still needs confirming.
+**Limits:** one dataset, a frozen ResNet-18 backbone, a single seed, and small models (1.35–1.59M parameters). Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.
 
 Thanks to our supervisor Sabbir Al Ahsan and the CSE faculty at EDU. [Add the Board of Examiners after the defense.]
 
@@ -55,7 +55,7 @@ Thanks to our supervisor Sabbir Al Ahsan and the CSE faculty at EDU. [Add the Bo
 
 **4/5** Same player-pair information, two encoders: the flat encoder is significantly worse than both no relations and a graph encoder in a 9-match test (p < 0.02). Encoding matters more than whether relations are included at all.
 
-**5/5** Limits: one dataset, a frozen backbone, a single seed. A dropout result for the flat encoder (0.1121 → 0.1497 mAP10) is from one fold only. [Link]
+**5/5** Limits: one dataset, a frozen backbone, a single seed. Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above. [Link]
 
 ---
 

@@ -227,3 +227,7 @@ Tracked files at packaging: 590. Original commits attached since the previous re
 # Graph Audit — v0.11.1 packaging note (2026-12-04)
 
 Tracked files at packaging: 592. Wikilinks and relative links were re-checked: see the v0.11.1 notes in [[VERSION_BRIEF]].
+
+# Graph Audit — v0.11.2 packaging note (2026-12-04)
+
+Tracked files at packaging: 593. Wikilinks and relative links were re-checked: see the v0.11.2 notes in [[VERSION_BRIEF]].

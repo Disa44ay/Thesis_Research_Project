@@ -51,7 +51,7 @@ This playbook prepares you for the exact questions defense committee members and
 >
 > The optimizer backpropagates gradients across 462 distance vectors, the vast majority of which represent off-ball, non-interacting players (e.g., the opposing fullback and winger on the opposite flank). The network overfits to high-frequency distance fluctuations between uninvolved players, obscuring the trajectory of the ball carrier.
 >
-> We proved this mechanism in our diagnostic experiments: when we introduced stochastic branch dropout ($p = 0.4$) directly on the relational latent space, preventing the network from co-adapting to spurious dyads, performance jumped from $0.1121$ to $0.1497$ $\text{mAP}_{10}$. Relational inductive biases in broad-pitch sports are beneficial only when heavily regularized against uninformative dyads."
+> Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above. The mechanism is not isolated."
 
 ---
 

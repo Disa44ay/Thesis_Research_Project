@@ -22,9 +22,10 @@
 |    - Statistically significant drop: p = 0.0191 (t-test / Wilcoxon)   |
 |    - Cause: 462 dyads (1,848 dims) swamp 22 player coords (88 dims)  |
 |                                                                       |
-| 4. Regularization Recovery (The Algorithmic Fix):                     |
-|    - Relation Branch Dropout (p = 0.4): Surges 0.1121 -> 0.1497 mAP10 |
-|    - Shuts down off-ball dyad noise, restoring spatial structure.     |
+| 4. Relation-Branch Dropout (rate 0.4):                                |
+|    - Improves B4 on 8 of 9 held-out matches.                          |
+|    - 0.1229 -> 0.1374 mAP10, paired t p = 0.028, Wilcoxon p = 0.055   |
+|    - Brings B4 to the level of B3 and B5, not above.                  |
 +-----------------------------------------------------------------------+
 ```
 
@@ -39,7 +40,7 @@
 * **What to say:** *"Our causal probe proves the network did use the visual features: zeroing video causes a -15.6% drop. But when we permute frame sequence, performance drops by only -0.8%. Broadcast cameras are 50m away; visual features provide coarse spatial context, while coordinate kinematics carry over 95% of anticipatory momentum."*
 
 ### Trap 3: "Why did relations hurt overall if they are supposed to help?"
-* **What to say:** *"Relational scale dominance. In open-field actions like PASS, connecting all 22 players injects noise across 20 irrelevant players (-0.018 drop). But in localized convergence actions like DRIVE and TACKLE, relations consistently improve accuracy. When we regularize off-ball dyads with branch dropout (p = 0.4), performance jumps to 0.1497 mAP10."*
+* **What to say:** *"Relational scale dominance. In open-field actions like PASS, connecting all 22 players injects noise across 20 irrelevant players (-0.018 drop). But in localized convergence actions like DRIVE and TACKLE, relations consistently improve accuracy. Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above."*
 
 ---
 

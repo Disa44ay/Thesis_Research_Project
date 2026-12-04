@@ -282,12 +282,12 @@
         </div>
 
         <div class="panel panel-accent">
-          <h3>The Fix: Relational Branch Dropout</h3>
+          <h3>Relation-Branch Dropout</h3>
           <div class="fig-box">
             <img src="../10_writing/figures/fig3_relational_regularization.svg" alt="Relational Dropout Recovery">
-            <div class="fig-caption">Fig 3: Branch dropout ($p=0.4$) surges performance from $0.1121 \to 0.1497$ $\text{mAP}_{10}$.</div>
+            <div class="fig-caption">Fig 3: Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.</div>
           </div>
-          <p style="margin-top: 8px;">Dropout filters out redundant off-ball interactions, restoring relational representations as conditional spatial modulations.</p>
+          <p style="margin-top: 8px;">The mechanism is not isolated.</p>
         </div>
 
         <div class="panel">

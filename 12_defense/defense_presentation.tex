@@ -204,21 +204,20 @@
 \end{frame}
 
 % Slide 9
-\begin{frame}{The Solution: Structural Regularization via Branch Dropout}
+\begin{frame}{Relation-Branch Dropout}
   \begin{columns}
     \begin{column}{0.5\textwidth}
-      \textbf{Targeted Stochastic Relational Dropout:}
+      \textbf{Dropout on the relation branch of $B_4$:}
       \begin{itemize}
-        \item Injected Bernoulli branch dropout directly onto relational latent representations during training.
-        \item Evaluated rates $p \in [0.1, 0.5]$; optimal operating point discovered at \textbf{$p = 0.4$}.
+        \item Applied during training only.
+        \item Rate 0.4 was chosen on a single screening fold.
       \end{itemize}
     \end{column}
     \begin{column}{0.5\textwidth}
-      \begin{exampleblock}{Performance Recovery}
+      \begin{exampleblock}{Nine-match result}
         \begin{itemize}
-          \item $\text{mAP}_{10}$ surges from $\mathbf{0.1121 \to 0.1497}$ ($+33.5\%$ relative boost).
-          \item Shrinks the train-test generalization gap.
-          \item Regularization forces the model to treat dyads as conditional spatial modulations rather than an overparameterized memorization shortcut.
+          \item Relation-branch dropout at rate 0.4 improves $B_4$ on 8 of 9 held-out matches ($0.1229 \to 0.1374$ $\text{mAP}_{10}$, paired $t$ $p = 0.028$, exact Wilcoxon $p = 0.055$) and brings it to the level of $B_3$ and $B_5$, not above.
+          \item The mechanism is not isolated.
         \end{itemize}
       \end{exampleblock}
     \end{column}
@@ -279,7 +278,7 @@
     \begin{itemize}
       \item \textbf{Empirical Discovery:} Video provides static spatial context; coordinates carry predictive momentum.
       \item \textbf{Structural Diagnosis:} Statistically confirmed the relational scale-dominance trap ($p = 0.019$).
-      \item \textbf{Methodological Resolution:} Recovered relational representation via branch dropout ($0.1121 \to 0.1497$ $\text{mAP}_{10}$).
+      \item \textbf{Relation-Branch Dropout:} Relation-branch dropout at rate 0.4 improves $B_4$ on 8 of 9 held-out matches ($0.1229 \to 0.1374$ $\text{mAP}_{10}$, paired $t$ $p = 0.028$, exact Wilcoxon $p = 0.055$) and brings it to the level of $B_3$ and $B_5$, not above.
       \item \textbf{Open Science:} Clean benchmarks, pinned checksums, and fully verifiable audit logs.
     \end{itemize}
   \end{block}

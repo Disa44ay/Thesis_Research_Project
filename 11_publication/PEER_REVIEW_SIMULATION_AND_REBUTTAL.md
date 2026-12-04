@@ -45,7 +45,7 @@
 * **Reviewer Profile:** Machine Learning Specialist in Graph Neural Networks, permutation equivariance, and multi-agent physics simulations.
 
 ### Review Summary:
-> *"An excellent, insightful diagnostic paper that challenges common dogmas in multi-agent graph neural networks. The authors systematically investigate why flat pairwise relations ($B_4$) regress below non-relational fusion ($B_3$). They identify the mechanism of 'relational scale dominance' (462 dyads swamping 88 state dimensions) and demonstrate that relation-branch dropout ($p=0.4$) rescues performance ($0.1121 \to 0.1497$ $\text{mAP}_{10}$). This is a high-value finding for practitioners."*
+> *"An excellent, insightful diagnostic paper that challenges common dogmas in multi-agent graph neural networks. The authors systematically investigate why flat pairwise relations ($B_4$) regress below non-relational fusion ($B_3$). They identify the mechanism of 'relational scale dominance' (462 dyads swamping 88 state dimensions) and report that relation-branch dropout at rate 0.4 improves $B_4$ on 8 of 9 held-out matches ($0.1229 \to 0.1374$ $\text{mAP}_{10}$, paired $t$ $p = 0.028$, exact Wilcoxon $p = 0.055$), to the level of $B_3$ and $B_5$, not above. This is a high-value finding for practitioners."*
 
 ### Strengths:
 1. **Statistically Validated Architectural Contrast:** The $n=9$ leave-one-out matched normalization confirms $B_4 < B_3$ with paired $t$-test $p = 0.0191$ and Wilcoxon $p = 0.0195$. This is one of the few sports papers with statistically confirmed architectural divergence.

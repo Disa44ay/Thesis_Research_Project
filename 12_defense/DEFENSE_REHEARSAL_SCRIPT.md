@@ -116,16 +116,10 @@
 
 ---
 
-### Slide 9: The Resolution: Structural Regularization via Dropout (Target Time: 13:30 - 15:00 | ~180 words)
-> *"If scale dominance is the root cause, then regularizing the relational branch should restore its utility. To test this hypothesis, we introduced stochastic Bernoulli branch dropout directly to the relational latent tensor.*
-> 
-> *We evaluated dropout rates from $p = 0.1$ to $0.5$. As shown in Figure 3, applying an aggressive dropout rate of $p = 0.4$ fundamentally transforms relational learning:*
-> *Test performance surges from $0.1121$ to $0.1497$ $\text{mAP}_{10}$—a $+33.5\%$ relative improvement!*
-> *Furthermore, the train-test generalization gap shrinks dramatically.*
-> 
-> *The mechanism is intuitive: stochastic branch dropout prevents the optimizer from co-adapting to spurious distances between distant players, forcing the network to utilize relational representations as conditional modulations rather than an overparameterized memorization shortcut.*
-> 
-> *This confirms that relational inductive biases are viable in multi-agent sports, but only when aggressively regularized against dense off-ball noise."*
+### Slide 9: Relation-Branch Dropout (Target Time: 13:30 - 15:00)
+> *"We then added dropout to the relation branch of B4. Rate 0.4 was chosen on a single screening fold.*
+> *Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.*
+> *The mechanism is not isolated."*
 
 ---
 
@@ -157,7 +151,7 @@
 > *"In conclusion, this thesis has provided:*
 > *An empirical discovery: showing that broadcast video provides static presence context rather than anticipatory dynamics;*
 > *A structural diagnosis: statistically confirming the relational scale-dominance trap ($p = 0.019$);*
-> *A methodological solution: recovering relational utility via branch dropout ($0.1121 \to 0.1497$ $\text{mAP}_{10}$);*
+> *A follow-up experiment: Relation-branch dropout at rate 0.4 improves B4 on 8 of 9 held-out matches (0.1229 → 0.1374 mAP10, paired t p = 0.028, exact Wilcoxon p = 0.055) and brings it to the level of B3 and B5, not above.*
 > *And an open-source, fully reproducible experimental benchmark pinned to verified dataset checksums.*
 > 
 > *All code, LaTeX manuscripts, vector figures, and audit logs are archived and fully verifiable.*
